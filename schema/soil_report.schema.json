@@ -130,9 +130,38 @@
       "properties": {
         "model": { "type": "string" },
         "prompt_version": { "type": "string" },
+        "input_mode": { "enum": ["text", "image", "hybrid", "pdf"], "description": "What the model was given: text layer only, page images only, both, or the native PDF" },
+        "effort": { "type": ["string", "null"] },
         "created_at": { "type": "string", "format": "date-time" },
         "latency_ms": { "type": "integer" },
+        "input_tokens": { "type": "integer" },
+        "output_tokens": { "type": "integer" },
+        "repaired": { "type": "boolean", "description": "true if the first reply failed schema validation and one repair round ran" },
         "cost_usd": { "type": "number" }
+      }
+    },
+
+    "review": {
+      "type": "object",
+      "description": "Filled by the pipeline's deterministic checks, not by the model. auto_ok = every check passed (the grower still confirms); needs_review = at least one check failed; rejected = not a soil test report, or unusable output.",
+      "additionalProperties": false,
+      "required": ["route", "issues"],
+      "properties": {
+        "route": { "enum": ["auto_ok", "needs_review", "rejected"] },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["item_id", "check", "severity", "message"],
+            "properties": {
+              "item_id": { "type": ["string", "null"], "description": "m*/r*/n*/s* id, or null for a document-level issue" },
+              "check": { "enum": ["schema", "grounding", "vocabulary", "plausibility", "consistency", "model"] },
+              "severity": { "enum": ["info", "review", "error"], "description": "info = noted only; review = item goes to needs_review; error = document goes to needs_review or rejected" },
+              "message": { "type": "string" }
+            }
+          }
+        }
       }
     }
   },

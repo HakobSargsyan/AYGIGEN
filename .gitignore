@@ -33,3 +33,6 @@ Thumbs.db
 
 # Golden drafts (built from unverified CSVs)
 data/golden/*.draft.json
+
+# Ad-hoc CLI outputs
+out/

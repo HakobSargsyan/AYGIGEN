@@ -113,3 +113,30 @@ This file records which AI tools I used on the AygiGen soil-report exercise, wha
 **Human check:** *(pending)* I verify every row against the page images, fill in ratings and AGRI Cu/B, then build the golden JSON.
 
 **Next:** Phase 3, the extraction pipeline.
+
+### 2026-12-02 — Session 4: pipeline v1 and eval harness (Phases 3–4)
+
+**Scope reminder.** A CLI, not a service: `file → JSON`. One model call plus deterministic code, no agent framework (decided in Session 2).
+
+**What Claude did**
+- Checked the current Claude API docs (through Claude Code's API skill) instead of relying on memory: model IDs and prices, structured outputs, which JSON Schema keywords structured outputs accepts, PDF input, and the refusal fallback. Two findings shaped the code: structured outputs does not accept `minLength`, `pattern`, `minimum` and similar keywords, so the model-facing schema is generated from our schema with those stripped and the **full** schema is re-validated afterwards; and every object must be closed and fully required, so pipeline-only fields (`document`, `normalized`, `extraction`, `review`) are removed from what the model sees and filled by code.
+- Built `soil_extract/`: ingest (digital PDF vs scan vs photo; page rendering; text layer), prompt (the same 9 rules as the annotation guideline, versioned as `v1`), the model call with four input modes (`text`, `image`, `hybrid`, `pdf`) for the Phase 5 comparison, safe unit normalisation, the five deterministic checks and routing, and the CLI.
+- Added a pipeline-filled `review` block (route + issues) and token/mode fields to `extraction` in the schema.
+- Built `evals/`: two-stage matching (exact key, then "same analyte and number" so a value found with the wrong unit counts as a unit error, not a miss), and the metrics from the plan, plus two routing metrics: how many wrong predictions the checks send to review (catch rate) and how many correct ones they flag (false alarms).
+
+**How it was tested before any model call** (no API key in the environment yet)
+- Golden drafts fed in as if they were model output: 0 false alarms; all 115 snippets grounded.
+- Seven deliberate errors injected (invented value, implausible pH, CEC in %, number ≠ printed text, broken `derived_from`, duplicate, bad id): all seven caught and routed to review; a non-soil document was routed to `rejected`.
+- The scorer: golden vs itself scores 1.00; five deliberate errors (missed value, hallucinated value, wrong value, wrong unit, advice leaked into measurements) each showed up in the right metric.
+
+**First real run: Claude Haiku 5.5, hybrid mode** (my choice: cheapest model, on a $0.17 budget)
+- **First attempt failed with a 400 before any tokens were billed:** structured outputs allows at most 16 nullable/union fields per schema, and ours has 30+ (every field that may be `null` counts). Claude probed the API with tiny requests to find the exact limit instead of guessing. The options were to squeeze the schema (turn `null` into `""` and lose the "not printed" signal) or to give the model the schema in the prompt, validate the reply and allow one repair round. We chose the second; `extraction.repaired` records when the repair ran (it ran once, on Eurofins).
+- Cost for all three reports: **$0.06**, 44–205 s per report.
+- Scored against the **draft** golden labels (Eurofins, Penn State; AGRI has no golden file until I verify it), so these numbers are provisional:
+  - 0 hallucinated values, 0 advice leaked into measurements, every value that was found had the right number, recommendations 34/34 + 4/4.
+  - Eurofins: 63/63 values found. Errors: the method code `Em: CCL3` was not mapped to CaCl2 (14 rows), and `expressed_as` was set to the element for 4 cation rows where the report prints none.
+  - Penn State: the 4 oxide summary values (P2O5 160 lb/A, …) were marked `measured` instead of `derived`.
+  - AGRI: Haiku read Cu 1,1 and B 0,5 correctly from the image, which the text-layer parser could not do. I checked the crop of the page image to confirm.
+- **What the checks did not catch:** none of these errors were routed to review (catch rate 0). They are semantic coding errors, not unreadable or invented values, so they need either a lab-method alias table or a stronger model. This is an honest limit of the deterministic checks and goes into the design doc.
+
+**Human check:** *(pending)* verify the golden labels so the numbers stop being provisional.

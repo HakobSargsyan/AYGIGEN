@@ -84,6 +84,8 @@ These rules are shared by the prompt and the Phase 2 annotation guideline, so th
 
 When no safe conversion exists, `normalized` is `null` and the backend stores the reported unit.
 
+`normalized` is always in **element form**: a P2O5 value is multiplied by 0.4364 and reported as P. Per-area values keep their per-area unit (only the oxide factor applies).
+
 ## 6. How the backend checks a proposal
 
 The schema is designed so that each check is cheap and deterministic:
@@ -95,7 +97,7 @@ The schema is designed so that each check is cheap and deterministic:
 4. **Plausibility.** Per-analyte ranges, e.g. pH 3–10, texture fractions 0–100 % and summing to about 100.
 5. **Consistency.** `derived_from` ids exist. `sample_id` exists. A `<` qualifier has a number.
 
-Each measurement then gets a route: `auto_ok` (all checks pass) or `needs_review`. Either way, the grower confirms before anything is stored.
+Every problem is written to the output's `review.issues` as `{item_id, check, severity, message}`, and the document gets a route: `auto_ok` (no issue of severity `review` or `error`), `needs_review`, or `rejected` (not a soil test report). Either way, the grower confirms before anything is stored. `review` and `extraction` (model, prompt version, tokens, latency, cost) are filled by the pipeline, never by the model.
 
 ## 7. Defaults for the open questions (to confirm with experts)
 

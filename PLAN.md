@@ -30,10 +30,10 @@
 
 ## Փուլ 0 — Նախապատրաստում (~15 րոպե)
 
-- [ ] Բացել 2 կցված հաշվետվությունները և դնել `data/reports/`
-- [ ] Ներբեռնել Penn State AASL-ի tree fruit soil test report-ի նմուշը
+- [x] Բացել 2 կցված հաշվետվությունները և դնել `data/reports/`
+- [x] Ներբեռնել Penn State AASL-ի tree fruit soil test report-ի նմուշը
 - [x] Գտնել ևս 1–2 հանրային հաշվետվություն **այլ լեզվով** (DE / ES / RU և այլն). տես ներքևի ցուցակը
-- [ ] Ներբեռնել ընտրված հանրային հաշվետվությունները `data/reports/`
+- [x] ~~Ներբեռնել ընտրված հանրային հաշվետվությունները~~ ներբեռնված են, բայց v1-ում չեն օգտագործվում (տես որոշումը ներքևում)
 
 ### Գտնված հանրային հաշվետվություններ (01.12.2026)
 
@@ -49,10 +49,10 @@
 
 ~~**Առաջարկ.** test set-ի համար ընտրել~~ **#1 (DE), #3 (RU), #4 (ES)**։ #2-ը թողնել որպես «long document» edge case։
 **Ուշադրություն.** RU-ն նաև **Armenian-ին մոտ օգտատերերի** համար ռեալիստիկ է (ԱՊՀ լաբորատորիաներ, ԳՕՍՏ)։
-- [ ] Յուրաքանչյուրից պատրաստել **լուսանկարի տարբերակ** (հեռախոսով)
-- [ ] Ստեղծել GitHub repo
+- [ ] Յուրաքանչյուրից պատրաստել **լուսանկարի տարբերակ** (հեռախոսով). ըստ ցանկության, Phase 5-ի photo slice-ի համար
+- [x] Ստեղծել GitHub repo (private, `HakobSargsyan/AYGIGEN`)
 - [x] Սկսել `AI_WORKFLOW.md`-ի գրառումները (լրացնել աշխատանքի ընթացքում, **միշտ անգլերեն**)
-- [x] PDF-ները վերածել նկարների → `data/report_images/` (52 էջ, 200 DPI)
+- [x] PDF-ները վերածել նկարների → `data/report_images/` (3 հաշվետվություն, 10 էջ, 200 DPI)
 
 ## Փուլ 1 — Հետազոտություն և schema (~40 րոպե)
 
@@ -115,20 +115,24 @@
 
 ## Փուլ 3 — Pipeline-ի կառուցում (~75 րոպե)
 
-- [ ] **Ingest.** ֆայլի տեսակի որոշում։ Թվային PDF-ից տեքստային շերտ, սկանից կամ լուսանկարից՝ էջերի նկարներ
-- [ ] **Extraction.** multimodal LLM + **structured output** (tool use կամ JSON schema), verbatim source text յուրաքանչյուր արժեքի համար
-- [ ] **Normalization.** analyte synonym-ների բառարան + LLM fallback։ Միավորների փոխարկում **միայն** անվտանգ դեպքերում (ppm ↔ mg/kg)
-- [ ] **Validation** (backend-ի տրամաբանություն).
+- [x] **Ingest.** ֆայլի տեսակի որոշում։ Թվային PDF-ից տեքստային շերտ, սկանից կամ լուսանկարից՝ էջերի նկարներ
+- [x] **Extraction.** multimodal LLM + **structured output** (tool use կամ JSON schema), verbatim source text յուրաքանչյուր արժեքի համար
+- [x] **Normalization.** analyte-ի կոդը տալիս է մոդելը (փակ բառապաշար), միավորների փոխարկումը՝ կոդը, **միայն** անվտանգ դեպքերում → `soil_extract/normalize.py`
+- [x] **Validation** (backend-ի տրամաբանություն) → `soil_extract/checks.py`.
   - schema-ի վավերականություն
   - թույլատրելի միավորներ յուրաքանչյուր անալիտի համար
   - խելամիտ միջակայքեր (օր.՝ pH-ը 3–10 միջակայքում)
   - **Grounding check.** verbatim text-ը կա՞ նշված էջում (էժան hallucination detector)
-- [ ] **Routing.** `auto_ok` / `needs_review`։ Վերջնական հաստատումը միշտ մարդունն է
-- [ ] **CLI.** `report.pdf → proposals.json`
+- [x] **Routing.** `auto_ok` / `needs_review` / `rejected`։ Վերջնական հաստատումը միշտ մարդունն է
+- [x] **CLI.** `report.pdf → proposals.json` → `python -m soil_extract`
+- [x] Offline ստուգում. golden draft-երը որպես «մոդելի պատասխան»՝ 0 կեղծ ահազանգ, 7/7 միտումնավոր սխալ բռնված
+- [x] **Առաջին իրական աշխատեցում.** Haiku 5.5, hybrid, $0.06 → `results/haiku55_hybrid/`։ Structured output-ի սահմանը (16 nullable դաշտ) → schema-ն prompt-ում + validation + 1 repair
 
 ## Փուլ 4 — Eval harness և մետրիկաներ (~40 րոպե)
 
-- [ ] Script, որը pipeline-ը աշխատեցնում է test set-ի վրա և համեմատում golden-ի հետ
+- [x] Script, որը pipeline-ը աշխատեցնում է test set-ի վրա և համեմատում golden-ի հետ → `python -m evals.run all --name <run>` (scorer-ը ստուգված է golden-ի դեմ golden-ով և միտումնավոր սխալներով)
+- [x] Առաջին թվերը draft golden-ի դեմ (provisional)
+- [ ] Վերջնական թվեր ստուգված golden-ով
 
 | Մետրիկա | Ինչու |
 |---|---|
