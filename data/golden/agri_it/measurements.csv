@@ -1,0 +1,23 @@
+id,sample_id,page,alt_pages,category,analyte_raw,analyte_code,pool,method_raw,method_code,method_page,value_raw,number,qualifier,unit_raw,unit_code,expressed_as,value_type,derived_from,range_raw,range_low,range_high,rating_label,rating_level,rating_source,flags,source_text,verified,note
+m1,s1,1,,physical,Sabbia,sand,,Tessitura Bouyoucous,hydrometer,1,"51,0",51,=,%,%,,measured,,,,,,,,,"Sabbia % 51,0",,
+m2,s1,1,,physical,Limo,silt,,Tessitura Bouyoucous,hydrometer,1,"34,0",34,=,%,%,,measured,,,,,,,,,"Limo % 34,0",,
+m3,s1,1,,physical,Argilla,clay,,Tessitura Bouyoucous,hydrometer,1,"15,0",15,=,%,%,,measured,,,,,,,,,"Argilla % 15,0",,
+m4,s1,1,,chemical,pH (Acqua),ph,,pH- Acqua 1:2,water_1_2,1,"8,24",8.24,=,,pH,,measured,,,,,,,,,"pH (Acqua) : 8,24",,
+m5,s1,1,,chemical,Salinità,ec,,Salinità 1:2 dS/m,water_1_2,1,"0,32",0.32,=,dS/m,dS/m,,measured,,,,,,,,,"Salinità dS/m : 0,32",,
+m6,s1,1,,chemical,Calcare Totale,carbonate_total,total,CO₃-Calcare Totale Gasvolumetrico (De Astis % CaCO₃),calcimeter,1,"8,0",8,=,%,%,CaCO3,measured,,,,,,,,,"Calcare Totale % : 8,0",,
+m7,s1,1,,chemical,Calcare attivo,carbonate_active,,Calcare attivo (Druineau %),druineau,1,"4,0",4,=,%,%,CaCO3,measured,,,,,,,,,"Calcare attivo % : 4,0",,
+m8,s1,1,,chemical,C.S.C.,cec,,,unknown,,"11,00",11,=,meq /100 g,meq/100g,,measured,,,,,,,,,"C.S.C. (meq /100 g) : 11,00",,
+m9,s1,1,,chemical,C/N,c_n_ratio,,,calculated,,"5,4",5.4,=,,ratio,,derived,,,,,,,,,"C/N : 5,4",,
+m10,s1,1,,chemical,Mg / K,mg_k_ratio,,,calculated,,"5,4",5.4,=,meq/meq,ratio,,derived,,,,,,,,,"Mg / K (meq/meq ) : 5,4",,
+m11,s1,1,,chemical,Sostanza Organica,om,,Sostanza Organica Met.Walkey Black,walkley_black,1,"0,83",0.83,=,%,%,,measured,,,,,,,,,"Sostanza Organica % 0,83",,
+m12,s1,1,,chemical,Azoto Totale,n_total,total,Azoto Totale Kjeldhal,kjeldahl,1,"0,90",0.9,=,‰,‰,N,measured,,,,,,,,,"Azoto Totale ‰ 0,90",,
+m13,s1,1,,chemical,Fosforo assim. P,p,available,Fosforo assim. colorim Olsen,olsen,1,12,12,=,ppm,ppm,P,measured,,,,,,,,,Fosforo assim. P ppm 12,,
+m14,s1,1,,chemical,Potassio sc. K,k,exchangeable,Potassio-Calcio -Magnesio Sodio scam. Ext Cl.Bario Assorbimento Atomico,barium_chloride,1,440,440,=,ppm,ppm,K,measured,,,,,,,,,Potassio sc. K ppm 440,,
+m15,s1,1,,chemical,Calcio sc. Ca,ca,exchangeable,Potassio-Calcio -Magnesio Sodio scam. Ext Cl.Bario Assorbimento Atomico,barium_chloride,1,4584,4584,=,ppm,ppm,Ca,measured,,,,,,,,,Calcio sc. Ca ppm 4584,,
+m16,s1,1,,chemical,Magnesio sc. Mg,mg,exchangeable,Potassio-Calcio -Magnesio Sodio scam. Ext Cl.Bario Assorbimento Atomico,barium_chloride,1,729,729,=,ppm,ppm,Mg,measured,,,,,,,,,Magnesio sc. Mg ppm 729,,
+m17,s1,1,,chemical,Sodio sc. Na,na,exchangeable,Potassio-Calcio -Magnesio Sodio scam. Ext Cl.Bario Assorbimento Atomico,barium_chloride,1,105,105,=,ppm,ppm,Na,measured,,,,,,,,,Sodio sc. Na ppm 105,,
+m18,s1,1,,chemical,Ferro ass. Fe,fe,available,Ferro-Manganese-Zinco -Rame Met. Lindsay e Norwell,dtpa,1,"3,8",3.8,=,ppm,ppm,Fe,measured,,,,,,,,,"Ferro ass. Fe ppm 3,8",,
+m19,s1,1,,chemical,Manganese ass.Mn,mn,available,Ferro-Manganese-Zinco -Rame Met. Lindsay e Norwell,dtpa,1,"2,6",2.6,=,ppm,ppm,Mn,measured,,,,,,,,,"Manganese ass.Mn ppm 2,6",,
+m20,s1,1,,chemical,Zinco ass. Zn,zn,available,Ferro-Manganese-Zinco -Rame Met. Lindsay e Norwell,dtpa,1,"4,0",4,=,ppm,ppm,Zn,measured,,,,,,,,,"Zinco ass. Zn ppm 4,0",,
+m21,s1,1,,chemical,Rame ass. Cu,cu,available,Ferro-Manganese-Zinco -Rame Met. Lindsay e Norwell,dtpa,1,,,=,ppm,ppm,Cu,measured,,,,,,,,,,,PREFILL: no value on the label's line in the text layer (known AGRI misalignment) - read it from the IMAGE
+m22,s1,1,,chemical,Boro ass. B,b,available,Boro assim. Azometina H,azomethine_h,1,,,=,ppm,ppm,B,measured,,,,,,,,,,,PREFILL: no value on the label's line in the text layer (known AGRI misalignment) - read it from the IMAGE

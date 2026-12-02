@@ -93,4 +93,23 @@ This file records which AI tools I used on the AygiGen soil-report exercise, wha
 
 **Repository setup.** Claude initialised git (`main`), added the GitHub remote, and wrote `.gitignore` and a first `README.md`. I commit and push myself. Before writing `.gitignore`, Claude flagged that the two orchard reports are real customer documents with personal data and asked me what to publish. My decision: push them (the repo stays private and is shared only with AygiGen, and the brief asks for the data the results were checked against), but leave the task brief PDF and unused extra files out.
 
-**Next:** Phase 2, the golden labels for the 3 reports, filled in by hand with this schema, plus a one-page annotation guideline.
+### 2026-12-02 — Session 3: golden labels (Phase 2)
+
+**The problem.** The golden labels are the ground truth for every metric, so they must be human-made. But the 3 reports hold about 150 rows (Eurofins alone: 63 measurements + 34 recommendations), and typing nested JSON by hand is slow and error-prone.
+
+**My decision: pre-fill with a plain parser, then verify every row by hand.** Claude laid out three options (pre-fill + verify, fully manual, manual with reduced scope). I chose pre-fill + verify, with two safeguards:
+- **The pre-fill is not an LLM.** `tools/prefill_golden.py` uses regex and table splitting on the PDF text layer. The golden labels never come from the model we will evaluate, so the eval is not circular.
+- **Nothing becomes golden without a human.** Every row has a `verified` column. `tools/build_golden.py` refuses to build while any row is unverified, then validates against the schema and runs the grounding check.
+
+**What Claude did**
+- Wrote [`docs/annotation_guideline.md`](docs/annotation_guideline.md): what counts as a measurement vs a range vs a recommendation, a column-by-column guide, a rating-scale mapping for the three labs, the 9 known traps from the survey, and how this would scale (two annotators, agreement, expert adjudication).
+- Wrote the pre-fill parser, the converter and a flat CSV format (one row per value), which is much easier to check by eye than JSON.
+- Ran the pipeline end to end. Strict mode refuses all three reports (nothing verified yet). Draft mode builds Eurofins and Penn State with 0 schema errors and 0 grounding warnings.
+- **Honest failures by design:** the parser cannot pair AGRI's Cu and B with their values (text-layer misalignment from the survey), so it leaves them empty and logs "fill from the image". A simulated fix (in a scratch copy) builds fine and produces exactly 2 grounding *warnings* for those rows. The text layer disagrees with the image, so the check flags them for review instead of rejecting them.
+- Ratings are bar graphics, so the parser leaves them empty for me.
+
+**Anchoring risk (noted for the design doc).** A pre-filled value looks right even when it is wrong. Mitigations: check against the image, not the PDF text; read `prefill_log.txt` first; the AGRI Cu/B rows are a built-in test the parser cannot pass. At production scale, two independent annotators would catch what one anchored annotator misses.
+
+**Human check:** *(pending)* I verify every row against the page images, fill in ratings and AGRI Cu/B, then build the golden JSON.
+
+**Next:** Phase 3, the extraction pipeline.

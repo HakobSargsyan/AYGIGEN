@@ -1,0 +1,40 @@
+{
+  "verified": false,
+  "document": {
+    "file_name": "sample-soil-test-report-for-tree-fruits.pdf",
+    "page_count": 2,
+    "input_type": "pdf_text"
+  },
+  "report": {
+    "document_type": "soil_test_report",
+    "lab_name": null,
+    "lab_country": "US",
+    "report_language": "en",
+    "report_id": "S01-19627",
+    "report_date": {
+      "raw": "06/11/2014",
+      "iso": "2014-06-11",
+      "ambiguous": true
+    },
+    "sampling_date": null,
+    "received_date": null
+  },
+  "samples": [
+    {
+      "id": "s1",
+      "lab_sample_ref": "S01-19627",
+      "field_name": "Back 40",
+      "depth": null,
+      "sampling_date": null,
+      "source": {
+        "page": 1,
+        "text": "06/11/2014 S01-19627 55 Centre 40 Back 40"
+      }
+    }
+  ],
+  "_notes": [
+    "Date 06/11/2014: US lab, read as MM/DD, but nothing in the document proves it -> ambiguous=true.",
+    "lab_name: the lab name is in the page header; check it is visible text, not only a logo.",
+    "Method legend used for methods: Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations"
+  ]
+}

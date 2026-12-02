@@ -1,0 +1,48 @@
+{
+  "verified": false,
+  "document": {
+    "file_name": "AGRI Italy, Soil, 2022, A6-45cm.pdf",
+    "page_count": 1,
+    "input_type": "pdf_text"
+  },
+  "report": {
+    "document_type": "soil_test_report",
+    "lab_name": "AGRI 2000 ITALIA srl",
+    "lab_country": "IT",
+    "report_language": "it",
+    "report_id": null,
+    "report_date": null,
+    "sampling_date": {
+      "raw": "10/02/2022",
+      "iso": "2022-02-10",
+      "ambiguous": false
+    },
+    "received_date": {
+      "raw": "14/02/2022",
+      "iso": "2022-02-14",
+      "ambiguous": false
+    }
+  },
+  "samples": [
+    {
+      "id": "s1",
+      "lab_sample_ref": "IT30415",
+      "field_name": "Tumasyan",
+      "depth": null,
+      "sampling_date": {
+        "raw": "10/02/2022",
+        "iso": "2022-02-10",
+        "ambiguous": false
+      },
+      "source": {
+        "page": 1,
+        "text": "Parcella Prelievo: Tumasyan"
+      }
+    }
+  ],
+  "_notes": [
+    "report_date left null: the report prints test start/end dates, not an issue date. Decide.",
+    "DD/MM proven by 14/02/2022 and 28/02/2022 in the same document -> ambiguous=false.",
+    "Depth: not printed (the file name's '45cm' is not data)."
+  ]
+}

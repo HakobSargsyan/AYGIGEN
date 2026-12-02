@@ -30,3 +30,6 @@ runs/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Golden drafts (built from unverified CSVs)
+data/golden/*.draft.json

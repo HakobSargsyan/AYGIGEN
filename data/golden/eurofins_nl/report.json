@@ -1,0 +1,60 @@
+{
+  "verified": false,
+  "document": {
+    "file_name": "Eurofins-Apple-Soil-SampleN4 A6 (1).PDF",
+    "page_count": 7,
+    "input_type": "pdf_text"
+  },
+  "report": {
+    "document_type": "soil_test_report",
+    "lab_name": "Eurofins Agro",
+    "lab_country": "NL",
+    "report_language": "en",
+    "report_id": "501557/006515093",
+    "report_date": {
+      "raw": "13-11-2024",
+      "iso": "2024-11-13",
+      "ambiguous": false
+    },
+    "sampling_date": {
+      "raw": "07-11-2024",
+      "iso": "2024-11-07",
+      "ambiguous": false
+    },
+    "received_date": {
+      "raw": "07-11-2024",
+      "iso": "2024-11-07",
+      "ambiguous": false
+    }
+  },
+  "samples": [
+    {
+      "id": "s1",
+      "lab_sample_ref": "Sample N4: A6",
+      "field_name": "A6",
+      "depth": {
+        "raw": "20 - 30 cm",
+        "top_cm": 20,
+        "bottom_cm": 30,
+        "source": {
+          "page": 6,
+          "text": "Soil layer: 20 - 30 cm"
+        }
+      },
+      "sampling_date": {
+        "raw": "07-11-2024",
+        "iso": "2024-11-07",
+        "ambiguous": false
+      },
+      "source": {
+        "page": 1,
+        "text": "Sample N4: A6"
+      }
+    }
+  ],
+  "_notes": [
+    "DD-MM proven by 13-11-2024 -> ambiguous=false.",
+    "field_name 'A6' is read from 'Sample N4: A6'. Confirm that A6 is the field/block and N4 the sample number.",
+    "Depth is client-supplied according to p.6."
+  ]
+}

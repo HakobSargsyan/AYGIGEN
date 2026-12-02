@@ -1,0 +1,64 @@
+id,sample_id,page,alt_pages,category,analyte_raw,analyte_code,pool,method_raw,method_code,method_page,value_raw,number,qualifier,unit_raw,unit_code,expressed_as,value_type,derived_from,range_raw,range_low,range_high,rating_label,rating_level,rating_source,flags,source_text,verified,note
+m1,s1,7,,chemical,Total nitrogen stock,n_total,stock,Em: NIRS,nirs,7,920,920,=,mg N/kg,mg/kg,N,measured,,,,,,,,accredited,Total nitrogen stock 920 mg N/kg,,
+m2,s1,7,,chemical,S-plant available,s,available,Em: CCL3,cacl2_0_01m,7,"34,6",34.6,=,mg S/kg,mg/kg,S,measured,,,,,,,,,"S-plant available 34,6 mg S/kg",,
+m3,s1,7,,chemical,Total sulphur stock,s,stock,Em: NIRS,nirs,7,710,710,=,mg S/kg,mg/kg,S,measured,,,,,,,,accredited,Total sulphur stock 710 mg S/kg,,
+m4,s1,7,,chemical,P-plant available,p,available,Em: CCL3 (Gw NEN 15923-1),cacl2_0_01m,7,"2,7",2.7,=,mg P/kg,mg/kg,P,measured,,,,,,,,accredited,"P-plant available 2,7 mg P/kg",,
+m5,s1,7,,chemical,P-soil stock,p,stock,PAL1: Gw NEN 5793,p_al,7,40,40,=,mg P2O5/100 g,mg/100g,P2O5,measured,,,,,,,,accredited,P-soil stock 40 mg P2O5/100 g,,
+m6,s1,7,,chemical,P-soil stock,p,stock,PAL1: Gw NEN 5793,p_al,7,17,17,=,mg P/100 g,mg/100g,P,measured,,,,,,,,accredited,P-soil stock 17 mg P/100 g,,
+m7,s1,7,,chemical,K-plant available,k,available,Em: CCL3,cacl2_0_01m,7,157,157,=,mg K/kg,mg/kg,K,measured,,,,,,,,,K-plant available 157 mg K/kg,,
+m8,s1,7,,chemical,K-soil stock,k,stock,Em: NIRS,nirs,7,"4,0",4,=,mmol+/kg,mmol(+)/kg,,measured,,,,,,,,,"K-soil stock 4,0 mmol+/kg",,
+m9,s1,7,,chemical,Ca-plant available,ca,available,Em: NIRS,nirs,7,"1,9",1.9,=,mmol Ca/l,mmol/l,Ca,measured,,,,,,,,,"Ca-plant available 1,9 mmol Ca/l",,
+m10,s1,7,,chemical,Ca-soil stock,ca,stock,Em: NIRS,nirs,7,242,242,=,mmol+/kg,mmol(+)/kg,,measured,,,,,,,,,Ca-soil stock 242 mmol+/kg,,
+m11,s1,7,,chemical,Mg-plant available,mg,available,Em: CCL3,cacl2_0_01m,7,427,427,=,mg Mg/kg,mg/kg,Mg,measured,,,,,,,,,Mg-plant available 427 mg Mg/kg,,
+m12,s1,7,,chemical,Mg-soil stock,mg,stock,Em: NIRS,nirs,7,"29,4",29.4,=,mmol+/kg,mmol(+)/kg,,measured,,,,,,,,,"Mg-soil stock 29,4 mmol+/kg",,
+m13,s1,7,,chemical,Na-plant available,na,available,Em: CCL3,cacl2_0_01m,7,184,184,=,mg Na/kg,mg/kg,Na,measured,,,,,,,,,Na-plant available 184 mg Na/kg,,
+m14,s1,7,,chemical,Na-soil stock,na,stock,Em: NIRS,nirs,7,"6,6",6.6,=,mmol+/kg,mmol(+)/kg,,measured,,,,,,,,,"Na-soil stock 6,6 mmol+/kg",,
+m15,s1,7,,chemical,Si-plant available,si,available,Em: CCL3,cacl2_0_01m,7,131210,131210,=,µg Si/kg,µg/kg,Si,measured,,,,,,,,indicative,Si-plant available 131210 ind) µg Si/kg,,
+m16,s1,7,,chemical,Fe-plant available,fe,available,Em: CCL3,cacl2_0_01m,7,4570,4570,=,µg Fe/kg,µg/kg,Fe,measured,,,,,,,,,Fe-plant available 4570 µg Fe/kg,,
+m17,s1,7,,chemical,Zn-plant available,zn,available,Em: CCL3,cacl2_0_01m,7,< 100,100,<,µg Zn/kg,µg/kg,Zn,measured,,,,,,,,,Zn-plant available < 100 µg Zn/kg,,
+m18,s1,7,,chemical,Mn-plant available,mn,available,Em: CCL3,cacl2_0_01m,7,< 260,260,<,µg Mn/kg,µg/kg,Mn,measured,,,,,,,,,Mn-plant available < 260 µg Mn/kg,,
+m19,s1,7,,chemical,Cu-plant available,cu,available,Em: CCL3,cacl2_0_01m,7,45,45,=,µg Cu/kg,µg/kg,Cu,measured,,,,,,,,,Cu-plant available 45 µg Cu/kg,,
+m20,s1,7,,chemical,Co-plant available,co,available,Em: CCL3,cacl2_0_01m,7,"5,5",5.5,=,µg Co/kg,µg/kg,Co,measured,,,,,,,,,"Co-plant available 5,5 µg Co/kg",,
+m21,s1,7,,chemical,B-plant available,b,available,Em: CCL3,cacl2_0_01m,7,1033,1033,=,µg B/kg,µg/kg,B,measured,,,,,,,,,B-plant available 1033 µg B/kg,,
+m22,s1,7,,chemical,Mo-plant available,mo,available,Em: CCL3,cacl2_0_01m,7,12,12,=,µg Mo/kg,µg/kg,Mo,measured,,,,,,,,,Mo-plant available 12 µg Mo/kg,,
+m23,s1,7,,chemical,Se-plant available,se,available,Em: CCL3,cacl2_0_01m,7,"4,9",4.9,=,µg Se/kg,µg/kg,Se,measured,,,,,,,,,"Se-plant available 4,9 µg Se/kg",,
+m24,s1,7,1,chemical,Acidity (pH),ph,,Em: NIRS,nirs,7,"6,8",6.8,=,,pH,,measured,,"> 6,4",6.4,,,,,,"Acidity (pH) 6,8",,same value also on p.1 (range + rating there)
+m25,s1,7,1,chemical,C-organic,soc,,Em: NIRS,nirs,7,"1,03",1.03,=,%,%,,measured,,,,,,,,accredited,"C-organic 1,03 %",,same value also on p.1 (range + rating there)
+m26,s1,7,1,chemical,Organic matter,om,,Em: NIRS,nirs,7,"2,6",2.6,=,%,%,,measured,,,,,,,,accredited,"Organic matter 2,6 %",,same value also on p.1 (range + rating there)
+m27,s1,7,,chemical,C-inorganic,c_inorganic,,Em: NIRS,nirs,7,"0,45",0.45,=,%,%,,measured,,,,,,,,,"C-inorganic 0,45 %",,
+m28,s1,7,1,chemical,Carbonate lime,carbonate_total,,Em: NIRS,nirs,7,"3,7",3.7,=,%,%,,measured,,"2,0 - 3,0",2.0,3.0,,,,,"Carbonate lime 3,7 %",,same value also on p.1 (range + rating there)
+m29,s1,7,1,physical,Clay (<2 µm),clay,,Em: NIRS,nirs,7,30,30,=,%,%,,measured,,,,,,,,,Clay (<2 µm) 30 %,,same value also on p.1 (range + rating there)
+m30,s1,7,1,physical,Silt (2-50 µm),silt,,Em: NIRS,nirs,7,53,53,=,%,%,,measured,,,,,,,,,Silt (2-50 µm) 53 %,,same value also on p.1 (range + rating there)
+m31,s1,7,1,physical,Sand (>50 µm),sand,,Em: NIRS,nirs,7,11,11,=,%,%,,measured,,,,,,,,,Sand (>50 µm) 11 %,,same value also on p.1 (range + rating there)
+m32,s1,7,1,chemical,Cation Exchange Cap.(CEC),cec,,Em: NIRS,nirs,7,263,263,=,mmol+/kg,mmol(+)/kg,,measured,,> 224,224,,,,,,Cation Exchange Cap.(CEC) 263 mmol+/kg,,same value also on p.1 (range + rating there)
+m33,s1,7,,physical,Bulk density,bulk_density,,Em: NIRS,nirs,7,1439,1439,=,kg/m,kg/m3,,measured,,,,,,,,,Bulk density 1439 kg/m,,PREFILL: unit printed as kg/m with superscript 3 on the line above -> kg/m3
+m34,s1,1,,chemical,Total N stock,n_total,stock,,calculated,,1320,1320,=,kg N/ha,kg/ha,N,derived,m1,1200 - 1800,1200,1800,,,,,Total N stock kg N/ha 1320,,
+m35,s1,1,,chemical,C/N ratio,c_n_ratio,,,calculated,,11,11,=,,ratio,,derived,,13 - 17,13,17,,,,,C/N ratio 11,,calculated by the lab (p.7 note); source values not identifiable
+m36,s1,1,,chemical,S-plant available,s,available,,calculated,,50,50,=,kg S/ha,kg/ha,S,derived,m2,20 - 30,20,30,,,,,S-plant available kg S/ha 50,,
+m37,s1,1,,chemical,Total S stock,s,stock,,calculated,,1020,1020,=,kg S/ha,kg/ha,S,derived,m3,260 - 485,260,485,,,,,Total S stock kg S/ha 1020,,
+m38,s1,1,,chemical,P-plant available,p,available,,calculated,,"3,9",3.9,=,kg P/ha,kg/ha,P,derived,m4,"2,6 - 4,3",2.6,4.3,,,,,"P-plant available kg P/ha 3,9",,
+m39,s1,1,,chemical,P-soil stock,p,stock,,calculated,,250,250,=,kg P/ha,kg/ha,P,derived,m5;m6,220 - 285,220,285,,,,,P-soil stock kg P/ha 250,,
+m40,s1,1,,chemical,K-plant available,k,available,,calculated,,225,225,=,kg K/ha,kg/ha,K,derived,m7,100 - 160,100,160,,,,,K-plant available kg K/ha 225,,
+m41,s1,1,,chemical,K-soil stock,k,stock,,calculated,,225,225,=,kg K/ha,kg/ha,K,derived,m8,565 - 940,565,940,,,,,K-soil stock kg K/ha 225,,
+m42,s1,1,,chemical,Ca-plant available,ca,available,,calculated,,220,220,=,kg Ca/ha,kg/ha,Ca,derived,m9,105 - 240,105,240,,,,,Ca-plant available kg Ca/ha 220,,
+m43,s1,1,,chemical,Ca-soil stock,ca,stock,,calculated,,6430,6430,=,kg Ca/ha,kg/ha,Ca,derived,m10,5740 - 7305,5740,7305,,,,,Ca-soil stock kg Ca/ha 6430,,
+m44,s1,1,,chemical,Mg-plant available,mg,available,,calculated,,615,615,=,kg Mg/ha,kg/ha,Mg,derived,m11,100 - 160,100,160,,,,,Mg-plant available kg Mg/ha 615,,
+m45,s1,1,,chemical,Mg-soil stock,mg,stock,,calculated,,515,515,=,kg Mg/ha,kg/ha,Mg,derived,m12,260 - 435,260,435,,,,,Mg-soil stock kg Mg/ha 515,,
+m46,s1,1,,chemical,Na-plant available,na,available,,calculated,,265,265,=,kg Na/ha,kg/ha,Na,derived,m13,22 - 43,22,43,,,,,Na-plant available kg Na/ha 265,,
+m47,s1,1,,chemical,Na-soil stock,na,stock,,calculated,,218,218,=,kg Na/ha,kg/ha,Na,derived,m14,24 - 43,24,43,,,,,Na-soil stock kg Na/ha 218,,
+m48,s1,1,,chemical,Si-plant available,si,available,,calculated,,188810,188810,=,g Si/ha,g/ha,Si,derived,m15,8630 - 37410,8630,37410,,,,,Si-plant available g Si/ha 188810,,
+m49,s1,1,,chemical,Fe-plant available,fe,available,,calculated,,6580,6580,=,g Fe/ha,g/ha,Fe,derived,m16,3600 - 6480,3600,6480,,,,,Fe-plant available g Fe/ha 6580,,
+m50,s1,1,,chemical,Zn-plant available,zn,available,,calculated,,< 140,140,<,g Zn/ha,g/ha,Zn,derived,m17,720 - 1080,720,1080,,,,,Zn-plant available g Zn/ha < 140,,
+m51,s1,1,,chemical,Mn-plant available,mn,available,,calculated,,< 370,370,<,g Mn/ha,g/ha,Mn,derived,m18,1440 - 1870,1440,1870,,,,,Mn-plant available g Mn/ha < 370,,
+m52,s1,1,,chemical,Cu-plant available,cu,available,,calculated,,65,65,=,g Cu/ha,g/ha,Cu,derived,m19,60 - 95,60,95,,,,,Cu-plant available g Cu/ha 65,,
+m53,s1,1,,chemical,Co-plant available,co,available,,calculated,,10,10,=,g Co/ha,g/ha,Co,derived,m20,5 - 10,5,10,,,,,Co-plant available g Co/ha 10,,
+m54,s1,1,,chemical,B-plant available,b,available,,calculated,,1485,1485,=,g B/ha,g/ha,B,derived,m21,230 - 315,230,315,,,,,B-plant available g B/ha 1485,,
+m55,s1,1,,chemical,Mo-plant available,mo,available,,calculated,,20,20,=,g Mo/ha,g/ha,Mo,derived,m22,140 - 7200,140,7200,,,,,Mo-plant available g Mo/ha 20,,
+m56,s1,1,,chemical,Se-plant available,se,available,,calculated,,"7,1",7.1,=,g Se/ha,g/ha,Se,derived,m23,"5,0 - 6,5",5.0,6.5,,,,,"Se-plant available g Se/ha 7,1",,
+m57,s1,1,,chemical,CEC-saturation,base_saturation,,,calculated,,100,100,=,%,%,,derived,,> 95,95,,,,,,CEC-saturation % 100,,calculated by the lab (p.7 note); source values not identifiable
+m58,s1,1,,chemical,Ca-saturation,ca_saturation,,,calculated,,85,85,=,%,%,,derived,,80 - 90,80,90,,,,,Ca-saturation % 85,,calculated by the lab (p.7 note); source values not identifiable
+m59,s1,1,,chemical,Mg-saturation,mg_saturation,,,calculated,,11,11,=,%,%,,derived,,"6,0 - 10",6.0,10,,,,,Mg-saturation % 11,,calculated by the lab (p.7 note); source values not identifiable
+m60,s1,1,,chemical,K-saturation,k_saturation,,,calculated,,"1,5",1.5,=,%,%,,derived,,"2,0 - 4,0",2.0,4.0,,,,,"K-saturation % 1,5",,calculated by the lab (p.7 note); source values not identifiable
+m61,s1,1,,chemical,Na-saturation,na_saturation,,,calculated,,"2,5",2.5,=,%,%,,derived,,"1,0 - 1,5",1.0,1.5,,,,,"Na-saturation % 2,5",,calculated by the lab (p.7 note); source values not identifiable
+m62,s1,1,,chemical,H-saturation,h_saturation,,,calculated,,"< 0,1",0.1,<,%,%,,derived,,"< 1,0",,1.0,,,,,"H-saturation % < 0,1",,calculated by the lab (p.7 note); source values not identifiable
+m63,s1,1,,chemical,Al-saturation,al_saturation,,,calculated,,"< 0,1",0.1,<,%,%,,derived,,"< 1,0",,1.0,,,,,"Al-saturation % < 0,1",,calculated by the lab (p.7 note); source values not identifiable

@@ -97,8 +97,10 @@
 
 ## Փուլ 2 — Test set / ground truth (~40 րոպե)
 
-- [ ] Յուրաքանչյուր հաշվետվության համար **ձեռքով** լրացնել golden JSON-ը → `data/golden/`
-- [ ] Գրել **annotation guideline** (1 էջ) → `docs/annotation_guideline.md`
+- [x] Pre-fill. սովորական parser (regex, **ոչ LLM**) → `data/golden/<id>/*.csv` (AGRI 22, Eurofins 63 + 34 rec., PSU 14 + 4 rec.)
+- [x] Converter. `tools/build_golden.py`, որը մերժում է չհաստատված տողերը և ստուգում schema-ն ու grounding-ը
+- [ ] **Մարդու ստուգում.** ամեն տող համեմատել էջի **նկարի** հետ, լրացնել rating-ները և AGRI Cu/B-ն, դնել `verified=y` → `build_golden.py`
+- [x] Գրել **annotation guideline** → [`docs/annotation_guideline.md`](docs/annotation_guideline.md)
   - ինչն է measurement, ինչն է advice
   - ինչպես նշել աղբյուրը
   - ինչ անել, երբ արժեքը ընթեռնելի չէ

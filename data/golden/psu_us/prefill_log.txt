@@ -1,0 +1,3 @@
+Pre-fill log for psu_us (plain parser, no LLM). Check every row against the page IMAGE.
+measurements: 14  recommendations: 4
+

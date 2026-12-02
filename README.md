@@ -13,6 +13,10 @@ A grower uploads a soil lab report (PDF or photo). The feature reads it and **pr
 | [`docs/report_survey.md`](docs/report_survey.md) · [html](docs/report_survey.html) | How the 3 example reports differ, and what that means for the schema |
 | [`docs/schema.md`](docs/schema.md) · [html](docs/schema.html) | Output schema v1 and the reason for every field |
 | [`schema/soil_report.schema.json`](schema/soil_report.schema.json) | Machine-readable JSON Schema |
+| [`docs/annotation_guideline.md`](docs/annotation_guideline.md) | How golden labels are made and checked |
+| `data/golden/<id>/` | Golden-label annotation sheets (CSV + `report.json`), verified by hand |
+| `tools/prefill_golden.py` | Pre-fills the annotation sheets from the PDF text layer (plain parser, no LLM) |
+| `tools/build_golden.py` | Builds `data/golden/<id>.golden.json` from verified sheets (schema + grounding checks) |
 | `data/reports/` | The 3 example reports (PDF) |
 | `data/report_images/` | Every page rendered to PNG at 200 DPI |
 
