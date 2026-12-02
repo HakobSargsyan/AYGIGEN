@@ -15,8 +15,8 @@ Model `claude-haiku-5-5`, mode `hybrid`, effort `medium`, prompt `v1`.
 | pool_accuracy | 0.95 | 1.00 | 0.90 |
 | method_accuracy | 0.89 | 0.78 | 1.00 |
 | provenance_page_accuracy | 1.00 | 1.00 | 1.00 |
-| rating_accuracy | – | – | – |
-| range_accuracy | 1.00 | 1.00 | – |
+| rating_accuracy | - | - | - |
+| range_accuracy | 1.00 | 1.00 | - |
 | derived_found | 0.71 | 1.00 | 0.43 |
 | hallucination_rate | 0.00 | 0.00 | 0.00 |
 | advice_leakage | 0 | 0 | 0 |
@@ -33,12 +33,12 @@ Model `claude-haiku-5-5`, mode `hybrid`, effort `medium`, prompt `v1`.
 
 | Field | eurofins_nl | psu_us |
 |---|---|---|
-| document_type | ✓ | ✓ |
-| lab_country | ✓ | ✓ |
-| report_language | ✓ | ✓ |
-| report_date | ✓ | ✓ |
-| sampling_date | ✓ | ✓ |
-| depth | ✓ | ✓ |
+| document_type | yes | yes |
+| lab_country | yes | yes |
+| report_language | yes | yes |
+| report_date | yes | yes |
+| sampling_date | yes | yes |
+| depth | yes | yes |
 
 ## Errors
 

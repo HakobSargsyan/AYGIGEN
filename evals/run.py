@@ -69,7 +69,7 @@ def _golden(rid: str, allow_draft: bool):
 
 def _fmt(v):
     if v is None:
-        return "–"
+        return "-"
     if isinstance(v, float):
         return f"{v:.2f}"
     return str(v)
@@ -126,7 +126,7 @@ def do_score(args) -> None:
     L += ["| Metric | All | " + " | ".join(per) + " |", "|---|---|" + "---|" * len(per)]
     for k in HEADLINE:
         L.append(f"| {k} | {_fmt(agg[k])} | " + " | ".join(_fmt(per[r][k]) for r in per) + " |")
-    L.append("| route | | " + " | ".join(per[r]["route"] or "–" for r in per) + " |")
+    L.append("| route | | " + " | ".join(per[r]["route"] or "-" for r in per) + " |")
     L.append("| counts pred/gold/matched | " + f"{tot['pred']}/{tot['gold']}/{tot['matched']} | "
              + " | ".join(f"{per[r]['counts']['pred']}/{per[r]['counts']['gold']}/{per[r]['counts']['matched']}" for r in per) + " |")
     L.append(f"| cost USD | {agg['cost_usd']:.3f} | " + " | ".join(_fmt(per[r]['extraction'].get('cost_usd')) for r in per) + " |")
@@ -134,7 +134,7 @@ def do_score(args) -> None:
              + " | ".join(f"{per[r]['extraction'].get('latency_ms', 0)/1000:.0f}" for r in per) + " |")
     L += ["", "## Report-level fields", "", "| Field | " + " | ".join(per) + " |", "|---|" + "---|" * len(per)]
     for f in next(iter(per.values()))["report_fields"]:
-        L.append(f"| {f} | " + " | ".join("✓" if per[r]["report_fields"][f] else "✗" for r in per) + " |")
+        L.append(f"| {f} | " + " | ".join("yes" if per[r]["report_fields"][f] else "NO" for r in per) + " |")
     L += ["", "## Errors", ""]
     for r, s in per.items():
         L.append(f"### {r}  (golden: {s['golden']})")

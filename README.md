@@ -2,7 +2,7 @@
 
 A grower uploads a soil lab report (PDF or photo). The feature reads it and **proposes** each measurement as a structured value, with a link to where it came from in the report. Lab advice is kept separate from measurements. Reports come from different labs, countries and languages.
 
-> **Status (2026-12-02):** work in progress. Research, output schema, pipeline (v1) and eval harness are built. Golden labels are pre-filled and awaiting human verification; first real model runs and the design doc are next.
+> **Status (2026-12-03):** v1 complete: research, output schema, pipeline, eval harness, first measured runs (Claude Haiku 5.5) and the design doc. **Start with [DESIGN.md](DESIGN.md).** Golden labels are pre-filled by a non-LLM parser and awaiting human verification, so the reported numbers are provisional.
 
 ## Run it
 
@@ -31,6 +31,57 @@ uv run python -m evals.run all --name opus55_hybrid
 Results go to `results/<name>/`: one output JSON per report, `metrics.json` and a readable `report.md`.
 Add `--allow-draft` to score against golden labels that are not yet human-verified (the report then says so).
 
+## Golden labels: generate them from the PDFs
+
+The golden labels are the "right answers" the model is scored against. A plain parser builds them from the PDFs, with no LLM involved. The whole chain is Python and needs no API key:
+
+```bash
+uv run python tools/prefill_golden.py --force      # PDFs -> data/golden/<id>/ (CSV sheets, report.json, prefill_log.txt)
+uv run python tools/build_golden.py --draft        # sheets -> data/golden/<id>.draft.json (schema + grounding checked)
+uv run python -m evals.run score --name haiku55_hybrid --allow-draft   # score a run against them
+```
+
+- The output is deterministic: running it again gives byte-identical files.
+- `--force` overwrites the sheets, **including any manual verification**. Commit verified sheets first, or leave out `--force` (the script skips existing sheets).
+- AGRI produces no draft JSON on purpose. The parser cannot read Cu and B from the misaligned text layer, so they stay empty until a person fills them from the page.
+
+**Draft vs golden.** A `<id>.draft.json` holds what the parser read. Numbers, units, methods and derived links are filled, but lab ratings (bar graphics) and values that exist only on the visible page are missing. It is marked `"verified_by_human": false`, and an eval report scored against it says so in bold. A `<id>.golden.json` is built only after a person has checked every row (next section). It fills the gaps and removes the "provisional" label from the results.
+
+## Check the golden labels yourself
+
+The golden labels (the "right answers" the model is scored against) are pre-filled by a plain parser, **not an LLM**, and must be checked by a person. Anyone, including a reviewer, can repeat that check. Full rules: [`docs/annotation_guideline.md`](docs/annotation_guideline.md).
+
+1. Open the sheets for one report (start with `psu_us`, 14 + 4 rows) next to the PDF:
+   - `data/golden/<id>/measurements.csv`, `recommendations.csv`, `report.json`
+   - read `data/golden/<id>/prefill_log.txt` first: it lists what the parser could not do
+   - compare with the **visible page** (the PDF, or `data/report_images/…/page-N.png`), not with copied PDF text; the text layer can be wrong (AGRI Cu/B)
+2. For each row: fix any wrong cell, fill the lab rating from the bar graphic (`rating_label`, `rating_level`, `rating_source=graphic`), and write `y` in the `verified` column. In PyCharm: right-click the CSV → *Edit as Table*.
+3. Once **every row of a file has been checked**, you can mark the whole file in one go instead of typing `y` per row:
+
+   ```bash
+   uv run python -c "
+   import csv,sys; f=sys.argv[1]; r=list(csv.DictReader(open(f,encoding='utf-8')))
+   for x in r: x['verified']='y'
+   w=csv.DictWriter(open(f,'w',newline='',encoding='utf-8'),fieldnames=r[0].keys()); w.writeheader(); w.writerows(r)
+   print(len(r),'rows marked verified in',f)
+   " data/golden/psu_us/measurements.csv
+   ```
+
+   Run it again with `recommendations.csv`. Only do this after checking. It is a signature, and an unchecked `y` turns a draft into false ground truth.
+4. In `report.json`, check the metadata and the `_notes` decisions, then set `"verified": true`.
+5. Build the golden file. It refuses unverified rows and validates the schema and grounding:
+
+   ```bash
+   uv run python tools/build_golden.py psu_us
+   ```
+
+   `OK` writes `data/golden/psu_us.golden.json`. A `WARN` on grounding means the text layer disagrees with the page; that is expected for AGRI Cu/B.
+6. Re-score the existing runs against the checked labels. No API calls, free:
+
+   ```bash
+   uv run python -m evals.run score --name haiku55_hybrid
+   ```
+
 ## How it works
 
 ```
@@ -51,10 +102,12 @@ file ─► ingest ─► Claude call ─► normalise ─► checks ─► rout
 | `soil_extract/checks.py` | Deterministic checks and routing (docs/schema.md §6) |
 | `evals/metrics.py` · `evals/run.py` | Matching against golden labels and the metrics |
 
-## What's here so far
+## What's here
 
 | Path | What |
 |---|---|
+| [`DESIGN.md`](DESIGN.md) · [html](docs/design.html) | **Design doc**: scope, schema, methods, test set, metrics, thresholds, integration, regression, monitoring |
+| [`results/`](results/) | Run outputs and metrics: [`haiku55_hybrid/report.md`](results/haiku55_hybrid/report.md), [mode comparison](results/comparison.md) |
 | [`PLAN.md`](PLAN.md) | Working plan by phase (in Armenian) |
 | [`AI_WORKFLOW.md`](AI_WORKFLOW.md) | AI tools used and how, logged step by step |
 | [`docs/report_survey.md`](docs/report_survey.md) · [html](docs/report_survey.html) | How the 3 example reports differ, and what that means for the schema |

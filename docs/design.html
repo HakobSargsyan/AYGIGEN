@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design: soil reports</title>
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee7; --text:#1d1f1c; --muted:#5f645c;
+  --border:#dddad0; --accent:#2f6b3a; --accent-soft:#e3efe3;
+  --ok:#2f6b3a; --ok-bg:#e3efe3; --warn:#8a5a00; --warn-bg:#fbefd6; --bad:#9b2c2c; --bad-bg:#f8e1e1;
+  --info:#2b5a8a; --info-bg:#e2ecf6; --code-bg:#efede6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141613; --surface:#1c1f1b; --surface-2:#242822; --text:#e8eae4; --muted:#a3a99e;
+    --border:#33382f; --accent:#7fc08a; --accent-soft:#223326;
+    --ok:#7fc08a; --ok-bg:#1f3323; --warn:#e8b65a; --warn-bg:#3a2e16; --bad:#f08f8f; --bad-bg:#3d2020;
+    --info:#86b4e3; --info-bg:#1d2b3a; --code-bg:#262a24;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141613; --surface:#1c1f1b; --surface-2:#242822; --text:#e8eae4; --muted:#a3a99e;
+  --border:#33382f; --accent:#7fc08a; --accent-soft:#223326;
+  --ok:#7fc08a; --ok-bg:#1f3323; --warn:#e8b65a; --warn-bg:#3a2e16; --bad:#f08f8f; --bad-bg:#3d2020;
+  --info:#86b4e3; --info-bg:#1d2b3a; --code-bg:#262a24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 80px}
+header{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:28px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:20px;margin:44px 0 14px;padding-top:8px;border-top:1px solid var(--border)}
+h3{font-size:16px;margin:26px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+nav.toc a{font-size:13px;color:var(--accent);text-decoration:none;padding:3px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
+nav.toc a:hover{background:var(--accent-soft)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .thumbs{display:flex;gap:6px;padding:10px;background:var(--surface-2);overflow-x:auto}
+.card .thumbs a{flex:0 0 auto}
+.card .thumbs img{height:150px;width:auto;border:1px solid var(--border);border-radius:4px;background:#fff;display:block}
+.card .body{padding:14px 16px}
+.card h3{margin:0 0 4px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:13.5px}
+.card dt{color:var(--muted)}
+.card dd{margin:0}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--border)}
+th{background:var(--surface-2);font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.c{text-align:center}
+
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.bad{background:var(--bad-bg);color:var(--bad)}
+.info{background:var(--info-bg);color:var(--info)}
+.none{color:var(--muted)}
+
+.scorecard{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 18px}
+.score{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.score .k{font-size:13px;color:var(--muted)}
+.score .v{font-size:15px;font-weight:600;margin-top:4px}
+
+.item{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:14px 0}
+.item.gap{border-left-color:var(--bad)}
+.item h3{margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.arrow{background:var(--accent-soft);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+.arrow b{color:var(--accent)}
+.trap{background:var(--warn-bg);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+.trap b{color:var(--warn)}
+ul{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.finding{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.finding .id{font:600 12px ui-monospace,monospace;color:var(--accent)}
+.finding h3{margin:2px 0 6px;font-size:15.5px}
+.finding .tag{float:right}
+
+figure{margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
+figure .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure pre{margin:0;font:12.5px/1.45 ui-monospace,monospace;background:var(--code-bg);padding:10px;border-radius:6px;overflow-x:auto;white-space:pre}
+figure .lbl{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.hl{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.hl-ok{background:var(--ok-bg);color:var(--ok);font-weight:600}
+
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.checklist input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:0 0 auto}
+.checklist label.done{opacity:.6}
+.checklist label.done span{text-decoration:line-through}
+.progress{font-size:13px;color:var(--muted)}
+ol{padding-left:22px}
+footer{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
+
+@media (max-width:640px){
+  h1{font-size:23px}
+  figure .pair{grid-template-columns:1fr}
+  .card .thumbs img{height:120px}
+}
+</style>
+<style>
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.principle{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.principle .n{font:600 12px ui-monospace,monospace;color:var(--accent)}
+.principle h3{margin:2px 0 4px;font-size:15px}
+.principle p{margin:0;font-size:14px;color:var(--muted)}
+
+.struct{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.blk{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.blk .nm{font:600 13.5px ui-monospace,monospace}
+.blk .ds{font-size:13px;color:var(--muted);margin-top:3px}
+.blk.ctx{border-top:4px solid var(--muted)}
+.blk.data{border-top:4px solid var(--accent)}
+.blk.advice{border-top:4px solid var(--warn)}
+.blk.flag{border-top:4px solid var(--bad)}
+.blk.span2{grid-column:span 2}
+.blk.span3{grid-column:span 3}
+.blk.span4{grid-column:span 4}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:6px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.wall{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:13.5px;margin-top:4px}
+
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px;align-items:stretch;margin:14px 0}
+.ex .printed{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
+.ex .printed .row{font:14px/1.5 ui-monospace,monospace;background:var(--surface-2);border-radius:6px;padding:8px 10px;margin:6px 0}
+.ex .printed .note{font-size:13px;color:var(--muted)}
+.ex pre{margin:0;font:12.5px/1.5 ui-monospace,monospace;background:var(--code-bg);padding:12px;border-radius:10px;overflow-x:auto;white-space:pre;border:1px solid var(--border)}
+.k{color:var(--info)} .s{color:var(--ok)} .nu{color:var(--warn)} .c{color:var(--muted);font-style:italic}
+.ex h3{grid-column:1/-1;margin:0}
+
+.rules{counter-reset:r;list-style:none;padding:0}
+.rules li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px 10px 44px;margin:8px 0;position:relative}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:600 12px/22px system-ui;text-align:center}
+.rules .eg{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+.never{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+.never div{background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:10px 12px;font-size:14px}
+.never b{display:block}
+.never span{color:var(--text);opacity:.85;font-size:13px}
+
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0}
+.step{flex:1 1 170px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;position:relative}
+.step .n{font:600 12px ui-monospace,monospace;color:var(--accent)}
+.step h3{margin:2px 0 4px;font-size:14.5px}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.routes div{border-radius:8px;padding:10px 12px;font-size:14px}
+
+@media (max-width:640px){
+  .struct{grid-template-columns:1fr 1fr}
+  .blk.span3,.blk.span4{grid-column:span 2}
+  .ex{grid-template-columns:1fr}
+  .routes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Design: soil lab report → measurement proposals</h1>
+  <p class="sub">A grower uploads a soil lab report (PDF or photo). The system proposes each measurement with a link to where it came from, keeps the lab's advice separate, and works across labs, countries and languages. The grower confirms before anything is stored.</p>
+  <div class="meta">
+    <span class="pill">2026-12-03</span>
+    <span class="pill">v1: CLI + checks + eval</span>
+    <span class="pill">Results: provisional (golden labels being verified)</span>
+    <span class="pill">Source: DESIGN.md</span>
+  </div>
+  <nav class="toc">
+    <a href="#scope">1. Scope</a>
+    <a href="#schema">2. Schema</a>
+    <a href="#methods">3. Methods</a>
+    <a href="#testset">4. Test set</a>
+    <a href="#metrics">5. Metrics</a>
+    <a href="#thresholds">6. Thresholds</a>
+    <a href="#results">7. Results</a>
+    <a href="#integration">8. Integration</a>
+    <a href="#regression">9. Regression</a>
+    <a href="#monitoring">10. Monitoring</a>
+    <a href="#next">11. Next</a>
+  </nav>
+</header>
+
+<p><b>What exists in the repo (v1):</b> a CLI (<code>file → JSON</code>), deterministic checks and routing, golden labels for the 3 example reports (pre-filled by a non-LLM parser, awaiting human verification), an eval harness, and first measured runs. Backend integration, UI and monitoring are designed here, not built: AygiGen already has an agent harness, so v1 is one well-tested capability it can call.</p>
+<p>Related: <a href="report_survey.html">report survey</a> · <a href="schema.html">output schema</a> · <a href="annotation_guideline.md">annotation guideline</a> · <a href="../results/haiku55_hybrid/report.md">eval report</a> · <a href="../results/comparison.md">mode comparison</a> · <a href="../AI_WORKFLOW.md">AI workflow</a></p>
+
+<div class="scorecard">
+  <div class="score"><div class="k">Hallucinated values</div><div class="v">0</div></div>
+  <div class="score"><div class="k">Advice leaked into measurements</div><div class="v">0</div></div>
+  <div class="score"><div class="k">Eurofins values found</div><div class="v">63 / 63</div></div>
+  <div class="score"><div class="k">Value accuracy (matched)</div><div class="v">1.00</div></div>
+  <div class="score"><div class="k">Cost, 3 reports (Haiku 5.5)</div><div class="v">$0.06</div></div>
+  <div class="score"><div class="k">Review catch rate (errors flagged)</div><div class="v" style="color:var(--bad)">0 %</div></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="scope">1. Problem and scope</h2>
+<p>The three example reports already show the real difficulty (<a href="report_survey.html">survey</a>):</p>
+<div class="findings">
+  <div class="finding"><div class="id">METHOD</div><h3>Same nutrient, different meaning</h3>P measured by 4 methods (Olsen, Mehlich-3, CaCl2, P-AL), not comparable, and the method is printed in 3 different places: footer, superscript legend, per row.</div>
+  <div class="finding"><div class="id">UNITS</div><h3>Units and chemical forms</h3>ppm, ‰, mmol+/kg, kg/ha, g/ha, lb/A. P vs P2O5 (×2.29). Per-area values calculated from concentrations.</div>
+  <div class="finding"><div class="id">ADVICE</div><h3>Advice looks like data</h3><code>Potassium (K2O) 230 kg/ha</code> on Eurofins p.2 is a recommendation, printed like a result.</div>
+  <div class="finding"><div class="id">RATINGS</div><h3>Ratings are graphics</h3>All three labs show their rating only as a bar, so there is no text to read.</div>
+  <div class="finding"><div class="id">TEXT LAYER</div><h3>The text layer lies</h3>AGRI: Cu and B sit one row away from their labels in the PDF text, plus a hidden line that is not on the page.</div>
+  <div class="finding"><div class="id">TRAPS</div><h3>Traps</h3><code>&lt; 140</code> detection limits, target ranges beside results, ambiguous <code>06/11/2014</code>, a field name that exists only in the file name.</div>
+</div>
+<div class="routes">
+  <div class="ok"><b>In scope (v1)</b><br>Chemical and basic physical values with method, unit, chemical form, qualifier, reference range, lab rating and provenance. Lab recommendations and notes, kept separate. Report metadata. Digital PDFs, scans and photos.</div>
+  <div class="bad"><b>Out of scope (v1)</b><br>Our own ratings or advice. Method ↔ method and per-area ↔ concentration conversions. Biology and structure scores (skipped with a warning). Tissue, water and manure reports (rejected). Handwriting (flagged). Personal data (no field for it).</div>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="schema">2. Output schema</h2>
+<p>Full definition in <code>schema/soil_report.schema.json</code>, with the reason for every field in <a href="schema.html">schema.html</a>.</p>
+<div class="principles">
+  <div class="principle"><div class="n">1</div><h3>Proposals, not facts</h3><p>Every value goes to the grower for confirmation.</p></div>
+  <div class="principle"><div class="n">2</div><h3>Raw next to code</h3><p><code>"Fosforo assim. P"</code> next to <code>p</code>. The original is never lost.</p></div>
+  <div class="principle"><div class="n">3</div><h3>The model reads, code converts</h3><p>Safe-unit whitelist only. Never across methods, never per-area ↔ concentration.</p></div>
+  <div class="principle"><div class="n">4</div><h3>Meaning = analyte + method + pool + form</h3><p><code>(p, olsen, available, P)</code> ≠ <code>(p, mehlich3, –, P2O5)</code>.</p></div>
+  <div class="principle"><div class="n">5</div><h3>Measured vs derived</h3><p>Calculated values are kept, marked and linked with <code>derived_from</code>: nothing is dropped and nothing is double-counted.</p></div>
+  <div class="principle"><div class="n">6</div><h3>Provenance on every value</h3><p><code>{page, verbatim visible text}</code>. The method has its own source.</p></div>
+  <div class="principle"><div class="n">7</div><h3>Measurements ≠ advice</h3><p>Separate arrays: <code>measurements</code> / <code>recommendations</code> / <code>lab_notes</code>.</p></div>
+  <div class="principle"><div class="n">8</div><h3>Nothing assumed</h3><p>A missing method, depth or rating is <code>null</code> plus a warning, never a typical value.</p></div>
+  <div class="principle"><div class="n">9</div><h3>Pipeline fields</h3><p><code>normalized</code>, <code>extraction</code>, <code>review</code> are filled by code, never by the model.</p></div>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="methods">3. Models and methods</h2>
+<div class="pipe">
+  <div class="step"><div class="n">1 · ingest.py</div><h3>Ingest</h3><p>Digital PDF / scan / photo; render pages; read the text layer.</p></div>
+  <div class="step"><div class="n">2 · llm.py</div><h3>One Claude call</h3><p>Schema + 9 rules in the system prompt. JSON validated; one repair round with the exact errors.</p></div>
+  <div class="step"><div class="n">3 · normalize.py</div><h3>Normalise</h3><p>Safe unit conversions only, to element form.</p></div>
+  <div class="step"><div class="n">4 · checks.py</div><h3>Checks</h3><p>Schema, grounding, vocabulary, plausibility, consistency.</p></div>
+  <div class="step"><div class="n">5</div><h3>Route</h3><p><code>auto_ok</code> / <code>needs_review</code> / <code>rejected</code>, with per-item issues.</p></div>
+</div>
+<p>Why <b>one call, not an agent</b>: it is cheaper, faster and easier to test, and AygiGen's harness already provides orchestration.</p>
+
+<div class="item gap">
+  <h3>Why not structured outputs <span class="badge warn">decision</span></h3>
+  We first enforced the schema with the API's structured outputs. The API refused it: at most <b>16 nullable/union fields</b> per schema, and ours has 30+, because every "may be null" field counts. Fitting under the limit would have removed the nulls that mean "not printed". So the schema goes into the prompt, the reply is validated, and an invalid reply gets one repair round. The final output is always validated against the full schema.
+</div>
+
+<div class="item">
+  <h3>Grounding: the hallucination detector</h3>
+  <code>source.text</code> must appear on the cited page, and <code>value.raw</code> must appear inside it. If the snippet is not verbatim but its words and value are all on that page, it counts as a <b>weak</b> match and goes to review instead of being rejected (AGRI's misaligned text layer is the reason). Scans and photos need an OCR step for grounding; that is not built in v1, and those documents are reported as "grounding not checked".
+</div>
+
+<h3>Input modes compared (Claude Haiku 5.5, same prompt)</h3>
+<div class="tablewrap"><table>
+  <tr><th></th><th>text</th><th>image</th><th>hybrid</th></tr>
+  <tr><td>PSU recall</td><td>0.71</td><td>0.50</td><td>0.71</td></tr>
+  <tr><td>Lab ratings read (bar graphics)</td><td><span class="badge bad">0</span></td><td>AGRI 12, PSU 4</td><td>AGRI 11, PSU 4</td></tr>
+  <tr><td>AGRI Cu / B (image: 1,1 / 0,5)</td><td>correct</td><td>correct</td><td>correct</td></tr>
+  <tr><td>Hallucinations</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>Cost, AGRI + PSU</td><td>$0.013</td><td>$0.021</td><td>$0.016</td></tr>
+  <tr><td>Decision</td><td>cannot see ratings; no photos</td><td>fallback when there is no text layer</td><td><span class="badge ok">default</span></td></tr>
+</table></div>
+<div class="arrow"><b>Model choice.</b> Only Haiku 5.5 was measured (the API budget was about $0.17). Sonnet 5.5 and Opus 5.5 run with <code>--model</code>. The rule: <b>pick the cheapest model that passes the gates in §6</b> on the verified set. Haiku's remaining errors are coding errors, not reading errors, so an alias table plus Haiku may pass. If not, Sonnet 5.5 is next.</div>
+
+<!-- ============ 4 ============ -->
+<h2 id="testset">4. Test set and experts</h2>
+<h3>Now: 3 reports, golden labels the model never touched</h3>
+<ol class="rules">
+  <li>A plain parser, <b>not an LLM</b>, pre-fills the annotation sheets.<span class="eg">tools/prefill_golden.py, which leaves AGRI Cu/B empty because it cannot read them.</span></li>
+  <li>A person checks every row against the <b>page image</b>, not the PDF text, and marks it <code>verified</code>.<span class="eg">tools/build_golden.py refuses to build until every row is verified, then runs the schema and grounding checks.</span></li>
+  <li>Annotators follow the same 9 rules as the model.<span class="eg">Otherwise the eval would measure disagreement about conventions, not quality.</span></li>
+</ol>
+<div class="trap"><b>Anchoring risk:</b> a pre-filled value looks right. Mitigations: check against the image, and the AGRI Cu/B rows work as a built-in test.</div>
+<h3>Building it out with domain experts</h3>
+<ul>
+  <li><b>Sampling:</b> stratify by lab, country and language, format (digital / scan / photo) and layout family; at least 10 reports per stratum that matters commercially. Add the known gaps: multi-sample reports, photos, scans, handwriting, non-Latin scripts, and non-soil documents (which should be rejected).</li>
+  <li><b>Photos:</b> a phone photo of each existing PDF's printout gives a paired photo slice with the same golden labels.</li>
+  <li><b>Labelling:</b> two independent annotators; an agronomist decides disagreements and updates the guideline; agreement is tracked per field.</li>
+  <li><b>Experts decide the open questions:</b> scope, derived values, rating mapping, whether depth is required, field linking (<a href="schema.html#defaults">schema §7</a>).</li>
+  <li><b>Privacy:</b> golden files have no personal fields; reports stay in private storage; PII is redacted before sharing.</li>
+</ul>
+
+<!-- ============ 5 ============ -->
+<h2 id="metrics">5. Metrics</h2>
+<p>Matching is per sample on <code>(analyte, pool, unit, form, measured/derived)</code>. A second pass matches "same analyte, same number", so a value with the wrong unit counts as a <i>unit error</i>, not a miss. Results are reported overall <b>and per slice</b>.</p>
+<div class="tablewrap"><table>
+  <tr><th>Metric</th><th>Why it matters</th></tr>
+  <tr><td><b>Hallucination rate</b></td><td>Values that match nothing and are not printed anywhere. A wrong number can cause wrong fertilisation, so this is the most important metric.</td></tr>
+  <tr><td><b>Precision / recall</b></td><td>Nothing invented, nothing missed.</td></tr>
+  <tr><td><b>Fully correct</b></td><td>Value + unit + form + pool all right. A right number with the wrong unit is still wrong.</td></tr>
+  <tr><td>Value / unit / method / pool accuracy</td><td>Shows <i>which</i> field fails.</td></tr>
+  <tr><td><b>Advice leakage</b></td><td>A recommendation stored as a measurement misinforms the grower.</td></tr>
+  <tr><td>Provenance (page) accuracy</td><td>The "link to where it came from" requirement.</td></tr>
+  <tr><td>Rating / reference-range accuracy</td><td>Fields shown next to the value.</td></tr>
+  <tr><td>Recommendation precision / recall</td><td>Lab advice kept, and kept separate.</td></tr>
+  <tr><td><b>Review catch / false-alarm rate</b></td><td>Do the checks send wrong values to review, and how many correct ones do they flag?</td></tr>
+  <tr><td>Report fields, cost, latency, repair rate</td><td>Product and operations.</td></tr>
+</table></div>
+
+<!-- ============ 6 ============ -->
+<h2 id="thresholds">6. Baseline and release thresholds</h2>
+<p><b>Baseline:</b> the same model with raw extraction and no checks. Extraction metrics are the same, because the checks do not change values. What the checks add is measured separately, as the catch rate and false-alarm rate.</p>
+<div class="scorecard">
+  <div class="score"><div class="k">Hallucination rate</div><div class="v">≤ 0.5 %</div></div>
+  <div class="score"><div class="k">Precision</div><div class="v">≥ 98 %</div></div>
+  <div class="score"><div class="k">Recall</div><div class="v">≥ 95 %</div></div>
+  <div class="score"><div class="k">Fully correct</div><div class="v">≥ 95 %</div></div>
+  <div class="score"><div class="k">Advice leakage</div><div class="v">0</div></div>
+  <div class="score"><div class="k">Any slice</div><div class="v">≤ 3 pts below overall</div></div>
+  <div class="score"><div class="k">Regression</div><div class="v">no metric worse</div></div>
+</div>
+<p>Every value is confirmed by the grower. A missed value costs typing, but a hallucinated one risks a wrong decision, so the hallucination gate is the strictest.</p>
+
+<!-- ============ 7 ============ -->
+<h2 id="results">7. Results so far <span class="badge warn">provisional</span></h2>
+<p>Claude Haiku 5.5, hybrid mode, prompt v1, scored against <b>draft</b> golden labels (verification pending). Full report: <a href="../results/haiku55_hybrid/report.md">results/haiku55_hybrid/report.md</a>.</p>
+<div class="tablewrap"><table>
+  <tr><th></th><th>Eurofins (NL, 7 p.)</th><th>Penn State (US, 2 p.)</th><th>AGRI (IT, 1 p.)</th></tr>
+  <tr><td>Values found</td><td><span class="badge ok">63 / 63</span></td><td><span class="badge warn">10 / 14</span></td><td>22 extracted (no golden file yet)</td></tr>
+  <tr><td>Value accuracy</td><td>1.00</td><td>1.00</td><td>lower table (12 values incl. Cu/B) checked against the image: all correct</td></tr>
+  <tr><td>Hallucinations / leakage</td><td>0 / 0</td><td>0 / 0</td><td>0 / 0</td></tr>
+  <tr><td>Recommendations</td><td>34 / 34</td><td>4 / 4</td><td>–</td></tr>
+  <tr><td>Cost / latency</td><td>$0.044 / 205 s</td><td>$0.009 / 55 s</td><td>$0.007 / 44 s</td></tr>
+</table></div>
+<h3>Errors found</h3>
+<ul>
+  <li>Penn State: the 4 oxide summary values (P2O5 160 lb/A, …) were marked <code>measured</code> instead of <code>derived</code>.</li>
+  <li>Eurofins: method <code>Em: CCL3</code> was not mapped to CaCl2 (14 rows).</li>
+  <li>Eurofins: <code>expressed_as</code> was set on 4 rows that print no chemical form.</li>
+</ul>
+<h3>Known limits</h3>
+<div class="never">
+  <div><b>Checks catch invented values, not miscoding</b><span>None of the errors above was routed to review. Fix: a lab-method alias table in code plus prompt clarifications.</span></div>
+  <div><b>3 reports is not statistics</b><span>A difference of 1–2 values is noise. The numbers prove the harness works, not that the system is ready for production.</span></div>
+  <div><b>No grounding on scans/photos</b><span>This needs an OCR text source.</span></div>
+  <div><b>No photo in the test set</b><span>The brief allows photos. This is the first slice to add.</span></div>
+</div>
+
+<!-- ============ 8 ============ -->
+<h2 id="integration">8. Integration</h2>
+<p>AygiGen's agent harness calls one tool: <code>extract_soil_report(file_id) → proposals JSON</code>. The CLI wraps the same function.</p>
+<div class="pipe">
+  <div class="step"><div class="n">1</div><h3>Upload</h3><p>Private encrypted storage; an async job (40–200 s); the UI shows progress.</p></div>
+  <div class="step"><div class="n">2</div><h3>Extract + check</h3><p>Proposals with <code>review.route</code> and per-item issues.</p></div>
+  <div class="step"><div class="n">3</div><h3>Confirm screen</h3><p>Each value next to its page crop; issues highlighted; advice in a separate section. Confirm, edit or reject.</p></div>
+  <div class="step"><div class="n">4</div><h3>Store</h3><p>Confirmed values only, with raw, codes, method and the link. Different methods are never merged into one series.</p></div>
+  <div class="step"><div class="n">5</div><h3>Reject path</h3><p>Not a soil report: tell the grower why; store nothing.</p></div>
+</div>
+
+<!-- ============ 9 ============ -->
+<h2 id="regression">9. Regression</h2>
+<ul>
+  <li>Every change to the prompt, model, schema or code runs <code>python -m evals.run all --name &lt;run&gt;</code> on the full golden set in CI.</li>
+  <li>The gate is §6. No metric or slice may get worse beyond noise.</li>
+  <li>Each output records <code>model</code>, <code>prompt_version</code> and <code>input_mode</code>, so any production error can be traced and replayed.</li>
+  <li>A new model version is just another run, adopted only if it passes the gate.</li>
+  <li>Golden labels are versioned with the code, so guideline changes show up in the diff.</li>
+</ul>
+
+<!-- ============ 10 ============ -->
+<h2 id="monitoring">10. Monitoring and feedback loop</h2>
+<div class="routes">
+  <div class="info"><b>Monitor (per lab, language, format)</b><br><b>Edit rate</b>, the best production accuracy proxy · reject and needs-review rates · repair, refusal, latency, cost · the share of <code>other</code>/<code>unknown</code> codes (a new lab or method) · drift in labs, languages, layouts</div>
+  <div class="ok"><b>Feedback loop</b><br>1. Log grower edits with the page crop.<br>2. Weekly triage: vocabulary gap → code; unclear rule → prompt (bump version); model limit → evaluate a bigger model.<br>3. Redacted, consented reports become regression cases.<br>4. The eval gate checks that every fix does not break anything else.</div>
+</div>
+
+<!-- ============ 11 ============ -->
+<h2 id="next">11. What I would do next</h2>
+<ol class="rules">
+  <li>Finish the human verification of the golden labels and re-score.<span class="eg">The §7 numbers become final; scoring needs no new API calls.</span></li>
+  <li>Add a method alias table and a prompt rule for derived oxide values; re-run Haiku.</li>
+  <li>Run Sonnet 5.5 and Opus 5.5; pick the cheapest model that passes the gates.</li>
+  <li>Add photo and scan slices plus an OCR text source for grounding.</li>
+  <li>Add multi-sample and non-soil reports to the test set.</li>
+</ol>
+
+<footer>Generated from <code>DESIGN.md</code> · AygiGen Applied AI Engineer task · 2026-12-03</footer>
+</div>
+</body>
+</html>

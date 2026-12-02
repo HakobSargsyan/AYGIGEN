@@ -1,0 +1,820 @@
+{
+  "schema_version": "1.0",
+  "document": {
+    "file_name": "sample-soil-test-report-for-tree-fruits.pdf",
+    "page_count": 2,
+    "input_type": "pdf_text"
+  },
+  "report": {
+    "document_type": "soil_test_report",
+    "lab_name": null,
+    "lab_country": null,
+    "report_language": "en",
+    "report_id": "S01-19627",
+    "report_date": {
+      "raw": "06/11/2014",
+      "iso": "2014-06-11",
+      "ambiguous": true
+    },
+    "sampling_date": null,
+    "received_date": null
+  },
+  "samples": [
+    {
+      "id": "s1",
+      "lab_sample_ref": "S01-19627",
+      "field_name": "Back 40",
+      "depth": null,
+      "sampling_date": null,
+      "source": {
+        "page": 1,
+        "text": "06/11/2014    S01-19627                   55                  Centre                   40                    Back 40",
+        "bbox": null
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "id": "m1",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "pH",
+        "code": "ph",
+        "pool": null
+      },
+      "method": {
+        "raw": "1:1 soil:water pH",
+        "code": "water_1_1",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "7.0",
+        "number": 7.0,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": null,
+        "code": "pH",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 7.0,
+        "unit": "pH"
+      }
+    },
+    {
+      "id": "m2",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "P",
+        "code": "p",
+        "pool": null
+      },
+      "method": {
+        "raw": "Mehlich 3 (ICP)",
+        "code": "mehlich3",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "70",
+        "number": 70,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "P"
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 70,
+        "unit": "lb/acre"
+      }
+    },
+    {
+      "id": "m3",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Acidity",
+        "code": "exchangeable_acidity",
+        "pool": null
+      },
+      "method": {
+        "raw": "Mehlich Buffer pH",
+        "code": "mehlich_buffer",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "0.0",
+        "number": 0.0,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 0.0,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m4",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "K",
+        "code": "k",
+        "pool": "exchangeable"
+      },
+      "method": {
+        "raw": "Mehlich 3 (ICP)",
+        "code": "mehlich3",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "0.3",
+        "number": 0.3,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 0.3,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m5",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Mg",
+        "code": "mg",
+        "pool": "exchangeable"
+      },
+      "method": {
+        "raw": "Mehlich 3 (ICP)",
+        "code": "mehlich3",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "0.8",
+        "number": 0.8,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 0.8,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m6",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Ca",
+        "code": "ca",
+        "pool": "exchangeable"
+      },
+      "method": {
+        "raw": "Mehlich 3 (ICP)",
+        "code": "mehlich3",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "8.0",
+        "number": 8.0,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 8.0,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m7",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "CEC",
+        "code": "cec",
+        "pool": null
+      },
+      "method": {
+        "raw": "Summation of Cations",
+        "code": "summation_of_cations",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "9.1",
+        "number": 9.1,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 9.1,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m8",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "K saturation of the CEC",
+        "code": "k_saturation",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "calculated",
+        "source": null
+      },
+      "value": {
+        "raw": "2.8",
+        "number": 2.8,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "%",
+        "code": "%",
+        "expressed_as": null
+      },
+      "value_type": "derived",
+      "derived_from": [
+        "m4",
+        "m7"
+      ],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 2.8,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "m9",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Mg saturation of the CEC",
+        "code": "mg_saturation",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "calculated",
+        "source": null
+      },
+      "value": {
+        "raw": "9.2",
+        "number": 9.2,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "%",
+        "code": "%",
+        "expressed_as": null
+      },
+      "value_type": "derived",
+      "derived_from": [
+        "m5",
+        "m7"
+      ],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 9.2,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "m10",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Ca saturation of the CEC",
+        "code": "ca_saturation",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "calculated",
+        "source": null
+      },
+      "value": {
+        "raw": "88.0",
+        "number": 88.0,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "%",
+        "code": "%",
+        "expressed_as": null
+      },
+      "value_type": "derived",
+      "derived_from": [
+        "m6",
+        "m7"
+      ],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 88.0,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "m11",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Phosphate (P2O5)",
+        "code": "p",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "unknown",
+        "source": null
+      },
+      "value": {
+        "raw": "160",
+        "number": 160,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "P2O5"
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "Phosphate (P2O5) 160 lb/A",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 69.824,
+        "unit": "lb/acre"
+      }
+    },
+    {
+      "id": "m12",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Potash (K2O)",
+        "code": "k",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "unknown",
+        "source": null
+      },
+      "value": {
+        "raw": "240",
+        "number": 240,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "K2O"
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "Potash    (K2O)              240                 lb/A",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 199.224,
+        "unit": "lb/acre"
+      }
+    },
+    {
+      "id": "m13",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Magnesium (MgO)",
+        "code": "mg",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "unknown",
+        "source": null
+      },
+      "value": {
+        "raw": "332",
+        "number": 332,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "MgO"
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "Magnesium (MgO)              332                 lb/A",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 200.2292,
+        "unit": "lb/acre"
+      }
+    },
+    {
+      "id": "m14",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Calcium (CaO)",
+        "code": "ca",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "unknown",
+        "source": null
+      },
+      "value": {
+        "raw": "4448",
+        "number": 4448,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "CaO"
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "Calcium   (CaO)              4448                lb/A",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 3178.9856,
+        "unit": "lb/acre"
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "r1",
+      "sample_id": "s1",
+      "basis": "crop",
+      "nutrient": {
+        "raw": "Limestone",
+        "code": "lime"
+      },
+      "amount": {
+        "raw": "NONE",
+        "number": 0,
+        "qualifier": "="
+      },
+      "unit": null,
+      "crop": {
+        "raw": "Apples",
+        "cultivar": null
+      },
+      "horizon_raw": null,
+      "source": {
+        "page": 1,
+        "text": "Limestone:                     NONE",
+        "bbox": null
+      }
+    },
+    {
+      "id": "r2",
+      "sample_id": "s1",
+      "basis": "crop",
+      "nutrient": {
+        "raw": "Magnesium (Mg)",
+        "code": "mg"
+      },
+      "amount": {
+        "raw": "NONE",
+        "number": 0,
+        "qualifier": "="
+      },
+      "unit": null,
+      "crop": {
+        "raw": "Apples",
+        "cultivar": null
+      },
+      "horizon_raw": null,
+      "source": {
+        "page": 1,
+        "text": "Magnesium (Mg):                NONE",
+        "bbox": null
+      }
+    },
+    {
+      "id": "r3",
+      "sample_id": "s1",
+      "basis": "crop",
+      "nutrient": {
+        "raw": "Phosphate (P2O5)",
+        "code": "p"
+      },
+      "amount": {
+        "raw": "100",
+        "number": 100,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "P2O5"
+      },
+      "crop": {
+        "raw": "Apples",
+        "cultivar": null
+      },
+      "horizon_raw": null,
+      "source": {
+        "page": 1,
+        "text": "Phosphate (P2O5):              100 lb/A",
+        "bbox": null
+      }
+    },
+    {
+      "id": "r4",
+      "sample_id": "s1",
+      "basis": "crop",
+      "nutrient": {
+        "raw": "Potash (K2O)",
+        "code": "k"
+      },
+      "amount": {
+        "raw": "80",
+        "number": 80,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "K2O"
+      },
+      "crop": {
+        "raw": "Apples",
+        "cultivar": null
+      },
+      "horizon_raw": null,
+      "source": {
+        "page": 1,
+        "text": "Potash (K2O):                  80 lb/A",
+        "bbox": null
+      }
+    }
+  ],
+  "lab_notes": [
+    {
+      "id": "n1",
+      "sample_id": "s1",
+      "topic": "nitrogen",
+      "text": "Nitrogen should be applied based on leaf analysis and shoot growth. In absence of a current season's leaf analysis, shoot growth on bearing trees should be 12 to 18 inches. Another general guideline is to apply 0.02 lb of actual N per tree per year of tree age. If following this guideline, do not exceed 0.30 lb of actual N per tree per year.",
+      "source": {
+        "page": 1,
+        "text": "Nitrogen should be applied based on leaf analysis and shoot growth.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n2",
+      "sample_id": "s1",
+      "topic": "nitrogen",
+      "text": "If terminal growth was excessive, fruit color was inadequate or major renovative pruning was performed, a reduction in the rate of N application is in order.",
+      "source": {
+        "page": 1,
+        "text": "If terminal growth was excessive, fruit color was inadequate or major renovative pruning was performed, a reduction in the rate of N application is in order.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n3",
+      "sample_id": "s1",
+      "topic": "timing",
+      "text": "TIME OF APPLICATION: lime and fertilizer materials, except for N, may be applied anytime during the year. Apply N four to six weeks before bloom. Additions of manganese, zinc, or copper may be applied as dormant sprays and boron sprays may be applied during bloom or petal fall or after the fruit has been harvested but while the leaves are still active.",
+      "source": {
+        "page": 2,
+        "text": "TIME OF APPLICATION: lime and fertilizer materials, except for N, may be applied anytime during the year.",
+        "bbox": null
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "code": "date_ambiguous",
+      "message": "Report date 06/11/2014 could be day/month or month/day; read as June 11, 2014 (US-style lab) but not proven.",
+      "source": {
+        "page": 1,
+        "text": "06/11/2014    S01-19627",
+        "bbox": null
+      }
+    },
+    {
+      "code": "depth_missing",
+      "message": "No sampling depth printed for this sample.",
+      "source": {
+        "page": 1,
+        "text": "Back 40",
+        "bbox": null
+      }
+    },
+    {
+      "code": "method_missing",
+      "message": "No extraction method printed for the summary nutrient levels (P2O5, K2O, MgO, CaO); those values are kept as printed.",
+      "source": {
+        "page": 1,
+        "text": "SOIL NUTRIENT LEVELS",
+        "bbox": null
+      }
+    },
+    {
+      "code": "other",
+      "message": "Summary oxide values (CaO 4448, MgO 332 lb/A) do not obviously reconcile with the cation results (Ca 8.0, Mg 0.8 meq/100g); no derivation is printed, so values are kept as printed and not linked.",
+      "source": {
+        "page": 1,
+        "text": "Calcium   (CaO)              4448                lb/A",
+        "bbox": null
+      }
+    }
+  ],
+  "extraction": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "v1",
+    "input_mode": "text",
+    "effort": "medium",
+    "created_at": "2026-12-02T16:43:24+00:00",
+    "latency_ms": 46477,
+    "input_tokens": 8374,
+    "output_tokens": 12579,
+    "repaired": false,
+    "cost_usd": 0.00713
+  },
+  "review": {
+    "route": "auto_ok",
+    "issues": []
+  }
+}

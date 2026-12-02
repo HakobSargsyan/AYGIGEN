@@ -145,9 +145,9 @@
 | **Schema validity, latency, cost/report** | Production-ի համար |
 | **Report-level perfect rate** | % հաշվետվություններ առանց որևէ սխալի |
 
-- [ ] Արդյունքներ նաև **slice-երով**՝ ըստ լեզվի և ֆորմատի (PDF / լուսանկար)
-- [ ] **Baseline.** մեկ LLM call առանց validation-ի։ Ցույց տալ յուրաքանչյուր քայլի ներդրումը
-- [ ] **Release threshold-ներ** (առաջարկ).
+- [x] Արդյունքներ ըստ հաշվետվության (= լաբ/լեզու)։ Լուսանկարի slice չկա. test set-ի բաց (DESIGN.md §7)
+- [x] **Baseline.** նույն extraction-ը առանց ստուգումների, ստուգումների ներդրումը՝ catch / false-alarm rate (DESIGN.md §6)
+- [x] **Release threshold-ներ** (առաջարկ) → DESIGN.md §6.
   - hallucination ≤ 0.5%
   - precision ≥ 98%
   - recall ≥ 95%
@@ -156,28 +156,28 @@
 
 ## Փուլ 5 — Մոդելների համեմատություն (~30 րոպե)
 
-- [ ] **A.** PDF text → LLM (միայն տեքստ)
-- [ ] **B.** Էջի նկար → multimodal LLM
-- [ ] **C.** Hybrid (նկար + տեքստ)
-- [ ] Մոդելներ. մեծ վս. փոքր (օր.՝ Opus / Sonnet / Haiku)
-- [ ] Արդյունքների աղյուսակ README-ում. accuracy, hallucination, cost, latency
-- [ ] Ընտրություն **հիմնավորումով**
-- [ ] Ազնիվ նշել. 5–6 հաշվետվությունը վիճակագրորեն փոքր է, և նկարագրել, թե ինչպես կընդլայնվի
+- [x] **A.** PDF text → LLM (միայն տեքստ). rating-ները չի տեսնում
+- [x] **B.** Էջի նկար → multimodal LLM
+- [x] **C.** Hybrid (նկար + տեքստ). ընտրված է որպես default → [`results/comparison.md`](results/comparison.md)
+- [ ] Մոդելներ. մեծ վս. փոքր. միայն Haiku 5.5 (բյուջե ~$0.17), Sonnet/Opus-ը՝ նույն հրամանով `--model`
+- [x] Արդյունքների աղյուսակ. `results/comparison.md`, DESIGN.md §7
+- [x] Ընտրություն **հիմնավորումով** (DESIGN.md §3)
+- [x] Ազնիվ նշել. 3 հաշվետվությունը վիճակագրորեն փոքր է (DESIGN.md §4, §7)
 
 ## Փուլ 6 — DESIGN.md + README (~45 րոպե)
 
-- [ ] 1. Problem և scope / out of scope
-- [ ] 2. Output schema՝ բացատրությամբ
-- [ ] 3. Մոդելներ և մեթոդներ. ինչ համեմատվեց և ինչու ընտրվեց տվյալ տարբերակը
-- [ ] 4. Test set. ինչպես կառուցել փորձագետների հետ
-- [ ] 5. Մետրիկաներ, baseline, threshold-ներ
-- [ ] 6. Production.
+- [x] 1. Problem և scope / out of scope
+- [x] 2. Output schema՝ բացատրությամբ
+- [x] 3. Մոդելներ և մեթոդներ. ինչ համեմատվեց և ինչու ընտրվեց տվյալ տարբերակը
+- [x] 4. Test set. ինչպես կառուցել փորձագետների հետ
+- [x] 5. Մետրիկաներ, baseline, threshold-ներ
+- [x] 6. Production.
   - **Ինտեգրացիա.** async job (upload → job_id → proposals)։ Backend-ը re-validates և ճշմարտության աղբյուրն է։ Պահվում են ֆայլը, model version-ը և prompt version-ը
   - **Regression-ներ.** eval-ը CI-ում յուրաքանչյուր PR-ի ժամանակ, golden set-ը որպես gate
   - **Մոնիտորինգ.** validation reject rate, **user edit rate**, latency, cost, drift նոր լաբորատորիաների և լեզուների գծով
   - **Feedback loop.** user corrections → triage → anonymize → test set (regression case)
-- [ ] 7. Արդյունքներ (աղյուսակ) և հայտնի սահմանափակումներ
-- [ ] 8. **AI tools.** ինչ գործիքներ և ինչ workflow։ Ինչ է արել AI-ն, ինչ է ստուգվել ձեռքով (golden set-ը ձեռքով է ստուգված)
+- [x] 7. Արդյունքներ (աղյուսակ) և հայտնի սահմանափակումներ
+- [x] 8. **AI tools.** ինչ գործիքներ և ինչ workflow։ Ինչ է արել AI-ն, ինչ է ստուգվել ձեռքով (golden set-ը ձեռքով է ստուգված)
 
 ---
 

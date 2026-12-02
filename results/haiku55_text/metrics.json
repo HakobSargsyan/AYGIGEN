@@ -1,0 +1,101 @@
+{
+  "name": "haiku55_text",
+  "counts": {
+    "pred": 14,
+    "gold": 14,
+    "matched": 10,
+    "false_pos": 4,
+    "missed": 4
+  },
+  "aggregate": {
+    "precision": 0.7142857142857143,
+    "recall": 0.7142857142857143,
+    "f1": 0.7142857142857143,
+    "fully_correct_of_gold": 0.7143,
+    "value_accuracy": 1.0,
+    "unit_accuracy": 1.0,
+    "pool_accuracy": 1.0,
+    "method_accuracy": 1.0,
+    "provenance_page_accuracy": 1.0,
+    "rating_accuracy": null,
+    "range_accuracy": null,
+    "derived_found": 0.4286,
+    "hallucination_rate": 0.0,
+    "advice_leakage": 0,
+    "rec_precision": 0.0,
+    "rec_recall": 0.0,
+    "review_catch_rate": 0.0,
+    "review_false_alarm_rate": 0.0,
+    "cost_usd": 0.00713,
+    "latency_s_mean": 46.477
+  },
+  "per_report": {
+    "psu_us": {
+      "counts": {
+        "pred": 14,
+        "gold": 14,
+        "matched": 10,
+        "false_pos": 4,
+        "missed": 4
+      },
+      "precision": 0.7143,
+      "recall": 0.7143,
+      "f1": 0.7143,
+      "fully_correct_of_gold": 0.7143,
+      "value_accuracy": 1.0,
+      "unit_accuracy": 1.0,
+      "pool_accuracy": 1.0,
+      "method_accuracy": 1.0,
+      "provenance_page_accuracy": 1.0,
+      "rating_accuracy": null,
+      "range_accuracy": null,
+      "derived_found": 0.4286,
+      "hallucination_rate": 0.0,
+      "advice_leakage": 0,
+      "rec_precision": 0.0,
+      "rec_recall": 0.0,
+      "report_fields": {
+        "document_type": true,
+        "lab_country": false,
+        "report_language": true,
+        "report_date": true,
+        "sampling_date": true,
+        "depth": true
+      },
+      "route": "auto_ok",
+      "review_catch_rate": 0.0,
+      "review_false_alarm_rate": 0.0,
+      "errors": {
+        "missed": [
+          "m11 Phosphate (P2O5) 160 lb/acre (derived)",
+          "m12 Potash (K2O) 240 lb/acre (derived)",
+          "m13 Magnesium (MgO) 332 lb/acre (derived)",
+          "m14 Calcium (CaO) 4448 lb/acre (derived)"
+        ],
+        "false_positives": [
+          "m11 Phosphate (P2O5) 160 lb/acre (measured)",
+          "m12 Potash (K2O) 240 lb/acre (measured)",
+          "m13 Magnesium (MgO) 332 lb/acre (measured)",
+          "m14 Calcium (CaO) 4448 lb/acre (measured)"
+        ],
+        "hallucinated": [],
+        "field_errors": [],
+        "advice_leakage": []
+      },
+      "golden": "DRAFT (not human-verified)",
+      "extraction": {
+        "model": "claude-haiku-5-5",
+        "prompt_version": "v1",
+        "input_mode": "text",
+        "effort": "medium",
+        "created_at": "2026-12-02T16:43:24+00:00",
+        "latency_ms": 46477,
+        "input_tokens": 8374,
+        "output_tokens": 12579,
+        "repaired": false,
+        "cost_usd": 0.00713
+      }
+    }
+  },
+  "notes": []
+}

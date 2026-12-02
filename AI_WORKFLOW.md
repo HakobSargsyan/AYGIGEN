@@ -8,6 +8,8 @@ This file records which AI tools I used on the AygiGen soil-report exercise, wha
 |---|---|
 | **Claude Code** (desktop app, Claude Opus 5.5) | Task breakdown, planning, reading and surveying the reports, file operations (PDF → image rendering), drafting docs, and later code and evals |
 | **poppler-utils** (`pdfinfo`, `pdftotext`, `pdftoppm`) | Page counts, text-layer extraction, and rendering pages to PNG. These are standard CLI tools that Claude Code ran |
+| **Claude API** (Claude Haiku 5.5) | The model *inside the product*: the extractor being built and evaluated. Not used to make golden labels |
+| **uv**, `jsonschema`, `anthropic` SDK | Python environment, schema validation, API client |
 
 ## Working principles
 
@@ -140,3 +142,29 @@ This file records which AI tools I used on the AygiGen soil-report exercise, wha
 - **What the checks did not catch:** none of these errors were routed to review (catch rate 0). They are semantic coding errors, not unreadable or invented values, so they need either a lab-method alias table or a stronger model. This is an honest limit of the deterministic checks and goes into the design doc.
 
 **Human check:** *(pending)* verify the golden labels so the numbers stop being provisional.
+
+### 2026-12-03 — Session 5: model comparison and design doc (Phases 5–6)
+
+**Time and budget decision (mine).** With the deadline close and about $0.17 of API credit, I asked Claude to finish Phases 5 and 6 and leave the deeper code review for later. Claude proposed comparing input modes on the two cheap reports (AGRI, Penn State) and keeping Eurofins to the hybrid run, instead of spending the budget on one Opus run.
+
+**What Claude did**
+- Ran `text` and `image` modes with Haiku 5.5 next to the existing `hybrid` run ($0.03 for both). Result ([results/comparison.md](results/comparison.md)): text-only reads none of the lab ratings (they are bar graphics); image-only reads them but lost more structure on Penn State; hybrid keeps both at about the same cost, so hybrid is the default and image-only is the fallback for scans and photos.
+- Checked the AGRI results by hand against a crop of the page image (Cu, B and the 12 rating bars), because AGRI has no golden file yet.
+- Wrote [DESIGN.md](DESIGN.md): scope, schema decisions, methods (including why structured outputs was dropped), test set and expert process, metrics, baseline and release thresholds, provisional results with known limits, integration, regression, monitoring and feedback loop.
+
+**Things I decided or flagged**
+- Model comparison across sizes (Sonnet 5.5, Opus 5.5) was not run, because of the budget. The harness supports it with `--model`, and DESIGN.md states the decision rule instead of a result.
+- The checks did not catch Haiku's coding errors (catch rate 0). This is written up as a known limit, not hidden.
+- Open privacy question: AGRI's `Parcella Prelievo` value may be a person's surname. If it is, it must be removed from the golden labels and `results/`.
+
+**Still open:** human verification of the golden labels. Until then, every number is marked provisional.
+
+## Summary: how AI was used
+
+- **Claude Code** did most of the reading, drafting and coding: the report survey, schema, prefill parser, pipeline, eval harness and docs. It also checked the live Claude API docs instead of relying on memory, and probed the API to find the structured-output limit.
+- **I** made the scope and design decisions: no UI or agents, which data to publish, how golden labels are made, the model and budget, and dropping structured outputs. I verified the survey claims against the PDFs (7/7) and own the golden-label verification.
+- **Guardrails** kept the AI from grading itself:
+  - golden labels come from a non-LLM parser plus human checks against page images;
+  - the eval refuses unverified labels unless explicitly told to use drafts, and then says so in bold;
+  - every model output records the model and prompt version.
+
