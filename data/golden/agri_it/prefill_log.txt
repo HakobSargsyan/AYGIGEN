@@ -1,6 +1,0 @@
-Pre-fill log for agri_it (plain parser, no LLM). Check every row against the page IMAGE.
-measurements: 22  recommendations: 0
-
-m21 cu: no value on label line -> fill from image
-m22 b: no value on label line -> fill from image
-hidden text-layer line 'EDRC 10/02/2022 Tumasyan 8,24 8 4' ignored (not visible on page)

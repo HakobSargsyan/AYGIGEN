@@ -2,7 +2,7 @@
 
 A grower uploads a soil lab report (PDF or photo). The feature reads it and **proposes** each measurement as a structured value, with a link to where it came from in the report. Lab advice is kept separate from measurements. Reports come from different labs, countries and languages.
 
-> **Status (2026-12-03):** v1 complete: research, output schema, pipeline, eval harness, first measured runs (Claude Haiku 5.5) and the design doc. **Start with [DESIGN.md](DESIGN.md).** Golden labels are pre-filled by a non-LLM parser and awaiting human verification, so the reported numbers are provisional.
+> **Status (2026-12-03):** v1 complete: research, output schema, pipeline, eval harness, first measured runs (Claude Haiku 5.5) and the design doc. **Start with [DESIGN.md](DESIGN.md).** Golden labels are drafted by Claude Opus 5.5 and awaiting human review, so the reported numbers are provisional.
 
 ## Run it
 
@@ -19,43 +19,58 @@ Extract one report (PDF or photo) → proposals JSON:
 uv run python -m soil_extract "data/reports/sample-soil-test-report-for-tree-fruits.pdf" -o out/psu.json
 ```
 
-Options: `--mode text|image|hybrid|pdf` (default `hybrid`: page image + its text layer), `--model` (default `claude-opus-5-5`), `--effort low|medium|high|xhigh|max`.
+Options: `--mode text|image|hybrid|pdf` (default `hybrid`: page image + its text layer), `--model` (default: the feature model, `claude-haiku-5-5`), `--effort low|medium|high|xhigh|max`.
 The output follows [`schema/soil_report.schema.json`](schema/soil_report.schema.json) and includes `review.route` (`auto_ok` / `needs_review` / `rejected`) with the issues found by the deterministic checks.
 
 Run the whole test set and score it against the golden labels:
 
 ```bash
-uv run python -m evals.run all --name opus55_hybrid
+uv run python -m evals.run all --name haiku55_hybrid
 ```
 
 Results go to `results/<name>/`: one output JSON per report, `metrics.json` and a readable `report.md`.
 Add `--allow-draft` to score against golden labels that are not yet human-verified (the report then says so).
 
-## Golden labels: generate them from the PDFs
+## Two models, two roles
 
-The golden labels are the "right answers" the model is scored against. A plain parser builds them from the PDFs, with no LLM involved. The whole chain is Python and needs no API key:
+| Role | Default | Why |
+|---|---|---|
+| **Feature model**: reads every uploaded report | `claude-haiku-5-5` | runs on every upload, so it must be cheap and fast |
+| **Golden model**: drafts the test-set labels, once per report | `claude-opus-5-5` | runs once, so use the strongest model; must differ from the feature model |
+
+Change either in `.env` (`FEATURE_MODEL=…`, `GOLDEN_MODEL=…`) or with `--model`. A model is never scored against labels it drafted itself: the eval report warns in bold if that happens.
+
+## Golden labels: drafted by an LLM, reviewed by a person
+
+The golden labels are the "right answers" the feature is scored against. One logic for every report, from any lab, with no parser to write:
 
 ```bash
-uv run python tools/prefill_golden.py --force      # PDFs -> data/golden/<id>/ (CSV sheets, report.json, prefill_log.txt)
-uv run python tools/build_golden.py --draft        # sheets -> data/golden/<id>.draft.json (schema + grounding checked)
-uv run python -m evals.run score --name haiku55_hybrid --allow-draft   # score a run against them
+uv run python tools/make_golden.py              # GOLDEN_MODEL drafts all reports -> data/golden/<id>/ + <id>.draft.json
+uv run python -m evals.run score --name haiku55_hybrid --allow-draft   # score the feature against the drafts
 ```
 
-- The output is deterministic: running it again gives byte-identical files.
-- `--force` overwrites the sheets, **including any manual verification**. Commit verified sheets first, or leave out `--force` (the script skips existing sheets).
-- AGRI produces no draft JSON on purpose. The parser cannot read Cu and B from the misaligned text layer, so they stay empty until a person fills them from the page.
+For each report this writes, in `data/golden/<id>/`:
+- `model_output.json`, the golden model's raw output
+- `measurements.csv`, `recommendations.csv`, `report.json`, the review sheets (one row per value)
+- `review_first.txt`, the rows to check first (flagged by the pipeline's own checks)
 
-**Draft vs golden.** A `<id>.draft.json` holds what the parser read. Numbers, units, methods and derived links are filled, but lab ratings (bar graphics) and values that exist only on the visible page are missing. It is marked `"verified_by_human": false`, and an eval report scored against it says so in bold. A `<id>.golden.json` is built only after a person has checked every row (next section). It fills the gaps and removes the "provisional" label from the results.
+It also writes `data/golden/<id>.draft.json`, which can be scored right away. The eval report then says the labels are not yet human-verified.
+
+`make_golden.py` never overwrites sheets a person has started verifying (any `y`), unless you pass `--force`.
+
+**Adding a report from a new lab:** put the PDF in `data/reports/`, add one line `"new_lab": "file.pdf"` to `REPORTS` in `tools/golden_format.py`, then run `python tools/make_golden.py new_lab`. No code changes.
+
+**Why a person still reviews.** The golden model and the feature model come from the same family, so they can make the same mistake, and an error both make would count as "correct". The review is what turns a draft into ground truth.
 
 ## Check the golden labels yourself
 
-The golden labels (the "right answers" the model is scored against) are pre-filled by a plain parser, **not an LLM**, and must be checked by a person. Anyone, including a reviewer, can repeat that check. Full rules: [`docs/annotation_guideline.md`](docs/annotation_guideline.md).
+The drafts become ground truth only after a person checks them. Anyone, including a reviewer, can repeat that check. Full rules: [`docs/annotation_guideline.md`](docs/annotation_guideline.md).
 
 1. Open the sheets for one report (start with `psu_us`, 14 + 4 rows) next to the PDF:
    - `data/golden/<id>/measurements.csv`, `recommendations.csv`, `report.json`
-   - read `data/golden/<id>/prefill_log.txt` first: it lists what the parser could not do
-   - compare with the **visible page** (the PDF, or `data/report_images/…/page-N.png`), not with copied PDF text; the text layer can be wrong (AGRI Cu/B)
-2. For each row: fix any wrong cell, fill the lab rating from the bar graphic (`rating_label`, `rating_level`, `rating_source=graphic`), and write `y` in the `verified` column. In PyCharm: right-click the CSV → *Edit as Table*.
+   - read `data/golden/<id>/review_first.txt` first: it lists the rows the pipeline's checks flagged
+   - compare with the **visible page** (the PDF, or `data/report_images/…/page-N.png`), not with copied PDF text; the text layer can be wrong (AGRI Cu/B). Look for missed values too: compare the page with the sheet row by row
+2. For each row: fix any wrong cell, check the lab rating against the bar graphic (`rating_label`, `rating_level`), add missing rows, delete wrong ones, and write `y` in the `verified` column. In PyCharm: right-click the CSV → *Edit as Table*.
 3. Once **every row of a file has been checked**, you can mark the whole file in one go instead of typing `y` per row:
 
    ```bash
@@ -75,7 +90,7 @@ The golden labels (the "right answers" the model is scored against) are pre-fill
    uv run python tools/build_golden.py psu_us
    ```
 
-   `OK` writes `data/golden/psu_us.golden.json`. A `WARN` on grounding means the text layer disagrees with the page; that is expected for AGRI Cu/B.
+   `OK` writes `data/golden/psu_us.golden.json`. A `WARN` on grounding means the cited text is not in the PDF text layer; check it on the page (expected for AGRI Cu/B, where the text layer is misaligned).
 6. Re-score the existing runs against the checked labels. No API calls, free:
 
    ```bash
@@ -114,8 +129,8 @@ file ─► ingest ─► Claude call ─► normalise ─► checks ─► rout
 | [`docs/schema.md`](docs/schema.md) · [html](docs/schema.html) | Output schema v1 and the reason for every field |
 | [`schema/soil_report.schema.json`](schema/soil_report.schema.json) | Machine-readable JSON Schema |
 | [`docs/annotation_guideline.md`](docs/annotation_guideline.md) | How golden labels are made and checked |
-| `data/golden/<id>/` | Golden-label annotation sheets (CSV + `report.json`), verified by hand |
-| `tools/prefill_golden.py` | Pre-fills the annotation sheets from the PDF text layer (plain parser, no LLM) |
+| `data/golden/<id>/` | Golden-label review sheets (CSV + `report.json`) drafted by the golden model, verified by hand |
+| `tools/make_golden.py` | Drafts the golden labels with the golden model, for any report |
 | `tools/build_golden.py` | Builds `data/golden/<id>.golden.json` from verified sheets (schema + grounding checks) |
 | `results/<run>/` | Pipeline outputs and eval metrics per run |
 | `data/reports/` | The 3 example reports (PDF) |

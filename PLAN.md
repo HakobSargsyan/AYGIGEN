@@ -97,9 +97,9 @@
 
 ## Փուլ 2 — Test set / ground truth (~40 րոպե)
 
-- [x] Pre-fill. սովորական parser (regex, **ոչ LLM**) → `data/golden/<id>/*.csv` (AGRI 22, Eurofins 63 + 34 rec., PSU 14 + 4 rec.)
+- [x] ~~Pre-fill parser-ով~~ → փոխարինված. **golden-ը սևագրում է երկրորդ, ուժեղ LLM-ը** (Opus 5.5, `tools/make_golden.py`), իսկ feature-ը Haiku 5.5-ն է։ Երկուսն էլ կարգավորվում են `.env`-ում։ Parser չկա, տրամաբանությունը մեկն է բոլոր լաբերի համար
 - [x] Converter. `tools/build_golden.py`, որը մերժում է չհաստատված տողերը և ստուգում schema-ն ու grounding-ը
-- [ ] **Մարդու ստուգում.** ամեն տող համեմատել էջի **նկարի** հետ, լրացնել rating-ները և AGRI Cu/B-ն, դնել `verified=y` → `build_golden.py`
+- [ ] **Մարդու ստուգում.** ամեն տող համեմատել էջի հետ (սկսել `review_first.txt`-ից), ստուգել rating-ները և բաց թողնված տողերը, դնել `verified=y` → `build_golden.py`
 - [x] Գրել **annotation guideline** → [`docs/annotation_guideline.md`](docs/annotation_guideline.md)
   - ինչն է measurement, ինչն է advice
   - ինչպես նշել աղբյուրը

@@ -168,3 +168,28 @@ This file records which AI tools I used on the AygiGen soil-report exercise, wha
   - the eval refuses unverified labels unless explicitly told to use drafts, and then says so in bold;
   - every model output records the model and prompt version.
 
+### 2026-12-03 — Session 6: golden draft for AGRI, and one metric fix
+
+- **My question:** AGRI had no draft golden file because Cu and B were empty, so AGRI was not scored at all. Could preprocessing handle it?
+- **What Claude did:** looked at the text layer first. In both rows the value sits *alone* on the line directly above its label. The parser now takes it only in that exact shape, marks the row `CHECK IT ON THE IMAGE`, and the build still raises a grounding warning. The values (Cu 1,1, B 0,5) match the page image. AGRI is now scored: 20/22 values found, value accuracy 1.00; the two misses are the C/N and Mg/K ratios, which the model marked `measured` instead of `derived`.
+- **Scoring AGRI exposed a convention mismatch in the metric, not in the model.** The golden labels write `expressed_as: "P"` when the label names the element ("Fosforo assim. P ppm"); the model leaves it null. Both mean element form. Eurofins had the same mismatch the other way round. The metric now treats "the analyte's own element" and null as the same form; only an oxide counts as different. This removed 15 false "unit errors" (11 on AGRI, 4 on Eurofins) and left the real ones.
+- Re-scored all runs (no API calls) and updated DESIGN.md, design.html, the comparison and the guideline.
+
+### 2026-12-03 — Session 7: two LLMs, two roles; the parser is gone
+
+**My decision.** The hand-written parser only knew the three v1 layouts, so every new lab would need new parser code. I chose one logic for every report: a strong *golden model* drafts the labels, a cheap *feature model* is what runs and is scored, both configurable, and a person still reviews the drafts. I added API credit for this.
+
+**What Claude did**
+- Made the two roles configurable (`FEATURE_MODEL`, default Claude Haiku 5.5; `GOLDEN_MODEL`, default Claude Opus 5.5; set in `.env` or `soil_extract/config.py`).
+- Wrote `tools/make_golden.py`. It runs the pipeline with the golden model on any report and writes the same review sheets as before, plus `review_first.txt` (rows the pipeline's checks flagged) and the raw `model_output.json`. It never overwrites sheets a person has started verifying. Adding a lab is now one line in `REPORTS`, with no code.
+- Deleted the parser (`tools/prefill_golden.py`); its earlier output stays in git history.
+- Added a guard: the golden file records which model drafted it, and the eval report warns in bold if a model is scored against labels it drafted.
+- Ran Opus on the three reports: **$1.34**, 0 build errors, 3 grounding warnings (AGRI Cu/B and one Eurofins row, where the text layer differs from the page).
+
+**What the stronger golden labels revealed** (re-scoring Haiku costs nothing)
+- Opus read 29 rating bars on Eurofins; **Haiku returned none**. The parser-made labels had no ratings, so this gap was invisible before.
+- Opus agrees with the earlier parser labels where they overlap: P2O5 summary values are `derived`, and `Em: CCL3` is CaCl2. So Haiku's coding errors are confirmed by an independent reading, not just by a convention we chose.
+- Haiku still gets every number right and invents nothing.
+
+**Why the human review stays:** Opus and Haiku are both Claude and can share a mistake, which the eval would count as correct. The review turns the draft into ground truth.
+

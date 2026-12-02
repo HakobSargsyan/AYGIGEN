@@ -2,7 +2,7 @@
 
 **Feature.** A grower uploads a soil lab report (PDF or photo). The system proposes each measurement as a structured value with a link to where it came from, keeps the lab's advice separate, and works across labs, countries and languages. The grower confirms before anything is stored.
 
-**What exists in this repo (v1).** A CLI (`file → JSON`), deterministic checks and routing, golden labels for the 3 example reports (pre-filled, awaiting human verification), an eval harness, and first measured runs. The backend integration, UI and monitoring are designed here, not built. AygiGen already has an agent harness, so v1 is a single well-tested capability that harness can call.
+**What exists in this repo (v1).** A CLI (`file → JSON`), deterministic checks and routing, golden labels for the 3 example reports (drafted by a second, stronger LLM; awaiting human review), an eval harness, and first measured runs. The backend integration, UI and monitoring are designed here, not built. AygiGen already has an agent harness, so v1 is a single well-tested capability that harness can call.
 
 Visual version: [docs/design.html](docs/design.html). Related documents: [report survey](docs/report_survey.md) · [output schema and rationale](docs/schema.md) · [annotation guideline](docs/annotation_guideline.md) · [eval results](results/haiku55_hybrid/report.md) · [mode comparison](results/comparison.md) · [AI workflow](AI_WORKFLOW.md).
 
@@ -64,16 +64,16 @@ file ─► ingest ─► Claude call ─► normalise ─► checks ─► rout
 
 **Decision: hybrid for digital PDFs, image-only when there is no text layer.**
 
-**Model choice.** Measured so far: Claude Haiku 5.5, which cost $0.06 for the three reports. The project's API budget (~$0.17) did not allow Sonnet 5.5 or Opus 5.5 runs. The harness runs them with `--model`. The decision rule: pick the cheapest model that passes the release thresholds (§6) on the verified test set. Haiku's remaining errors are coding errors, not reading errors (§7), which suggests a vocabulary alias table plus Haiku may pass. If not, Sonnet 5.5 at 20× the price is the next candidate.
+**Model choice: two roles.** The *feature model* reads every upload, so it must be cheap: **Claude Haiku 5.5** ($0.06 for the three reports). The *golden model* drafts the test-set labels once per report, so it should be the strongest available: **Claude Opus 5.5** ($1.34 once). Both are set in `soil_extract/config.py` or `.env`, and must differ. Against Opus's labels, Haiku gets every number right and invents nothing, but misses lab ratings on the long Eurofins report and some method/derived coding (§7). The rule for the feature model: the cheapest that passes the release thresholds (§6) on the human-reviewed set. Next candidate if Haiku fails after the prompt and alias fixes: Sonnet 5.5.
 
 ## 4. Test set and experts
 
 **Now (v1).** The 3 reports, with golden labels made in a way that keeps the eval honest:
-1. A plain parser, **not an LLM**, pre-fills the annotation sheets (`tools/prefill_golden.py`). The golden labels therefore never come from the model being tested.
+1. **Two LLMs, two roles** (both configurable in `soil_extract/config.py` / `.env`). The *golden model* (Claude Opus 5.5, the strongest) drafts the labels once per report with `tools/make_golden.py`. The *feature model* (Claude Haiku 5.5, cheap) is what runs in production and what the eval scores. A model is never scored against labels it drafted: the eval warns in bold if it is. One logic for every report, from any lab: no parser per layout.
 2. A person checks every row against the **page image** (not the PDF text) and marks it `verified`. `tools/build_golden.py` refuses to build until every row is verified, then validates the schema and grounding.
 3. The rules annotators follow ([guideline](docs/annotation_guideline.md)) are the same 9 rules the model follows. Otherwise the eval would measure disagreement about conventions.
 
-The known risk is anchoring: a pre-filled value looks right. The mitigation is to check against the image. The AGRI Cu/B rows are a built-in test, because the parser leaves them empty.
+Why the person matters: the two models come from the same family and can share a mistake, which the eval would then count as correct. The risk in the review is anchoring: a drafted value looks right. Mitigations: check against the page, start with the rows the pipeline's checks flagged (`review_first.txt`), and look for missing rows, not only wrong ones. A drafting model from another vendor would make shared mistakes rarer still.
 
 **Building it out with domain experts.**
 - **Sampling.** Stratify by lab, country/language, format (digital / scan / phone photo) and layout family. Aim for at least 10 reports per stratum that matters commercially. Include the gaps we know about: multi-sample reports (none of the 3 has more than one sample), photos, scans, handwritten notes, non-Latin scripts, and non-soil documents (which should be rejected).
@@ -84,7 +84,7 @@ The known risk is anchoring: a pre-filled value looks right. The mitigation is t
 
 ## 5. Metrics
 
-Computed by `evals/metrics.py` against the golden labels. Measurements are matched per sample on `(analyte, pool, unit, chemical form, measured/derived)`. A second pass matches "same analyte, same number", so a value found with a wrong unit counts as a unit error, not as a miss.
+Computed by `evals/metrics.py` against the golden labels. Measurements are matched per sample on `(analyte, pool, unit, chemical form, measured/derived)`. A second pass matches "same analyte, same number", so a value found with a wrong unit counts as a unit error, not as a miss. `expressed_as` is compared by chemical form: naming the analyte's own element ("P" for phosphorus) and leaving it null both mean element form and count as equal; only an oxide (P2O5, K2O, ...) is a different form.
 
 | Metric | Why it matters |
 |---|---|
@@ -121,23 +121,28 @@ Results are reported overall and per slice (lab, language, format), never only a
 
 ## 7. Results so far (provisional)
 
-Claude Haiku 5.5, hybrid mode, prompt v1, scored against **draft** golden labels (verification pending). Full report: [results/haiku55_hybrid/report.md](results/haiku55_hybrid/report.md).
+Feature model Claude Haiku 5.5 (hybrid mode, prompt v1), scored against golden labels **drafted by Claude Opus 5.5** and not yet reviewed by a person. Full report: [results/haiku55_hybrid/report.md](results/haiku55_hybrid/report.md).
 
 | | Eurofins (NL, 7 p.) | Penn State (US, 2 p.) | AGRI (IT, 1 p.) |
 |---|---|---|---|
-| Values found | 63/63 | 10/14 | 22 extracted (no golden file yet) |
-| Value accuracy | 1.00 | 1.00 | lower table (12 values incl. Cu/B) checked by hand against the image: all correct |
+| Values found | 63/63 | 10/14 | 20/22 |
+| Fully correct (value, unit, form, pool) | 1.00 | 0.71 | 0.86 |
+| Value accuracy | 1.00 | 1.00 | 1.00 (Cu/B read correctly from the image) |
+| Method accuracy | 0.78 | 1.00 | 1.00 |
+| Lab ratings matching the golden | **0 of 29** | 0 of 1 | all |
 | Hallucinations / advice leakage | 0 / 0 | 0 / 0 | 0 / 0 |
-| Recommendations | 34/34 | 4/4 | – |
+| Recommendations | 33/33 | 4/4 | – |
 | Cost / latency | $0.044 / 205 s | $0.009 / 55 s | $0.007 / 44 s |
 
+Drafting the golden labels with Opus cost $1.34 for the three reports (one-time).
+
 **Errors found**
-- Penn State's 4 oxide summary values were marked `measured` instead of `derived`.
-- Eurofins' method `Em: CCL3` was not mapped to CaCl2 (14 rows).
-- On 4 rows, `expressed_as` was set where the report prints no chemical form.
+- **Ratings on long reports:** on Eurofins, Haiku returned no lab ratings at all, while Opus read 29 rating bars. Numbers are right, but a field the grower sees is missing. This is the clearest gap between the two models.
+- Penn State's 4 oxide summary values were marked `measured` instead of `derived`; AGRI's C/N and Mg/K ratios likewise.
+- Eurofins' method `Em: CCL3` was not mapped to CaCl2 (14 rows). Opus mapped it.
 
 **Known limits**
-- **The checks catch unreadable and invented values, not miscoding.** None of the errors above was routed to review (catch rate 0). The fix is a lab-method alias table in code (`Em: CCL3 → cacl2_0_01m`), grown from grower corrections, plus prompt clarifications. Both are measured by the same eval.
+- **The checks catch unreadable and invented values, not miscoding.** None of the errors above was routed to review (catch rate 0). Fixes: a lab-method alias table in code (`Em: CCL3 → cacl2_0_01m`), grown from grower corrections; prompt clarifications for derived values; and a completeness check (a report with rating bars but no ratings extracted goes to review). Each is measured by the same eval.
 - **The test set is three reports.** Differences of one or two values are noise. These numbers show the harness works; they are not evidence of production quality.
 - **Grounding does not run on scans and photos** until there is an OCR step.
 - **The task allows a photo as input, but the test set has no photo.** That is the first slice to add.
@@ -182,6 +187,6 @@ AygiGen's agent harness calls the extractor as one tool: `extract_soil_report(fi
 
 1. Finish the human verification of the golden labels and re-score (the numbers in §7 become final).
 2. Add the method alias table and a prompt rule for derived oxide values; re-run Haiku.
-3. Run Sonnet 5.5 and Opus 5.5 on the same set; pick the cheapest model that passes the gates.
+3. Run Sonnet 5.5 as the feature model if Haiku still fails the gates after fixes 1–2 (ratings on long reports are the main risk).
 4. Add photo and scan slices (phone photos of the 3 reports) and an OCR text source for grounding.
 5. Add multi-sample and non-soil reports to the test set.

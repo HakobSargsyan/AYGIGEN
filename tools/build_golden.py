@@ -186,7 +186,8 @@ def build(rid: str, draft: bool) -> bool:
     if errors:
         return False
     out = GOLDEN_DIR / f"{rid}.{'draft' if unverified else 'golden'}.json"
-    doc["_golden"] = {"verified_by_human": not unverified, "grounding_warnings": misses}
+    doc["_golden"] = {"verified_by_human": not unverified, "drafted_by": meta.get("_drafted_by", "unknown"),
+                      "grounding_warnings": misses}
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"  -> {out.relative_to(GOLDEN_DIR.parent.parent)}")
     return True

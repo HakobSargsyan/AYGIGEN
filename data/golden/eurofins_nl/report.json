@@ -1,5 +1,6 @@
 {
   "verified": false,
+  "_drafted_by": "claude-opus-5-5",
   "document": {
     "file_name": "Eurofins-Apple-Soil-SampleN4 A6 (1).PDF",
     "page_count": 7,
@@ -38,7 +39,8 @@
         "bottom_cm": 30,
         "source": {
           "page": 6,
-          "text": "Soil layer: 20 - 30 cm"
+          "text": "Soil layer: 20 - 30 cm",
+          "bbox": null
         }
       },
       "sampling_date": {
@@ -48,13 +50,266 @@
       },
       "source": {
         "page": 1,
-        "text": "Sample N4: A6"
+        "text": "Sample N4: A6",
+        "bbox": null
+      }
+    }
+  ],
+  "lab_notes": [
+    {
+      "id": "n1",
+      "sample_id": "s1",
+      "topic": "rating",
+      "text": "The result is compared with an agricultural target value and is categorized as low, rather low, good, rather high, high. This is not an appreciation as meant in ISO 17025 (par. 7.8.6).",
+      "source": {
+        "page": 2,
+        "text": "The result is compared with an agricultural target value and is categorized as low, rather low, good, rather high, high.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n2",
+      "sample_id": "s1",
+      "topic": "legislation",
+      "text": "The fertilization recommendations aim to achieve an agronomical optimum yield and crop quality. The recommendations do not take any legal restrictions into consideration.",
+      "source": {
+        "page": 2,
+        "text": "The fertilization recommendations aim to achieve an agronomical optimum yield and crop quality.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n3",
+      "sample_id": "s1",
+      "topic": "timing",
+      "text": "When recommendations are high, it is advised to split the amount during the 4 years, for instance supply half the amount biennially. The soil based recommendation is meant to level the soil stocks of phosphorus, potassium, calcium and magnesium to the required amounts.",
+      "source": {
+        "page": 2,
+        "text": "When recommendations are high, it is advised to split the amount",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n4",
+      "sample_id": "s1",
+      "topic": "lime",
+      "text": "The recommended lime application is based on an optimal pH of 6,7",
+      "source": {
+        "page": 2,
+        "text": "The recommended lime application is based on an optimal pH of 6,7",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n5",
+      "sample_id": "s1",
+      "topic": "organic matter",
+      "text": "The amount of effective organic matter needed is calcutated for a 4 year period. The yearly application of organic matter is calculated at the organic matter balance.",
+      "source": {
+        "page": 2,
+        "text": "The amount of effective organic matter needed is calcutated for a",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n6",
+      "sample_id": "s1",
+      "topic": "crop recommendation",
+      "text": "The crop-based recommendation is based upon the crop needs, average yields and climatic conditions and is corrected for soil nutrient stocks and the soil supplying capacity. During the growing season the SoilCropMonitor can be used for fertilization adjustments.",
+      "source": {
+        "page": 3,
+        "text": "The crop-based recommendation is based upon the crop needs, average yields and climatic conditions",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n7",
+      "sample_id": "s1",
+      "topic": "validity",
+      "text": "The results and/or the recommendations of this analysis are valid until 2028",
+      "source": {
+        "page": 4,
+        "text": "The results and/or the recommendations of this analysis are valid",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n8",
+      "sample_id": "s1",
+      "topic": "soil recommendation",
+      "text": "The soil based recommendation aims to maintain the soil nutrient stocks. The K, Ca and Mg recommendation will optimize the balance at the cation-exchange-capacity (CEC). It is adviced to spread the soil based recommendation for nutrients and lime application across a 4 year period. When you have applied the soil based recommendation a new soil based analysis can be used to update the concentration of the nutrient stocks.",
+      "source": {
+        "page": 4,
+        "text": "The soil based recommendation aims to maintain the soil nutrient",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n9",
+      "sample_id": "s1",
+      "topic": "crop recommendation",
+      "text": "The crop based fertilization will feed the crop and improve its quality. Due to higher/lower yields and possible losses (e.g leaching) the amount of plant available nutrients can fluctuate. Therefore, we advise you to carry out a crop based analysis to determine the actual amount of available nutrients and to update the fertilization recommendations.",
+      "source": {
+        "page": 4,
+        "text": "The crop based fertilization will feed the crop and improve its",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n10",
+      "sample_id": "s1",
+      "topic": "target values",
+      "text": "Look carefully at the target values of the nutrients on page 1. If the target values indicate that one or more nutrient quantities are very low, consult your advisor.",
+      "source": {
+        "page": 4,
+        "text": "Look carefully at the target values of the nutrients on page 1.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n11",
+      "sample_id": "s1",
+      "topic": "yields",
+      "text": "We have assumed the following yields, when calculating the crop based recommendations: Apple 40,0 Cherries 15,0 Walnut 2,0 When your yield differentiates from the above, it is recommended to adjust your fertilization accordingly",
+      "source": {
+        "page": 4,
+        "text": "We have assumed the following yields, when calculating the crop",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n12",
+      "sample_id": "s1",
+      "topic": "nitrogen",
+      "text": "The N recommendation relates to an annual dose. If possible, we recommend splitting this N dose into several applications. You can use our SoilCheck soil test in season to determine whether subsequent applications are necessary. This test measures the plant-available N (mineral N) in the soil among other things.",
+      "source": {
+        "page": 4,
+        "text": "The N recommendation relates to an annual dose.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n13",
+      "sample_id": "s1",
+      "topic": "sulphur",
+      "text": "Sulphur (S) is released by the degradation (mineralisation) of organic matter or manure. This mineralisation is performed by soil organisms. Soil organisms are not very active under colder conditions, which means not much S is released from the soil early in the spring. Therefore, it is sensible to fertilise with S for many early crops, even if the soil content is good or high.",
+      "source": {
+        "page": 4,
+        "text": "Sulphur (S) is released by the degradation (mineralisation) of",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n14",
+      "sample_id": "s1",
+      "topic": "phosphate",
+      "text": "P-supplying capacity is 15 . The target range is 17 - 27 The P-buffering capacity indicates whether the P-soil stock is high enough to maintain the level of plant available P. When the buffering capacity (buffering power) is low, the plant available P will not remain on level during the growing season: it will decrease.",
+      "source": {
+        "page": 4,
+        "text": "P-supplying capacity is 15 . The target range is 17 - 27",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n15",
+      "sample_id": "s1",
+      "topic": "calcium",
+      "text": "Fertilization with calcium may benefit the soil structure.",
+      "source": {
+        "page": 4,
+        "text": "Fertilization with calcium may benefit the soil structure.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n16",
+      "sample_id": "s1",
+      "topic": "manganese",
+      "text": "Manganese deficiency is to be expected. During periods of rapid growth, please apply foliar fertilizers containing Manganese.",
+      "source": {
+        "page": 4,
+        "text": "Manganese deficiency is to be expected.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n17",
+      "sample_id": "s1",
+      "topic": "organic matter",
+      "text": "For increasing the soil organic matter content by 0.1%: 1440 kg effective organic matter per hectare is needed.",
+      "source": {
+        "page": 5,
+        "text": "For increasing the soil organic matter content by 0.1%: 1440 kg effective organic matter per hectare is needed.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n18",
+      "sample_id": "s1",
+      "topic": "soil structure",
+      "text": "The soil crumbling - mutual binding between soil particles - is not optimal. The measures to improve soil crumbling are diverse. Considering the results, the chance of soil slaking is small.",
+      "source": {
+        "page": 6,
+        "text": "The soil crumbling - mutual binding between soil particles - is not optimal.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n19",
+      "sample_id": "s1",
+      "topic": "irrigation",
+      "text": "Crops have difficulties in obtaining water when the actual moisture level is below pF 3,3. When you are able to measure the moisture level, start with irrigation if the moisture content of the field is at 26,0 % and irrigate 11 mm.",
+      "source": {
+        "page": 6,
+        "text": "Crops have difficulties in obtaining water when the actual",
+        "bbox": null
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "code": "out_of_scope_skipped",
+      "message": "Skipped: N-supplying capacity, C/S ratio, S-supplying capacity, SOC/SOM ratio, <16 µm fraction, soil crumbling/slaking/wind erosion scores, moisture retention capacity and water retention (pF) values, microbial biomass, microbial activity, fungal/bacterial ratio, fungal and bacterial biomass, organic matter balance figures, P-supplying capacity (page 4 prose).",
+      "source": null
+    },
+    {
+      "code": "rating_unreadable",
+      "message": "K-plant available (225 kg K/ha): rating bar ends on the rath.high/high boundary; rating left empty.",
+      "source": {
+        "page": 1,
+        "text": "K-plant available kg K/ha 225 100 - 160",
+        "bbox": null
+      }
+    },
+    {
+      "code": "rating_unreadable",
+      "message": "Fe-plant available (6580 g Fe/ha): rating bar ends on the good/rath.high boundary; rating left empty.",
+      "source": {
+        "page": 1,
+        "text": "Fe-plant available g Fe/ha 6580 3600 - 6480",
+        "bbox": null
+      }
+    },
+    {
+      "code": "other",
+      "message": "Manganese crop-based recommendation gives no amount ('See the explanation.'); Sodium (Na2O) crop-based rows are empty. Not output as recommendations.",
+      "source": {
+        "page": 3,
+        "text": "Manganese (Mn) - See the explanation.",
+        "bbox": null
+      }
+    },
+    {
+      "code": "other",
+      "message": "Method code cacl2_0_01m inferred from 'Em: CCL3' (CaCl2 extraction, Gw NEN 15923-1); please confirm.",
+      "source": {
+        "page": 7,
+        "text": "Em: CCL3 (Gw NEN 15923-1)",
+        "bbox": null
       }
     }
   ],
   "_notes": [
-    "DD-MM proven by 13-11-2024 -> ambiguous=false.",
-    "field_name 'A6' is read from 'Sample N4: A6'. Confirm that A6 is the field/block and N4 the sample number.",
-    "Depth is client-supplied according to p.6."
+    "Drafted by claude-opus-5-5. Check every row against the visible page before writing verified=y. Do not evaluate this same model against these labels."
   ]
 }

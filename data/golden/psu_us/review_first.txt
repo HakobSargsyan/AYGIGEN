@@ -1,0 +1,7 @@
+Draft labels for psu_us, made by claude-opus-5-5. A person must check every row against the PAGE.
+measurements: 14  recommendations: 4
+
+Check these first (0): the pipeline's own checks flagged them.
+
+Then: lab ratings (read from bar graphics), measured vs derived, method codes, and any value
+the model may have missed (compare the page with measurements.csv row by row).

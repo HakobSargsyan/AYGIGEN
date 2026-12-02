@@ -1,5 +1,6 @@
 {
   "verified": false,
+  "_drafted_by": "claude-opus-5-5",
   "document": {
     "file_name": "sample-soil-test-report-for-tree-fruits.pdf",
     "page_count": 2,
@@ -7,7 +8,7 @@
   },
   "report": {
     "document_type": "soil_test_report",
-    "lab_name": null,
+    "lab_name": "Agricultural Analytical Services Laboratory, The Pennsylvania State University",
     "lab_country": "US",
     "report_language": "en",
     "report_id": "S01-19627",
@@ -28,13 +29,101 @@
       "sampling_date": null,
       "source": {
         "page": 1,
-        "text": "06/11/2014 S01-19627 55 Centre 40 Back 40"
+        "text": "06/11/2014 S01-19627 55 Centre 40 Back 40",
+        "bbox": null
       }
     }
   ],
+  "lab_notes": [
+    {
+      "id": "n1",
+      "sample_id": "s1",
+      "topic": "nitrogen",
+      "text": "Nitrogen should be applied based on leaf analysis and shoot growth.  In absence of a current season's leaf analysis, shoot growth on bearing trees should be 12 to 18 inches.  Another general guideline is to apply 0.02 lb of actual N per tree per year of tree age. If following this guideline, do not exceed 0.30 lb of actual N per tree per year.",
+      "source": {
+        "page": 1,
+        "text": "Nitrogen should be applied based on leaf analysis and shoot growth.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n2",
+      "sample_id": "s1",
+      "topic": "nitrogen",
+      "text": "If terminal growth was excessive, fruit color was inadequate or major renovative pruning was performed, a reduction in the rate of N application is in order.",
+      "source": {
+        "page": 1,
+        "text": "If terminal growth was excessive, fruit color was inadequate or major renovative pruning was performed",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n3",
+      "sample_id": null,
+      "topic": "timing",
+      "text": "TIME OF APPLICATION:  lime and fertilizer materials, except for N, may be applied anytime during the year.  Apply N four to six weeks before bloom.  Additions of manganese, zinc, or copper may be applied as dormant sprays and boron sprays may be applied during bloom or petal fall or after the fruit has been harvested but while the leaves are still active.",
+      "source": {
+        "page": 2,
+        "text": "TIME OF APPLICATION:  lime and fertilizer materials, except for N, may be applied",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n4",
+      "sample_id": null,
+      "topic": "pre-plant sampling",
+      "text": "If soil test is for a pre plant situation, the pH should be adjusted to a minimum of 18 inches. This means it will be necessary to take a soil sample at the 8 to 12 inch depth and one at the 12 to 18 inch depth.",
+      "source": {
+        "page": 2,
+        "text": "If soil test is for a pre plant situation, the pH should be adjusted to a minimum of 18 inches.",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n5",
+      "sample_id": null,
+      "topic": "leaf analysis",
+      "text": "To obtain the maximum benefit from a soil testing program in your orchard, it is best to take soil and leaf analysis from the same block during the same year.  The comparison of both results will give the best picture of nutritional status of your orchard.  Contact your local county Extension office for information on the proper method and timing of leaf analysis.",
+      "source": {
+        "page": 2,
+        "text": "To obtain the maximum benefit from a soil testing program in your orchard",
+        "bbox": null
+      }
+    },
+    {
+      "id": "n6",
+      "sample_id": null,
+      "topic": "excess nutrients",
+      "text": "Soil nutrient levels exceeding crop needs can be as bad as deficient levels.  High soil nutrient levels not only might represent an economic loss, but they may also result in crop, animal or environmental problems.  Very high P levels (above about 310 lbs P2O5/acre or 140 lbs P/acre) in the soil may lead to nutrient deficiencies, especially of iron and zinc.  If K, Mg and/or Ca levels are high, serious nutrient imbalances can occur.  When K levels are above about 5% saturation; Mg levels 15%; and Ca levels 80%, soil nutrition is beginning to get out of the optimum range.  Use best management practices to avoid increasing nutrient levels that exceed crop needs.",
+      "source": {
+        "page": 2,
+        "text": "Soil nutrient levels exceeding crop needs can be as bad as deficient levels.",
+        "bbox": null
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "code": "depth_missing",
+      "message": "No sampling depth printed for this sample.",
+      "source": null
+    },
+    {
+      "code": "date_ambiguous",
+      "message": "Date 06/11/2014 could be read as 11 June or 6 November; no other date settles the order. US lab, read as month/day.",
+      "source": {
+        "page": 1,
+        "text": "06/11/2014",
+        "bbox": null
+      }
+    },
+    {
+      "code": "other",
+      "message": "Oxide lb/A values (K2O, MgO, CaO) appear to be lab-calculated from the Mehlich 3 cations, but the report does not state the link; derived_from left empty.",
+      "source": null
+    }
+  ],
   "_notes": [
-    "Date 06/11/2014: US lab, read as MM/DD, but nothing in the document proves it -> ambiguous=true.",
-    "lab_name: the lab name is in the page header; check it is visible text, not only a logo.",
-    "Method legend used for methods: Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations"
+    "Drafted by claude-opus-5-5. Check every row against the visible page before writing verified=y. Do not evaluate this same model against these labels."
   ]
 }

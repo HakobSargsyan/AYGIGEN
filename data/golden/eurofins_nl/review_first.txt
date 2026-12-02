@@ -1,0 +1,8 @@
+Draft labels for eurofins_nl, made by claude-opus-5-5. A person must check every row against the PAGE.
+measurements: 63  recommendations: 33
+
+Check these first (1): the pipeline's own checks flagged them.
+  m33: grounding - source text not verbatim on p.7 text layer (5/6 words found)
+
+Then: lab ratings (read from bar graphics), measured vs derived, method codes, and any value
+the model may have missed (compare the page with measurements.csv row by row).

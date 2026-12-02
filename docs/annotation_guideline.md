@@ -9,21 +9,22 @@ This guideline and the extraction prompt share the same rules ([`docs/schema.md`
 ## 1. Workflow
 
 ```
-PDF ──(plain text-layer parser, no LLM)──► pre-filled CSV ──(human checks every row against the IMAGE)──► verified CSV ──(build_golden.py)──► golden JSON
+PDF ──(GOLDEN_MODEL, e.g. Opus)──► draft sheets ──(person checks every row against the PAGE)──► verified sheets ──(build_golden.py)──► golden JSON
 ```
 
-1. Run the pre-fill: `python tools/prefill_golden.py`. It writes `data/golden/<report_id>/` with:
+1. Draft: `python tools/make_golden.py [report_id]`. The golden model (strong, and **not** the model being evaluated) reads the report and writes `data/golden/<report_id>/` with:
    - `measurements.csv`: one row per measured or derived value
    - `recommendations.csv`: one row per quantified lab recommendation
-   - `report.json`: report metadata and samples
-   - `prefill_log.txt`: what the parser skipped or could not read. **Read it first.**
-2. Open each CSV (LibreOffice or a spreadsheet editor) next to the page image in `data/report_images/…`. Check **every row against the image, not against the PDF text.** The text layer can be wrong (AGRI Cu/B).
-3. Fix wrong cells, add missing rows, delete rows that should not exist. Fill in what the parser cannot know (ratings from bar graphics).
+   - `report.json`: report metadata and samples (`_drafted_by` names the model)
+   - `review_first.txt`: rows the pipeline's own checks flagged. **Read it first.**
+   - `model_output.json`: the model's raw output, kept for reference
+2. Open each CSV next to the visible page (the PDF or `data/report_images/…`). Check **every row against the page, not against copied PDF text.** The text layer can be wrong (AGRI Cu/B).
+3. Fix wrong cells, add rows the model missed, delete rows that should not exist. Check the ratings against the bar graphics.
 4. Set `verified` to `y` on each row you have checked. In `report.json`, set `"verified": true`.
-5. Build: `python tools/build_golden.py`. It refuses unverified rows, validates against the schema, and writes `data/golden/<report_id>.golden.json`.
+5. Build: `python tools/build_golden.py`. It refuses unverified rows, validates against the schema, runs the grounding check, and writes `data/golden/<report_id>.golden.json`.
 
-> **Why pre-fill at all?** About 150 rows across 3 reports. Typing them all by hand costs time and causes typos. The pre-fill comes from a deterministic parser, not from the model we are evaluating, so the eval is not circular.
-> **Risk: anchoring.** A pre-filled value looks right even when it is wrong. Counter-measures: check against the image, read `prefill_log.txt`, and look for the known traps in §5. The AGRI Cu/B rows are a built-in test: the parser *cannot* get them right from the text layer.
+> **Why an LLM draft?** About 100 rows across 3 reports, and any new lab adds more. Typing them by hand is slow and error-prone, and a hand-written parser only works for layouts it was written for. A strong model drafts every layout the same way.
+> **Why a person still reviews.** The golden model and the evaluated model can share a mistake (same family), and a shared mistake would be counted as correct. **Anchoring risk:** a drafted value looks right even when it is wrong. Counter-measures: check against the page, start with `review_first.txt`, look for the known traps in §5, and look for *missing* rows, not only wrong ones.
 
 ## 2. What is a measurement
 
@@ -37,7 +38,7 @@ A **measurement** is a value the lab reports **about this soil sample**: a numbe
 | | An empty cell (Penn State "Optional Tests") |
 | | Yield assumptions, moisture points, scores, biology (out of scope v1) |
 
-**In scope (v1):** the analytes listed in `analyte.code` of [the schema](../schema/soil_report.schema.json). Anything else is out of scope. Do not add a row for it. The parser lists skipped rows in `prefill_log.txt` so you can confirm nothing in scope was dropped.
+**In scope (v1):** the analytes listed in `analyte.code` of [the schema](../schema/soil_report.schema.json). Anything else is out of scope. Do not add a row for it. The model lists what it skipped in an `out_of_scope_skipped` warning (in `report.json`), so you can confirm nothing in scope was dropped.
 
 ## 3. Columns: `measurements.csv`
 
@@ -85,7 +86,7 @@ If the bar is too ambiguous to read, leave the rating empty and write why in `no
 
 ## 5. Rules and known traps
 
-1. **Image beats text layer.** AGRI: Cu and B values sit one line *above* their labels in the text layer. The parser cannot pair them. Fill them from the image.
+1. **Image beats text layer.** AGRI: Cu and B values sit one line *above* their labels in the text layer, so their source text is not found by the grounding check (a `WARN`). Confirm them on the page (it shows Cu 1,1 and B 0,5).
 2. **Same value printed twice = one row.** Same analyte, same value, same unit → one row. Put the lab-results page in `page`, the other in `alt_pages`, and take range and rating from wherever they are printed. (Eurofins pH, OM, C-organic, carbonate, texture, CEC on p.1 and p.7. Penn State pH in the summary and in the table.)
 3. **Different unit or form = different row.** Eurofins P-plant available `3,9 kg P/ha` (p.1, derived) and `2,7 mg P/kg` (p.7, measured). Penn State `P2O5 160 lb/A` (derived) and `P 70 lb/A` (measured).
 4. **Ranges are not values.** Eurofins `20 - 30` on p.1 is a target range. Depth `20 - 30 cm` is only the value next to "Soil layer:" on p.6.

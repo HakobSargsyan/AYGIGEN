@@ -92,6 +92,9 @@ def do_score(args) -> None:
         text = "\n".join(p.text for p in src.pages if p.text) if src.has_text_layer else None
         s = score(pred, gold, text)
         s["golden"] = status
+        s["golden_drafted_by"] = gold.get("_golden", {}).get("drafted_by", "unknown")
+        if s["golden_drafted_by"] == pred.get("extraction", {}).get("model"):
+            s["golden"] += "; DRAFTED BY THE SAME MODEL"
         s["extraction"] = pred.get("extraction", {})
         per[rid] = s
     if not per:
@@ -119,7 +122,13 @@ def do_score(args) -> None:
     L = [f"# Eval: {args.name}", "",
          f"Model `{x0.get('model')}`, mode `{x0.get('input_mode')}`, effort `{x0.get('effort')}`, "
          f"prompt `{x0.get('prompt_version')}`.", ""]
-    drafts = [r for r, s in per.items() if s["golden"] != "verified"]
+    by = sorted({s["golden_drafted_by"] for s in per.values()})
+    L += [f"Golden labels drafted by `{', '.join(by)}`.", ""]
+    same = [r for r, s in per.items() if "SAME MODEL" in s["golden"]]
+    if same:
+        L += [f"**WARNING: the golden labels for {', '.join(same)} were drafted by the model being evaluated "
+              f"({x0.get('model')}). These scores are not independent.**", ""]
+    drafts = [r for r, s in per.items() if not s["golden"].startswith("verified")]
     if drafts:
         L += [f"**Scored against DRAFT golden labels for {', '.join(drafts)} (not yet human-verified). "
               f"Treat these numbers as provisional.**", ""]

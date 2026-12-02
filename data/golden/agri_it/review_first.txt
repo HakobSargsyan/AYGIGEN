@@ -1,0 +1,9 @@
+Draft labels for agri_it, made by claude-opus-5-5. A person must check every row against the PAGE.
+measurements: 22  recommendations: 0
+
+Check these first (2): the pipeline's own checks flagged them.
+  m21: grounding - source text not verbatim on p.1 text layer (5/5 words found)
+  m22: grounding - source text not verbatim on p.1 text layer (5/5 words found)
+
+Then: lab ratings (read from bar graphics), measured vs derived, method codes, and any value
+the model may have missed (compare the page with measurements.csv row by row).

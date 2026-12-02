@@ -32,8 +32,20 @@ def value_ok(p: dict, g: dict) -> bool:
     return p["value"]["qualifier"] == g["value"]["qualifier"] and _num_eq(p["value"]["number"], g["value"]["number"])
 
 
+# expressed_as matters when it says "oxide" (P2O5 = 2.29 x P). Naming the analyte's own element
+# ("P" for phosphorus) and leaving it null both mean element form, so they compare as equal.
+_ELEMENT = {"p": "P", "k": "K", "ca": "Ca", "mg": "Mg", "na": "Na", "s": "S", "fe": "Fe", "mn": "Mn",
+            "zn": "Zn", "cu": "Cu", "b": "B", "mo": "Mo", "co": "Co", "se": "Se", "si": "Si",
+            "n_total": "N", "nitrate_n": "N"}
+
+
+def form(m) -> str | None:
+    e = m["unit"]["expressed_as"]
+    return None if e is not None and e == _ELEMENT.get(m["analyte"]["code"]) else e
+
+
 def _key1(m):
-    return (m["analyte"]["code"], m["analyte"]["pool"], m["unit"]["code"], m["unit"]["expressed_as"], m["value_type"])
+    return (m["analyte"]["code"], m["analyte"]["pool"], m["unit"]["code"], form(m), m["value_type"])
 
 
 def _key2(m):
@@ -99,7 +111,7 @@ def score(pred: dict, gold: dict, doc_text: str | None) -> dict:
 
     n_pred, n_gold = len(pred.get("measurements", [])), len(gold["measurements"])
     val = [value_ok(p, g) for p, g in pairs]
-    unit = [p["unit"]["code"] == g["unit"]["code"] and p["unit"]["expressed_as"] == g["unit"]["expressed_as"] for p, g in pairs]
+    unit = [p["unit"]["code"] == g["unit"]["code"] and form(p) == form(g) for p, g in pairs]
     pool = [p["analyte"]["pool"] == g["analyte"]["pool"] for p, g in pairs]
     method = [p["method"]["code"] == g["method"]["code"] for p, g in pairs]
     full = [v and u and po for v, u, po in zip(val, unit, pool)]
