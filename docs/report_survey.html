@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soil Report Survey</title>
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee7; --text:#1d1f1c; --muted:#5f645c;
+  --border:#dddad0; --accent:#2f6b3a; --accent-soft:#e3efe3;
+  --ok:#2f6b3a; --ok-bg:#e3efe3; --warn:#8a5a00; --warn-bg:#fbefd6; --bad:#9b2c2c; --bad-bg:#f8e1e1;
+  --info:#2b5a8a; --info-bg:#e2ecf6; --code-bg:#efede6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141613; --surface:#1c1f1b; --surface-2:#242822; --text:#e8eae4; --muted:#a3a99e;
+    --border:#33382f; --accent:#7fc08a; --accent-soft:#223326;
+    --ok:#7fc08a; --ok-bg:#1f3323; --warn:#e8b65a; --warn-bg:#3a2e16; --bad:#f08f8f; --bad-bg:#3d2020;
+    --info:#86b4e3; --info-bg:#1d2b3a; --code-bg:#262a24;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141613; --surface:#1c1f1b; --surface-2:#242822; --text:#e8eae4; --muted:#a3a99e;
+  --border:#33382f; --accent:#7fc08a; --accent-soft:#223326;
+  --ok:#7fc08a; --ok-bg:#1f3323; --warn:#e8b65a; --warn-bg:#3a2e16; --bad:#f08f8f; --bad-bg:#3d2020;
+  --info:#86b4e3; --info-bg:#1d2b3a; --code-bg:#262a24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 80px}
+header{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:28px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:20px;margin:44px 0 14px;padding-top:8px;border-top:1px solid var(--border)}
+h3{font-size:16px;margin:26px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+nav.toc a{font-size:13px;color:var(--accent);text-decoration:none;padding:3px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
+nav.toc a:hover{background:var(--accent-soft)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .thumbs{display:flex;gap:6px;padding:10px;background:var(--surface-2);overflow-x:auto}
+.card .thumbs a{flex:0 0 auto}
+.card .thumbs img{height:150px;width:auto;border:1px solid var(--border);border-radius:4px;background:#fff;display:block}
+.card .body{padding:14px 16px}
+.card h3{margin:0 0 4px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:13.5px}
+.card dt{color:var(--muted)}
+.card dd{margin:0}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--border)}
+th{background:var(--surface-2);font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.c{text-align:center}
+
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.bad{background:var(--bad-bg);color:var(--bad)}
+.info{background:var(--info-bg);color:var(--info)}
+.none{color:var(--muted)}
+
+.scorecard{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 18px}
+.score{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.score .k{font-size:13px;color:var(--muted)}
+.score .v{font-size:15px;font-weight:600;margin-top:4px}
+
+.item{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:14px 0}
+.item.gap{border-left-color:var(--bad)}
+.item h3{margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.arrow{background:var(--accent-soft);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+.arrow b{color:var(--accent)}
+.trap{background:var(--warn-bg);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+.trap b{color:var(--warn)}
+ul{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.finding{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.finding .id{font:600 12px ui-monospace,monospace;color:var(--accent)}
+.finding h3{margin:2px 0 6px;font-size:15.5px}
+.finding .tag{float:right}
+
+figure{margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
+figure .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure pre{margin:0;font:12.5px/1.45 ui-monospace,monospace;background:var(--code-bg);padding:10px;border-radius:6px;overflow-x:auto;white-space:pre}
+figure .lbl{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.hl{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.hl-ok{background:var(--ok-bg);color:var(--ok);font-weight:600}
+
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.checklist input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:0 0 auto}
+.checklist label.done{opacity:.6}
+.checklist label.done span{text-decoration:line-through}
+.progress{font-size:13px;color:var(--muted)}
+ol{padding-left:22px}
+footer{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
+
+@media (max-width:640px){
+  h1{font-size:23px}
+  figure .pair{grid-template-columns:1fr}
+  .card .thumbs img{height:120px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Soil Report Survey</h1>
+  <p class="sub">What the three example soil lab reports look like, and what that means for the AygiGen extraction schema.</p>
+  <div class="meta">
+    <span class="pill">2026-12-02</span>
+    <span class="pill">3 reports · 10 pages</span>
+    <span class="pill">AI reads, human verifies</span>
+    <span class="pill">Source: docs/report_survey.md</span>
+  </div>
+  <nav class="toc">
+    <a href="#inventory">1. Inventory</a>
+    <a href="#checklist">2. Phase 1 checklist</a>
+    <a href="#findings">3. Additional findings</a>
+    <a href="#schema">4. Schema implications</a>
+    <a href="#questions">5. Open questions</a>
+    <a href="#gaps">6. Test-set gaps</a>
+    <a href="#verify">7. Human verification</a>
+  </nav>
+</header>
+
+<p><b>Method.</b> Claude Code read the full text layer of every page (<code>pdftotext -layout</code>) and the rendered page images (200 DPI), then compared what the text layer says with what a person sees on the page. A human reviewer checks the key claims against the PDFs (section 7).</p>
+
+<!-- ============ 1 ============ -->
+<h2 id="inventory">1. Inventory</h2>
+
+<div class="cards">
+  <div class="card">
+    <div class="thumbs">
+      <a href="../data/report_images/orchard/agri_italy_2022_a6_45cm/page-1.png" target="_blank"><img src="../data/report_images/orchard/agri_italy_2022_a6_45cm/page-1.png" alt="AGRI 2000 Italia page 1" loading="lazy"></a>
+    </div>
+    <div class="body">
+      <h3><code>agri_it</code> · AGRI 2000 Italia</h3>
+      <dl>
+        <dt>Country</dt><dd>Italy (lab) → field in <b>Armenia</b></dd>
+        <dt>Language</dt><dd>Italian</dd>
+        <dt>Pages</dt><dd>1</dd>
+        <dt>Sample</dt><dd><code>IT30415</code>, parcel "Tumasyan"</dd>
+        <dt>File</dt><dd><code>AGRI Italy, Soil, 2022, A6-45cm.pdf</code></dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="thumbs">
+      <a href="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-1.png" target="_blank"><img src="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-1.png" alt="Eurofins page 1" loading="lazy"></a>
+      <a href="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-2.png" target="_blank"><img src="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-2.png" alt="Eurofins page 2" loading="lazy"></a>
+      <a href="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-3.png" target="_blank"><img src="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-3.png" alt="Eurofins page 3" loading="lazy"></a>
+      <a href="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-4.png" target="_blank"><img src="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-4.png" alt="Eurofins page 4" loading="lazy"></a>
+      <a href="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-5.png" target="_blank"><img src="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-5.png" alt="Eurofins page 5" loading="lazy"></a>
+      <a href="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-6.png" target="_blank"><img src="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-6.png" alt="Eurofins page 6" loading="lazy"></a>
+      <a href="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-7.png" target="_blank"><img src="../data/report_images/orchard/eurofins_apple_sample_n4_a6/page-7.png" alt="Eurofins page 7" loading="lazy"></a>
+    </div>
+    <div class="body">
+      <h3><code>eurofins_nl</code> · Eurofins Agro</h3>
+      <dl>
+        <dt>Country</dt><dd>Netherlands (lab) → client in <b>Abovyan, Armenia</b></dd>
+        <dt>Language</dt><dd>English</dd>
+        <dt>Pages</dt><dd>7</dd>
+        <dt>Sample</dt><dd>"Sample N4: A6", order <code>501557/006515093</code></dd>
+        <dt>File</dt><dd><code>Eurofins-Apple-Soil-SampleN4 A6 (1).PDF</code></dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="thumbs">
+      <a href="../data/report_images/en/pennstate_tree_fruits/page-1.png" target="_blank"><img src="../data/report_images/en/pennstate_tree_fruits/page-1.png" alt="Penn State page 1" loading="lazy"></a>
+      <a href="../data/report_images/en/pennstate_tree_fruits/page-2.png" target="_blank"><img src="../data/report_images/en/pennstate_tree_fruits/page-2.png" alt="Penn State page 2" loading="lazy"></a>
+    </div>
+    <div class="body">
+      <h3><code>psu_us</code> · Penn State AASL</h3>
+      <dl>
+        <dt>Country</dt><dd>USA (sample farm in Pennsylvania)</dd>
+        <dt>Language</dt><dd>English</dd>
+        <dt>Pages</dt><dd>2</dd>
+        <dt>Sample</dt><dd>Lab # <code>S01-19627</code>, field "Back 40"</dd>
+        <dt>File</dt><dd><code>sample-soil-test-report-for-tree-fruits.pdf</code></dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<h3>What each report contains</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th></th><th>Measurements</th><th>Target ranges</th><th>Lab rating</th><th>Recommendations</th><th>Free-text advice</th></tr></thead>
+  <tbody>
+    <tr><td><code>agri_it</code></td><td>p.1 (22 values)</td><td class="none">—</td><td><span class="badge warn">bars only</span> 5 classes</td><td><span class="badge bad">none</span></td><td class="none">—</td></tr>
+    <tr><td><code>eurofins_nl</code></td><td>p.1–2 derived (per ha)<br>p.7 raw lab results</td><td><span class="badge ok">text</span> p.1–2</td><td><span class="badge warn">bars only</span> 5 classes</td><td>p.2 soil-based<br>p.3 crop-based (3 crops)</td><td>p.4–6</td></tr>
+    <tr><td><code>psu_us</code></td><td>p.1 top derived (lb/A)<br>p.1 bottom lab results</td><td class="none">—</td><td><span class="badge warn">bars only</span> 3 classes</td><td>p.1 "Apples-Maintain"</td><td>p.1 messages + p.2</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="sub" style="margin-top:8px">All three are digital PDFs with a text layer. Click a thumbnail to open the full page.</p>
+
+<!-- ============ 2 ============ -->
+<h2 id="checklist">2. Phase 1 checklist, re-checked against the 3 reports</h2>
+
+<div class="scorecard">
+  <div class="score"><div class="k">Analyte names differ</div><div class="v"><span class="badge ok">✓ confirmed</span></div></div>
+  <div class="score"><div class="k">Units differ</div><div class="v"><span class="badge ok">✓ confirmed</span></div></div>
+  <div class="score"><div class="k">Method changes the number</div><div class="v"><span class="badge ok">✓ 4 P methods</span></div></div>
+  <div class="score"><div class="k">Detection limits (&lt;)</div><div class="v"><span class="badge ok">✓ Eurofins only</span></div></div>
+  <div class="score"><div class="k">Rating vs recommendation</div><div class="v"><span class="badge ok">✓ confirmed</span></div></div>
+  <div class="score"><div class="k">Multiple samples</div><div class="v"><span class="badge bad">✗ not present</span></div></div>
+</div>
+
+<!-- 2.1 -->
+<div class="item">
+  <h3>2.1 Analyte names <span class="badge ok">✓ different in every report</span></h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Concept</th><th>agri_it</th><th>eurofins_nl</th><th>psu_us</th></tr></thead>
+    <tbody>
+      <tr><td>Phosphorus</td><td><code>Fosforo assim. P</code></td><td><code>P-plant available</code>, <code>P-soil stock</code></td><td><code>Phosphate (P2O5)</code>, <code>²P lb/A</code></td></tr>
+      <tr><td>Potassium</td><td><code>Potassio sc. K</code></td><td><code>K-plant available</code>, <code>K-soil stock</code></td><td><code>Potash (K2O)</code>, <code>²K</code></td></tr>
+      <tr><td>Organic matter</td><td><code>Sostanza Organica</code></td><td><code>Organic matter</code>, <code>C-organic</code></td><td><code>Organic Matter %</code> <span class="none">(empty)</span></td></tr>
+      <tr><td>pH</td><td><code>pH (Acqua)</code></td><td><code>Acidity (pH)</code></td><td><code>Soil pH</code>, <code>¹pH</code></td></tr>
+      <tr><td>CEC</td><td><code>C.S.C. (meq /100 g)</code></td><td><code>Cation Exch. Cap.(CEC)</code></td><td><code>⁴CEC</code></td></tr>
+      <tr><td>Lime</td><td><code>Calcare Totale</code>, <code>Calcare attivo</code></td><td><code>Carbonate lime</code></td><td><code>Limestone</code> <span class="none">(recommendation only)</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li>Eurofins has <b>two P concepts</b> (plant-available vs soil stock). These are different measurements, not synonyms.</li>
+  </ul>
+  <div class="trap"><b>Trap:</b> Penn State's superscript method digits (<code>¹pH</code>, <code>²P</code>, <code>⁴CEC</code>) merge into the label in the text layer (<code>2P lb/A</code>), so <code>2</code> can be read as a value.</div>
+  <div class="arrow"><b>→ Schema:</b> <code>analyte_raw</code> (as printed) + <code>analyte_code</code> (canonical vocabulary).</div>
+</div>
+
+<!-- 2.2 -->
+<div class="item">
+  <h3>2.2 Units <span class="badge ok">✓ more varied than expected</span></h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>agri_it</th><th>eurofins_nl</th><th>psu_us</th></tr></thead>
+    <tbody><tr>
+      <td><code>ppm</code> <code>%</code> <code>‰</code> <code>meq/100 g</code> <code>dS/m</code> <code>meq/meq</code></td>
+      <td><code>kg N/ha</code> <code>g Zn/ha</code> <code>mg/kg</code> <code>µg/kg</code> <code>mg P2O5/100 g</code> <code>mg P/100 g</code> <code>mmol+/kg</code> <code>mmol Ca/l</code> <code>%</code> <code>mm</code> <code>score</code> <code>kg/m³</code></td>
+      <td><code>lb/A</code> <code>meq/100g</code> <code>%</code> <code>ppm</code> <code>mmhos/cm</code></td>
+    </tr></tbody>
+  </table>
+  </div>
+  <ul>
+    <li><b>Per area vs concentration:</b> Eurofins p.1 (kg/ha, g/ha) and Penn State top (lb/A) report per area. Converting to mg/kg needs depth and bulk density, so it is <b>not a safe conversion</b>.</li>
+    <li><b>Element vs oxide:</b> Penn State <code>P2O5 160 lb/A</code> vs <code>P 70 lb/A</code> (160 / 2.29 ≈ 70). Eurofins <code>40 mg P2O5/100 g</code> = <code>17 mg P/100 g</code>.</li>
+    <li>Planned <code>cmol/kg</code> does not appear. Eurofins uses <code>mmol+/kg</code> (10 mmol+/kg = 1 cmol/kg = 1 meq/100 g).</li>
+  </ul>
+  <div class="arrow"><b>→ Schema:</b> keep <code>unit_raw</code>. Normalize only exact conversions (ppm ↔ mg/kg, ‰ → %, meq/100 g ↔ cmol/kg ↔ mmol+/kg ÷ 10, P ↔ P2O5, K ↔ K2O). Never per-area ↔ concentration.</div>
+</div>
+
+<!-- 2.3 -->
+<div class="item">
+  <h3>2.3 Method <span class="badge ok">✓ P measured by 4 methods</span></h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th></th><th>P method</th><th>Other methods</th><th>Where the method is written</th></tr></thead>
+    <tbody>
+      <tr><td><code>agri_it</code></td><td><span class="badge info">Olsen</span></td><td>pH water 1:2, Walkley-Black, Kjeldahl, BaCl2 exchange, DTPA, Azomethine-H, Bouyoucos</td><td>One <b>footer paragraph</b> ("METODI ANALISI")</td></tr>
+      <tr><td><code>eurofins_nl</code></td><td><span class="badge info">CaCl2</span> <span class="badge info">P-AL</span></td><td>Most others are <b>NIRS estimates</b></td><td>Per row, column "Method", p.7 only</td></tr>
+      <tr><td><code>psu_us</code></td><td><span class="badge info">Mehlich-3</span></td><td>pH water 1:1, Mehlich buffer pH, CEC by summation</td><td><b>Superscript footnotes</b> on headers</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li>Even pH differs: water 1:2 (IT), water 1:1 (US), NIRS estimate (NL).</li>
+    <li>Eurofins marks accredited methods (<code>Q</code>) and indicative values (<code>ind)</code>).</li>
+  </ul>
+  <div class="arrow"><b>→ Schema:</b> <code>method_raw</code> + <code>method_code</code> are first-class. <code>(analyte_code, method_code)</code> defines what a number means. Never convert across methods.</div>
+</div>
+
+<!-- 2.4 -->
+<div class="item">
+  <h3>2.4 Detection limits <span class="badge ok">✓ Eurofins only</span></h3>
+  <ul>
+    <li><code>eurofins_nl</code> p.1: <code>Zn &lt; 140 g/ha</code>, <code>Mn &lt; 370 g/ha</code>, <code>H-saturation &lt; 0,1 %</code>, <code>Al-saturation &lt; 0,1 %</code>. p.2: <code>Microbial activity &lt;1</code>. p.7: <code>Zn &lt; 100 µg/kg</code>, <code>Mn &lt; 260 µg/kg</code>.</li>
+    <li><code>agri_it</code>, <code>psu_us</code>: no censored values.</li>
+    <li>Related flag: <code>131210 ind)</code> means an <i>indicative</i> value.</li>
+  </ul>
+  <div class="trap"><b>Trap:</b> <code>&lt;</code> and <code>&gt;</code> also appear in <b>target ranges</b> (<code>pH target &gt; 6,4</code>, <code>CEC target &gt; 224</code>). These are not results.</div>
+  <div class="arrow"><b>→ Schema:</b> <code>qualifier</code> (<code>&lt;</code>, <code>&gt;</code>) + <code>value</code> = the limit + <code>flags</code> (e.g. <code>indicative</code>).</div>
+</div>
+
+<!-- 2.5 -->
+<div class="item">
+  <h3>2.5 Lab rating vs recommendation <span class="badge ok">✓ easy to confuse</span></h3>
+  <p><b>Ratings exist in all three, but only as bar graphics.</b> The text layer has no rating at all.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th></th><th>Rating scale</th><th>Rating as text?</th><th>Recommendations</th></tr></thead>
+    <tbody>
+      <tr><td><code>agri_it</code></td><td>M.BAS. / BASSO / NORMALE / ALTO / M.ALTO</td><td><span class="badge bad">no</span></td><td><span class="badge bad">none</span></td></tr>
+      <tr><td><code>eurofins_nl</code></td><td>low / rath.low / good / rath.high / high</td><td><span class="badge warn">ranges only</span> e.g. <code>2,6 - 4,3</code></td><td>p.2 soil-based (<code>K2O 230 kg/ha</code>, 4-year)<br>p.3 crop-based: Apple / Cherries / Walnut</td></tr>
+      <tr><td><code>psu_us</code></td><td>Deficient / Optimum / Exceeds Crop Needs</td><td><span class="badge bad">no</span></td><td>"Apples-Maintain": Limestone NONE, Mg NONE, <code>P2O5 100 lb/A</code>, <code>K2O 80 lb/A</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="trap"><b>Trap 1:</b> recommendation rows look exactly like measurement rows. In Penn State, <code>Phosphate (P2O5) 100 lb/A</code> (advice) is a few lines below <code>Phosphate (P2O5) 160 lb/A</code> (measurement), with the same nutrient and the same unit.</div>
+  <div class="trap"><b>Trap 2:</b> advice text contains numbers that are generic thresholds, not results: <code>above about 310 lbs P2O5/acre</code>, <code>optimal pH of 6,7</code>. One measured value hides in prose: <code>P-supplying capacity is 15</code> (Eurofins p.4).</div>
+  <div class="arrow"><b>→ Schema:</b> <code>recommendations[]</code> separate from <code>measurements[]</code> (<code>nutrient</code>, <code>amount</code>, <code>unit</code>, <code>crop</code>, <code>basis</code>, <code>horizon</code>). Lab messages → <code>lab_notes[]</code>. A rating read from a graphic is optional and always <code>needs_review</code>.</div>
+</div>
+
+<!-- 2.6 -->
+<div class="item gap">
+  <h3>2.6 Multiple samples <span class="badge bad">✗ each report has exactly one sample</span></h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th></th><th>Sample ID</th><th>Field / block</th><th>Depth</th></tr></thead>
+    <tbody>
+      <tr><td><code>agri_it</code></td><td><code>IT30415</code></td><td>parcel "Tumasyan"</td><td><span class="badge bad">not in document</span> (only the file name says <code>45cm</code>)</td></tr>
+      <tr><td><code>eurofins_nl</code></td><td><code>Sample N4: A6</code></td><td><code>A6</code></td><td><span class="badge ok">20 – 30 cm</span> (p.6 only)</td></tr>
+      <tr><td><code>psu_us</code></td><td><code>S01-19627</code></td><td>"Back 40", 40 acres</td><td><span class="badge bad">not stated</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><b><code>A6</code> appears in both orchard reports</b> (AGRI 2022, Eurofins 2024). It is probably the same block, tested by two labs two years apart, at different depths. This supports a product feature: history per field.</li>
+  </ul>
+  <div class="arrow"><b>→ Schema:</b> keep <code>samples[]</code> + <code>sample_id</code> per measurement. Multi-sample is a <b>known test-set gap</b>.</div>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="findings">3. Additional findings</h2>
+
+<figure>
+  <div class="pair">
+    <div>
+      <div class="lbl">What the text layer says (agri_it)</div>
+<pre>  Zinco ass.     Zn ppm       4,0
+                              <span class="hl">1,1</span>
+  Rame ass.      Cu ppm
+                              <span class="hl">0,5</span>
+  Boro ass.      B ppm</pre>
+    </div>
+    <div>
+      <div class="lbl">What the page shows</div>
+<pre>  Zinco ass.     Zn ppm       4,0
+  Rame ass.      Cu ppm       <span class="hl-ok">1,1</span>
+  Boro ass.      B ppm        <span class="hl-ok">0,5</span>
+</pre>
+    </div>
+  </div>
+  <figcaption>F1: in the text layer, the Cu and B values sit one line above their labels. A text-only parser can assign them to the wrong analyte.</figcaption>
+</figure>
+
+<div class="findings">
+  <div class="finding"><span class="badge bad tag">high</span><div class="id">F1 · agri_it</div><h3>Text layer ≠ visible page</h3>
+    <p>Cu and B values are misaligned (see above). The text layer also has a hidden line (<code>EDRC 10/02/2022 Tumasyan 8,24 8 4 IT30415</code>) that is not visible on the page.</p>
+    <div class="arrow"><b>→</b> Image-based extraction (or text + image). Ground against the visible page.</div></div>
+
+  <div class="finding"><span class="badge bad tag">high</span><div class="id">F2 · eurofins_nl, psu_us</div><h3>Derived vs measured duplicates</h3>
+    <p>Eurofins p.1 values are <i>calculated</i> from the p.7 lab results: <code>3,9 kg P/ha</code> ↔ <code>2,7 mg P/kg</code>. Penn State <code>P2O5 160 lb/A</code> ↔ <code>P 70 lb/A</code>.</p>
+    <div class="arrow"><b>→</b> <code>value_type: measured | derived</code> + <code>derived_from</code>. The eval must not count these as duplicates.</div></div>
+
+  <div class="finding"><span class="badge bad tag">high</span><div class="id">F3 · eurofins_nl</div><h3>Target ranges next to results</h3>
+    <p>Every row is <code>Result | Target value</code>, e.g. <code>3,9 | 2,6 - 4,3</code>. The model can take a range bound as the value.</p>
+    <div class="arrow"><b>→</b> <code>reference_range</code> field + an eval check for "value equals a range bound".</div></div>
+
+  <div class="finding"><span class="badge warn tag">medium</span><div class="id">F4 · all</div><h3>Number formats</h3>
+    <ul>
+      <li>Decimal comma (IT, NL) vs point (US).</li>
+      <li>Text values: <code>NONE</code>.</li>
+      <li><b>Empty = not tested, not zero</b> (Penn State optional tests).</li>
+      <li>Stray numbers: <code>210</code> (form code), <code>Tree Fruit-1</code>, footnote digits.</li>
+    </ul></div>
+
+  <div class="finding"><span class="badge warn tag">medium</span><div class="id">F5 · eurofins_nl</div><h3>Out-of-scope families</h3>
+    <p>Biology (microbial biomass), physics (crumbling, slaking, water retention, bulk density) and NIRS-estimated stocks.</p>
+    <div class="arrow"><b>→</b> v1: chemistry, texture, CEC, OM, pH, EC. Skip the rest and <b>count it in <code>warnings</code></b>.</div></div>
+
+  <div class="finding"><span class="badge warn tag">medium</span><div class="id">F6 · all</div><h3>Dates: one is ambiguous</h3>
+    <p><code>10/02/2022</code> (IT, DD/MM) · <code>07-11-2024</code> (NL, DD-MM) · <code>06/11/2014</code> (US, <b>MM/DD</b>, June 11, which reads as 6 Nov elsewhere).</p>
+    <div class="arrow"><b>→</b> ISO + <code>date_raw</code>, lab country as locale hint, flag ambiguity.</div></div>
+
+  <div class="finding"><span class="badge info tag">low</span><div class="id">F7 · agri_it, eurofins_nl</div><h3>Lab country ≠ language ≠ field</h3>
+    <p>Italian lab and Italian language, field in Armenia. Dutch lab and English report, client in Armenia (written <code>Armenië</code>).</p>
+    <div class="arrow"><b>→</b> <code>lab_name</code>, <code>lab_country</code>, <code>report_language</code>, <code>sample_location</code>.</div></div>
+
+  <div class="finding"><span class="badge info tag">low</span><div class="id">F8 · all</div><h3>Personal data</h3>
+    <p>Names, phones, client numbers and addresses in all three reports.</p>
+    <div class="arrow"><b>→</b> Extract only the lab name and sample IDs. Anonymize fixtures before sharing.</div></div>
+</div>
+
+<!-- ============ 4 ============ -->
+<h2 id="schema">4. Schema implications</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Field</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><code>analyte_raw</code>, <code>analyte_code</code></td><td>2.1</td></tr>
+    <tr><td><code>unit_raw</code>, <code>unit</code> (safe conversions only)</td><td>2.2</td></tr>
+    <tr><td><code>method_raw</code>, <code>method_code</code></td><td>2.3</td></tr>
+    <tr><td><code>value</code>, <code>value_raw</code>, <code>qualifier</code>, <code>flags</code></td><td>2.4, F4</td></tr>
+    <tr><td><code>lab_rating</code> (optional, <code>rating_source: text | graphic</code>), <code>reference_range</code></td><td>2.5, F3</td></tr>
+    <tr><td><code>recommendations[]</code> (<code>basis</code>, <code>crop</code>, <code>horizon</code>), <code>lab_notes[]</code></td><td>2.5</td></tr>
+    <tr><td><code>samples[]</code> (<code>sample_id</code>, <code>field_id</code>, <code>depth_cm</code>, <code>sampling_date</code>)</td><td>2.6</td></tr>
+    <tr><td><code>value_type</code> (measured | derived), <code>derived_from</code></td><td>F2</td></tr>
+    <tr><td><code>source.page</code>, <code>source.text</code> (verbatim, visible), <code>source.bbox</code></td><td>F1, provenance</td></tr>
+    <tr><td><code>lab_name</code>, <code>lab_country</code>, <code>report_language</code>, <code>report_date</code>, <code>date_raw</code></td><td>F6, F7</td></tr>
+    <tr><td><code>warnings[]</code></td><td>F5, F6, 2.6</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 5 ============ -->
+<h2 id="questions">5. Open questions for product and domain experts</h2>
+<ol>
+  <li><b>Scope:</b> soil chemistry only, or also biology and physics (F5)?</li>
+  <li><b>Derived vs measured:</b> when both are shown, which one does the grower see (F2)?</li>
+  <li><b>Ratings:</b> store lab ratings read from bars, or compute our own from AygiGen reference ranges (2.5)? This affects trust and liability.</li>
+  <li><b>Depth:</b> is it required for the backend to accept a report? It is missing in 2 of 3 reports (2.6).</li>
+  <li><b>Field linking:</b> is <code>A6</code> the same block in both orchard reports? If so, the backend should link reports by field (2.6).</li>
+</ol>
+
+<!-- ============ 6 ============ -->
+<h2 id="gaps">6. Known gaps in the 3-report test set</h2>
+<div class="scorecard">
+  <div class="score"><div class="k">Non-Latin script</div><div class="v"><span class="badge bad">missing</span></div></div>
+  <div class="score"><div class="k">Scanned page / phone photo</div><div class="v"><span class="badge warn">easy to add</span></div></div>
+  <div class="score"><div class="k">Multi-sample report</div><div class="v"><span class="badge bad">missing</span></div></div>
+  <div class="score"><div class="k">Report without results</div><div class="v"><span class="badge bad">missing</span></div></div>
+</div>
+<p>These are the first test-set extensions in the design doc. Photo versions of the 3 reports are the cheapest gap to close.</p>
+
+<!-- ============ 7 ============ -->
+<h2 id="verify">7. Human verification checklist</h2>
+<p class="progress" id="progress"></p>
+<div class="checklist" id="checklist">
+  <label><input type="checkbox" data-k="c1"><span><code>agri_it</code>: P = 12 ppm by Olsen (method in footer), pH = 8,24, Cu = 1,1 ppm, B = 0,5 ppm, ratings shown as bars only</span></label>
+  <label><input type="checkbox" data-k="c2"><span><code>agri_it</code>: no recommendations anywhere, and depth not printed in the document</span></label>
+  <label><input type="checkbox" data-k="c3"><span><code>eurofins_nl</code>: P-plant available 3,9 kg P/ha (p.1) vs 2,7 mg P/kg (p.7), with the "calculated from" note on p.7</span></label>
+  <label><input type="checkbox" data-k="c4"><span><code>eurofins_nl</code>: <code>Zn &lt; 140 g/ha</code> (p.1), depth <code>20 - 30 cm</code> (p.6)</span></label>
+  <label><input type="checkbox" data-k="c5"><span><code>eurofins_nl</code>: <code>Potassium (K2O) 230 kg/ha</code> on p.2 is a recommendation, not a measurement</span></label>
+  <label><input type="checkbox" data-k="c6"><span><code>psu_us</code>: P2O5 160 lb/A (top) vs P 70 lb/A (lab table), method Mehlich-3 via footnote ²</span></label>
+  <label><input type="checkbox" data-k="c7"><span><code>psu_us</code>: recommendation P2O5 100 lb/A, and Organic Matter / Nitrate-N / Soluble salts empty</span></label>
+</div>
+<p class="sub">Ticks are saved only in this browser. Record the final result in <code>AI_WORKFLOW.md</code>.</p>
+
+<footer>Generated from <code>docs/report_survey.md</code> · AygiGen soil report extraction exercise · 2026-12-02</footer>
+</div>
+
+<script>
+(function(){
+  var KEY='aygigen-survey-checklist';
+  var state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+  var boxes=document.querySelectorAll('#checklist input');
+  function render(){
+    var n=0;
+    boxes.forEach(function(b){ b.parentElement.classList.toggle('done', b.checked); if(b.checked) n++; });
+    document.getElementById('progress').textContent = n + ' of ' + boxes.length + ' verified';
+  }
+  boxes.forEach(function(b){
+    b.checked=!!state[b.dataset.k];
+    b.addEventListener('change',function(){
+      state[b.dataset.k]=b.checked;
+      try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

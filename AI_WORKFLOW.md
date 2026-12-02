@@ -1,0 +1,96 @@
+# AI Tools & Workflow Log
+
+This file records which AI tools I used on the AygiGen soil-report exercise, what each one did, and what I checked or decided myself. I update it as the work goes on, not from memory at the end.
+
+## Tools
+
+| Tool | Used for |
+|---|---|
+| **Claude Code** (desktop app, Claude Opus 5.5) | Task breakdown, planning, reading and surveying the reports, file operations (PDF → image rendering), drafting docs, and later code and evals |
+| **poppler-utils** (`pdfinfo`, `pdftotext`, `pdftoppm`) | Page counts, text-layer extraction, and rendering pages to PNG. These are standard CLI tools that Claude Code ran |
+
+## Working principles
+
+- **AI drafts, I decide.** Claude proposes plans, schemas and code. I review each one before it goes into the repo, and scope decisions are mine.
+- **Ground truth is human-made.** The golden test-set labels are filled in and checked **by hand** against the source documents. They are never just LLM output. An eval that grades the model against its own answers proves nothing.
+- **AI reads broadly, the human verifies narrowly.** For tasks like surveying reports, Claude reads everything and cites page-level evidence. I then verify a fixed checklist of claims against the PDFs.
+- **Log as I go.** Each session adds an entry below.
+
+---
+
+## Log
+
+### 2026-12-01 — Session 1: understanding the task and planning
+
+**1. Task comprehension**
+- Pasted the task brief into Claude Code and asked for an explanation in Armenian, my native language, to make sure I understood every requirement.
+- Outcome: the deliverables are clear. (1) Design doc, (2) working v1 + measurements in a GitHub repo, (3) this AI-workflow description. Design reasoning matters more than code.
+
+**2. Planning**
+- Asked Claude for a step-by-step plan with no code yet. Claude proposed 7 phases (0–6): prep → research & schema → ground truth → pipeline → eval harness → model comparison → design doc.
+- Saved the plan as [`PLAN.md`](PLAN.md) with checkboxes and a two-day time split before the 03.12 10:00 deadline.
+- Key design ideas from this step that I'm keeping:
+  - Extraction method matters (Mehlich-3 P ≠ Olsen P), so the method is a schema field and is never silently converted.
+  - **Grounding check:** every extracted value carries a verbatim source snippet, and the backend checks that the snippet exists on the cited page. This is a cheap hallucination detector.
+  - Human-in-the-loop: values are *proposed*, never stored without the grower's confirmation.
+  - Lab advice is kept in its own `recommendations` block, separate from measurements.
+
+**3. Rendering reports to images**
+- Asked Claude to turn each of the 3 example PDFs into page images, since the task says input can be a *photo* and multimodal models take images.
+- Claude checked the tools available (`pdftoppm` was installed; ImageMagick and PyMuPDF were not), rendered every page at 200 DPI into `data/report_images/<group>/<report>/page-N.png` (10 pages), checked that page counts match `pdfinfo`, and opened the images to confirm the tables are legible.
+
+### 2026-12-02 — Session 2: report survey (Phase 1, part 1)
+
+**Goal:** design the schema from real data, not assumptions. Before writing any schema, go through the 3 reports and check each item of the Phase 1 checklist (analyte names, units, methods, detection limits, rating vs recommendation, multiple samples).
+
+**What Claude did**
+- Read the full text layer of every page (`pdftotext -layout`) and **compared it with the rendered page images**. Claude also checked page 2 of each report, not only the obvious results page.
+- Went through the checklist item by item, building a side-by-side table per item across the 3 reports.
+- Wrote [`docs/report_survey.md`](docs/report_survey.md): inventory, checklist results with evidence, 8 additional findings, schema implications, open questions for product and domain experts, known test-set gaps, and a human verification checklist.
+
+**Checklist results**
+| Item | Result |
+|---|---|
+| Analyte names differ | ✅ Confirmed. Every report names P, K, OM, pH and CEC differently. Eurofins even has two P concepts (plant-available vs soil stock) |
+| Units differ | ✅ Confirmed, and wider than planned: per-mille, per-hectare (kg/ha, g/ha, lb/A), element vs oxide (P vs P2O5), mmol+/kg instead of cmol/kg |
+| Method changes the number | ✅ Confirmed. P is measured by **four** methods across three reports (Olsen, Mehlich-3, CaCl2, P-AL), and the method is written in three different places (footer, superscript footnotes, per row) |
+| Detection limits (`<`) | ✅ Eurofins only (`Zn < 140 g/ha`, etc.). Trap: `<` / `>` also appear in target ranges |
+| Rating vs recommendation | ✅ Confirmed. Ratings exist in **all three reports but only as bar graphics** with no text. Recommendations look like measurement rows (same nutrient, same unit). AGRI has no recommendations at all |
+| Multiple samples | ❌ Not in our reports. Each has exactly one sample. The schema keeps `samples[]`, and this is logged as a test-set gap |
+
+**Things the AI found that I would likely have missed in a quick read**
+- **The AGRI text layer doesn't match the visible page.** The Cu and B values sit one row above their labels, so a text-only parser can swap them. The text layer also contains a hidden line that is not visible on the page. This is strong evidence for image-based extraction.
+- **Derived vs measured duplicates.** Eurofins p.1 values (kg/ha) are *calculated* from the p.7 lab values (mg/kg), as the report says. Penn State shows P both as P2O5 160 lb/A and as P 70 lb/A. The schema needs `value_type: measured | derived` so the eval doesn't count these as duplicates or hallucinations.
+- **Numbers in advice text that are not results** (`above about 310 lbs P2O5/acre`), and one measured value hidden in prose (`P-supplying capacity is 15`).
+- **Ambiguous date:** Penn State `06/11/2014` is June 11 in the US but reads as 6 November elsewhere.
+- **`A6` appears in both orchard reports** (AGRI 2022, Eurofins 2024). It is probably the same orchard block tested twice. This is a product insight (history per field) and a reason to keep `field_id` and `depth` explicit.
+
+- Generated a visual HTML version, [`docs/report_survey.html`](docs/report_survey.html), with page thumbnails, status badges, a side-by-side "text layer vs visible page" example, and a clickable verification checklist. It is easier to review than the Markdown.
+
+**Human check (done):** I verified all 7 checklist items in section 7 of the survey against the PDFs. **7 of 7 confirmed, no wrong claims.** Notes from the check:
+- Eurofins depth (`Soil layer: 20 - 30 cm`) is real and visible, but easy to miss. It is not in a results table. It sits in the "Contact & info" block at the bottom of p.6, under the water-volume chart, and the report says the client supplied it. A `20 - 30` on p.1 is a target range, not the depth, so depth must be read from its label.
+- Penn State's "footnote ²" is a numbered legend line (`Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations`). The small superscript digits on the column headers point to it (²P, ²K, ²Mg, ²Ca → Mehlich 3). The extractor has to resolve this link to get the method.
+- Some checklist lines grouped unrelated facts from the same report (e.g. a detection-limit value and the sampling depth), so it took one PDF open per report. That made it quicker but less clear. Future checklists will be one claim per line.
+
+**Scope check before building.** I asked Claude whether the brief requires an upload UI, an API or an agent framework. We reread the brief together. The answer was no: the brief assumes AygiGen already has an agent harness, asks for code with run instructions, and says they will run the feature on a held-out report. Decision: build a CLI (`file → JSON`), a deterministic validator and an eval script. Backend integration, the upload UI and monitoring are described in the design doc, not built. A single extraction call plus deterministic checks is a deliberate choice over a multi-agent setup.
+
+### 2026-12-02 — Session 2 (cont.): output schema (Phase 1, part 2)
+
+**What Claude did**
+- Re-read all three reports' text layers and page images, and drafted the schema directly from the survey findings. Each field in [`docs/schema.md`](docs/schema.md) links back to a survey item.
+- Wrote [`schema/soil_report.schema.json`](schema/soil_report.schema.json) (JSON Schema 2020-12, strict: `additionalProperties: false`, nullable fields required).
+- Hand-wrote a partial Penn State example and validated it: 0 schema errors. A prototype grounding check found all 13 `source.text` snippets on the cited page.
+- Caught its own mistake while doing so: the first draft of the example used `...` inside `source.text`, which is not verbatim and would fail grounding. Fixed by citing the real value row.
+
+- Generated a visual HTML version, [`docs/schema.html`](docs/schema.html), with the same styling as the survey page. It adds a block diagram of the output structure (with the "wall" between measurements and advice), one side-by-side "what the lab printed → what we output" example per report, the backend checks as a pipeline, and status badges on the open-question defaults.
+
+**Key design decisions in the draft** *(proposed by Claude; my review: pending)*
+- **The model reads, code converts.** The LLM returns raw value + proposed codes. Unit conversion is deterministic code with a whitelist of safe conversions. Per-area ↔ concentration and method ↔ method are never converted.
+- **Raw next to code everywhere**, so a reviewer always sees what the lab printed.
+- **Measured and derived values are both kept and linked** (`value_type`, `derived_from`), instead of dropping one.
+- **No personal-data fields in the schema at all**, so grower names and addresses cannot leak into the output.
+- **v1 defaults for the five open questions** (scope, derived vs measured, ratings, depth, field linking), listed in `docs/schema.md` §7 as assumptions to confirm with product and domain experts.
+
+**Repository setup.** Claude initialised git (`main`), added the GitHub remote, and wrote `.gitignore` and a first `README.md`. I commit and push myself. Before writing `.gitignore`, Claude flagged that the two orchard reports are real customer documents with personal data and asked me what to publish. My decision: push them (the repo stays private and is shared only with AygiGen, and the brief asks for the data the results were checked against), but leave the task brief PDF and unused extra files out.
+
+**Next:** Phase 2, the golden labels for the 3 reports, filled in by hand with this schema, plus a one-page annotation guideline.

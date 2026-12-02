@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Output Schema v1</title>
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee7; --text:#1d1f1c; --muted:#5f645c;
+  --border:#dddad0; --accent:#2f6b3a; --accent-soft:#e3efe3;
+  --ok:#2f6b3a; --ok-bg:#e3efe3; --warn:#8a5a00; --warn-bg:#fbefd6; --bad:#9b2c2c; --bad-bg:#f8e1e1;
+  --info:#2b5a8a; --info-bg:#e2ecf6; --code-bg:#efede6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141613; --surface:#1c1f1b; --surface-2:#242822; --text:#e8eae4; --muted:#a3a99e;
+    --border:#33382f; --accent:#7fc08a; --accent-soft:#223326;
+    --ok:#7fc08a; --ok-bg:#1f3323; --warn:#e8b65a; --warn-bg:#3a2e16; --bad:#f08f8f; --bad-bg:#3d2020;
+    --info:#86b4e3; --info-bg:#1d2b3a; --code-bg:#262a24;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141613; --surface:#1c1f1b; --surface-2:#242822; --text:#e8eae4; --muted:#a3a99e;
+  --border:#33382f; --accent:#7fc08a; --accent-soft:#223326;
+  --ok:#7fc08a; --ok-bg:#1f3323; --warn:#e8b65a; --warn-bg:#3a2e16; --bad:#f08f8f; --bad-bg:#3d2020;
+  --info:#86b4e3; --info-bg:#1d2b3a; --code-bg:#262a24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 80px}
+header{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:28px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:20px;margin:44px 0 14px;padding-top:8px;border-top:1px solid var(--border)}
+h3{font-size:16px;margin:26px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+nav.toc a{font-size:13px;color:var(--accent);text-decoration:none;padding:3px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
+nav.toc a:hover{background:var(--accent-soft)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .thumbs{display:flex;gap:6px;padding:10px;background:var(--surface-2);overflow-x:auto}
+.card .thumbs a{flex:0 0 auto}
+.card .thumbs img{height:150px;width:auto;border:1px solid var(--border);border-radius:4px;background:#fff;display:block}
+.card .body{padding:14px 16px}
+.card h3{margin:0 0 4px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:13.5px}
+.card dt{color:var(--muted)}
+.card dd{margin:0}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--border)}
+th{background:var(--surface-2);font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.c{text-align:center}
+
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.bad{background:var(--bad-bg);color:var(--bad)}
+.info{background:var(--info-bg);color:var(--info)}
+.none{color:var(--muted)}
+
+.scorecard{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 18px}
+.score{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.score .k{font-size:13px;color:var(--muted)}
+.score .v{font-size:15px;font-weight:600;margin-top:4px}
+
+.item{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:14px 0}
+.item.gap{border-left-color:var(--bad)}
+.item h3{margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.arrow{background:var(--accent-soft);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+.arrow b{color:var(--accent)}
+.trap{background:var(--warn-bg);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+.trap b{color:var(--warn)}
+ul{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.finding{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.finding .id{font:600 12px ui-monospace,monospace;color:var(--accent)}
+.finding h3{margin:2px 0 6px;font-size:15.5px}
+.finding .tag{float:right}
+
+figure{margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
+figure .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure pre{margin:0;font:12.5px/1.45 ui-monospace,monospace;background:var(--code-bg);padding:10px;border-radius:6px;overflow-x:auto;white-space:pre}
+figure .lbl{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.hl{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.hl-ok{background:var(--ok-bg);color:var(--ok);font-weight:600}
+
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.checklist input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:0 0 auto}
+.checklist label.done{opacity:.6}
+.checklist label.done span{text-decoration:line-through}
+.progress{font-size:13px;color:var(--muted)}
+ol{padding-left:22px}
+footer{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
+
+@media (max-width:640px){
+  h1{font-size:23px}
+  figure .pair{grid-template-columns:1fr}
+  .card .thumbs img{height:120px}
+}
+</style>
+<style>
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.principle{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.principle .n{font:600 12px ui-monospace,monospace;color:var(--accent)}
+.principle h3{margin:2px 0 4px;font-size:15px}
+.principle p{margin:0;font-size:14px;color:var(--muted)}
+
+.struct{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.blk{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.blk .nm{font:600 13.5px ui-monospace,monospace}
+.blk .ds{font-size:13px;color:var(--muted);margin-top:3px}
+.blk.ctx{border-top:4px solid var(--muted)}
+.blk.data{border-top:4px solid var(--accent)}
+.blk.advice{border-top:4px solid var(--warn)}
+.blk.flag{border-top:4px solid var(--bad)}
+.blk.span2{grid-column:span 2}
+.blk.span3{grid-column:span 3}
+.blk.span4{grid-column:span 4}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:6px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.wall{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:13.5px;margin-top:4px}
+
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px;align-items:stretch;margin:14px 0}
+.ex .printed{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
+.ex .printed .row{font:14px/1.5 ui-monospace,monospace;background:var(--surface-2);border-radius:6px;padding:8px 10px;margin:6px 0}
+.ex .printed .note{font-size:13px;color:var(--muted)}
+.ex pre{margin:0;font:12.5px/1.5 ui-monospace,monospace;background:var(--code-bg);padding:12px;border-radius:10px;overflow-x:auto;white-space:pre;border:1px solid var(--border)}
+.k{color:var(--info)} .s{color:var(--ok)} .nu{color:var(--warn)} .c{color:var(--muted);font-style:italic}
+.ex h3{grid-column:1/-1;margin:0}
+
+.rules{counter-reset:r;list-style:none;padding:0}
+.rules li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px 10px 44px;margin:8px 0;position:relative}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:600 12px/22px system-ui;text-align:center}
+.rules .eg{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+.never{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+.never div{background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:10px 12px;font-size:14px}
+.never b{display:block}
+.never span{color:var(--text);opacity:.85;font-size:13px}
+
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0}
+.step{flex:1 1 170px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;position:relative}
+.step .n{font:600 12px ui-monospace,monospace;color:var(--accent)}
+.step h3{margin:2px 0 4px;font-size:14.5px}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.routes div{border-radius:8px;padding:10px 12px;font-size:14px}
+
+@media (max-width:640px){
+  .struct{grid-template-columns:1fr 1fr}
+  .blk.span3,.blk.span4{grid-column:span 2}
+  .ex{grid-template-columns:1fr}
+  .routes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Output Schema v1</h1>
+  <p class="sub">What the soil-report extractor returns, and why each field exists.</p>
+  <div class="meta">
+    <span class="pill">2026-12-02</span>
+    <span class="pill">JSON Schema 2020-12</span>
+    <span class="pill">Proposals, confirmed by the grower</span>
+    <span class="pill">Source: docs/schema.md</span>
+  </div>
+  <nav class="toc">
+    <a href="#principles">1. Principles</a>
+    <a href="#structure">2. Structure</a>
+    <a href="#examples">3. Printed → JSON</a>
+    <a href="#fields">4. Measurement fields</a>
+    <a href="#rules">5. Rules</a>
+    <a href="#units">6. Units</a>
+    <a href="#checks">7. Backend checks</a>
+    <a href="#defaults">8. Open-question defaults</a>
+    <a href="#scope">9. Out of scope</a>
+    <a href="#eval">10. Eval</a>
+  </nav>
+</header>
+
+<p>Machine-readable schema: <code>schema/soil_report.schema.json</code>. Test example: <code>schema/examples/psu_us.partial.example.json</code> (hand-written, partial, <b>not a golden label</b>). Codes like <b>2.4</b> or <b>F2</b> refer to the <a href="report_survey.html">report survey</a>.</p>
+
+<!-- ============ 1 ============ -->
+<h2 id="principles">1. Principles</h2>
+<div class="principles">
+  <div class="principle"><div class="n">P1</div><h3>Proposals, not facts</h3><p>The grower confirms every value. Nothing is stored automatically.</p></div>
+  <div class="principle"><div class="n">P2</div><h3>Raw + code, side by side</h3><p>What the lab printed is always kept next to our reading. A normalisation error never destroys the original.</p></div>
+  <div class="principle"><div class="n">P3</div><h3>The model reads, code converts</h3><p>The LLM extracts raw values. Deterministic code does unit conversion from a whitelist. The model does no arithmetic.</p></div>
+  <div class="principle"><div class="n">P4</div><h3>Measurements and advice never mix</h3><p>Separate arrays, even when a recommendation row looks exactly like a result.</p></div>
+  <div class="principle"><div class="n">P5</div><h3>Every value has provenance</h3><p>Page + verbatim visible snippet. This powers the grounding check and the "where did this come from" link.</p></div>
+  <div class="principle"><div class="n">P6</div><h3>Nothing is assumed</h3><p>Unknown method, depth or form stays <code>null</code> / <code>unknown</code>, with a warning. No "typical" values.</p></div>
+  <div class="principle"><div class="n">P7</div><h3>Strict shape</h3><p><code>additionalProperties: false</code>. Nullable fields are required, so "missing" is an explicit <code>null</code>.</p></div>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="structure">2. Structure at a glance</h2>
+<div class="legend">
+  <span><i style="background:var(--muted)"></i>context</span>
+  <span><i style="background:var(--accent)"></i>measured data</span>
+  <span><i style="background:var(--warn)"></i>lab advice</span>
+  <span><i style="background:var(--bad)"></i>review signals</span>
+</div>
+<div class="struct">
+  <div class="blk ctx span2"><div class="nm">document</div><div class="ds">file name, page count, input type: <code>pdf_text</code> · <code>pdf_scan</code> · <code>photo</code></div></div>
+  <div class="blk ctx span2"><div class="nm">report</div><div class="ds">document type, lab name + country, language, report id, dates (raw + ISO + <code>ambiguous</code>)</div></div>
+  <div class="blk data"><div class="nm">samples[]</div><div class="ds">s1, s2… lab ref, field name, depth, sampling date</div></div>
+  <div class="blk data span3"><div class="nm">measurements[]</div><div class="ds">m1, m2… analyte · method · value · unit · measured/derived · reference range · lab rating · flags · <b>source</b> · normalized <span class="c">(by code)</span></div></div>
+  <div class="blk advice span2"><div class="nm">recommendations[]</div><div class="ds">r1… basis (soil/crop), nutrient, amount, unit, crop, horizon, source</div></div>
+  <div class="blk advice span2"><div class="nm">lab_notes[]</div><div class="ds">n1… free-text advice, verbatim, original language</div></div>
+  <div class="blk flag span2"><div class="nm">warnings[]</div><div class="ds">ambiguous date, missing depth, skipped content, unreadable page…</div></div>
+  <div class="blk ctx span2"><div class="nm">extraction</div><div class="ds">model, prompt version, latency, cost <span class="c">(filled by the pipeline)</span></div></div>
+</div>
+<div class="wall"><b>The wall:</b> nothing in the advice blocks can appear in <code>measurements[]</code>, and the other way round. The eval measures this as <i>advice leakage</i>.</div>
+<p class="sub" style="margin-top:8px">Every measurement, recommendation and note points to a sample through <code>sample_id</code>. A derived value points to the measured one through <code>derived_from</code>.</p>
+
+<!-- ============ 3 ============ -->
+<h2 id="examples">3. What the lab printed → what we output</h2>
+<p>One example from each report. Fields not relevant to the point are left out.</p>
+
+<div class="ex">
+  <h3><code>agri_it</code> · method lives in the footer, value in ppm</h3>
+  <div class="printed">
+    <div class="note">Results table, p.1</div>
+    <div class="row">Fosforo assim. P ppm &nbsp; 12</div>
+    <div class="note">Footer, p.1</div>
+    <div class="row">*Fosforo assim. colorim Olsen *</div>
+    <div class="note">The method is printed far from the value, so it gets its own <code>source</code>. <code>normalized</code> is filled by code: ppm → mg/kg is a safe 1:1 conversion.</div>
+  </div>
+<pre>{
+  <span class="k">"analyte"</span>: { <span class="k">"raw"</span>: <span class="s">"Fosforo assim. P"</span>, <span class="k">"code"</span>: <span class="s">"p"</span> },
+  <span class="k">"method"</span>:  { <span class="k">"raw"</span>: <span class="s">"Fosforo assim. colorim Olsen"</span>,
+               <span class="k">"code"</span>: <span class="s">"olsen"</span>, <span class="k">"source"</span>: { <span class="k">"page"</span>: <span class="nu">1</span>, … } },
+  <span class="k">"value"</span>:   { <span class="k">"raw"</span>: <span class="s">"12"</span>, <span class="k">"number"</span>: <span class="nu">12</span>, <span class="k">"qualifier"</span>: <span class="s">"="</span> },
+  <span class="k">"unit"</span>:    { <span class="k">"raw"</span>: <span class="s">"ppm"</span>, <span class="k">"code"</span>: <span class="s">"ppm"</span>, <span class="k">"expressed_as"</span>: <span class="s">"P"</span> },
+  <span class="k">"value_type"</span>: <span class="s">"measured"</span>,
+  <span class="k">"source"</span>:  { <span class="k">"page"</span>: <span class="nu">1</span>, <span class="k">"text"</span>: <span class="s">"Fosforo assim. P ppm 12"</span> },
+  <span class="k">"normalized"</span>: { <span class="k">"number"</span>: <span class="nu">12</span>, <span class="k">"unit"</span>: <span class="s">"mg/kg"</span> }  <span class="c">// by code</span>
+}</pre>
+</div>
+
+<div class="ex">
+  <h3><code>eurofins_nl</code> · detection limit, per-hectare, derived</h3>
+  <div class="printed">
+    <div class="note">Results, p.1</div>
+    <div class="row">Zn-plant available &nbsp; g Zn/ha &nbsp; &lt; 140 &nbsp; 720 - 1080</div>
+    <div class="note">Lab analyses, p.7</div>
+    <div class="row">Zn-plant available &nbsp; &lt; 100 &nbsp; µg Zn/kg &nbsp; Em: CCL3</div>
+    <div class="note">p.7 says the p.1 values are calculated from it, so p.1 is <code>derived</code>. <code>720 - 1080</code> is a target range, not a value. g/ha is never converted to mg/kg (it needs depth and bulk density).</div>
+  </div>
+<pre>{
+  <span class="k">"id"</span>: <span class="s">"m21"</span>,
+  <span class="k">"analyte"</span>: { <span class="k">"raw"</span>: <span class="s">"Zn-plant available"</span>, <span class="k">"code"</span>: <span class="s">"zn"</span>, <span class="k">"pool"</span>: <span class="s">"available"</span> },
+  <span class="k">"value"</span>:   { <span class="k">"raw"</span>: <span class="s">"&lt; 140"</span>, <span class="k">"number"</span>: <span class="nu">140</span>, <span class="k">"qualifier"</span>: <span class="s">"&lt;"</span> },
+  <span class="k">"unit"</span>:    { <span class="k">"raw"</span>: <span class="s">"g Zn/ha"</span>, <span class="k">"code"</span>: <span class="s">"g/ha"</span>, <span class="k">"expressed_as"</span>: <span class="s">"Zn"</span> },
+  <span class="k">"value_type"</span>: <span class="s">"derived"</span>,
+  <span class="k">"derived_from"</span>: [<span class="s">"m48"</span>],          <span class="c">// the p.7 µg/kg value</span>
+  <span class="k">"reference_range"</span>: { <span class="k">"raw"</span>: <span class="s">"720 - 1080"</span>, <span class="k">"low"</span>: <span class="nu">720</span>, <span class="k">"high"</span>: <span class="nu">1080</span> },
+  <span class="k">"source"</span>: { <span class="k">"page"</span>: <span class="nu">1</span>, <span class="k">"text"</span>: <span class="s">"Zn-plant available g Zn/ha &lt; 140"</span> },
+  <span class="k">"normalized"</span>: <span class="nu">null</span>                 <span class="c">// no safe conversion</span>
+}</pre>
+</div>
+
+<div class="ex">
+  <h3><code>psu_us</code> · oxide vs element, rating from a bar, method via legend</h3>
+  <div class="printed">
+    <div class="note">Summary with bar graphic, p.1</div>
+    <div class="row">Phosphate (P2O5) &nbsp; 160 &nbsp; lb/A &nbsp; ▇▇ <i>Deficient</i></div>
+    <div class="note">Lab results, p.1</div>
+    <div class="row">²P lb/A … 70</div>
+    <div class="row">Test Methods: … ²Mehlich 3 (ICP) …</div>
+    <div class="note">160 lb P2O5 = 70 lb P × 2.29. Both are kept and linked. The rating is read from a bar with no text, so <code>rating_source</code> is <code>graphic</code>.</div>
+  </div>
+<pre>{
+  <span class="k">"id"</span>: <span class="s">"m3"</span>,
+  <span class="k">"analyte"</span>: { <span class="k">"raw"</span>: <span class="s">"Phosphate (P2O5)"</span>, <span class="k">"code"</span>: <span class="s">"p"</span> },
+  <span class="k">"method"</span>:  { <span class="k">"code"</span>: <span class="s">"calculated"</span> },
+  <span class="k">"value"</span>:   { <span class="k">"raw"</span>: <span class="s">"160"</span>, <span class="k">"number"</span>: <span class="nu">160</span>, <span class="k">"qualifier"</span>: <span class="s">"="</span> },
+  <span class="k">"unit"</span>:    { <span class="k">"raw"</span>: <span class="s">"lb/A"</span>, <span class="k">"code"</span>: <span class="s">"lb/acre"</span>, <span class="k">"expressed_as"</span>: <span class="s">"P2O5"</span> },
+  <span class="k">"value_type"</span>: <span class="s">"derived"</span>,
+  <span class="k">"derived_from"</span>: [<span class="s">"m2"</span>],           <span class="c">// P 70 lb/A, Mehlich-3</span>
+  <span class="k">"lab_rating"</span>: { <span class="k">"label_raw"</span>: <span class="s">"Deficient"</span>, <span class="k">"level"</span>: <span class="s">"low"</span>,
+                  <span class="k">"rating_source"</span>: <span class="s">"graphic"</span> },
+  <span class="k">"source"</span>: { <span class="k">"page"</span>: <span class="nu">1</span>, <span class="k">"text"</span>: <span class="s">"Phosphate (P2O5) 160 lb/A"</span> }
+}</pre>
+</div>
+<p class="sub">The AGRI and Eurofins snippets are illustrations. Their ids and some fields are placeholders until the golden labels are made in Phase 2.</p>
+
+<!-- ============ 4 ============ -->
+<h2 id="fields">4. Measurement fields and why they exist</h2>
+<div class="tablewrap"><table>
+  <tr><th>Field</th><th>Why</th><th>Survey</th></tr>
+  <tr><td><code>analyte.raw</code> / <code>.code</code></td><td>Names differ in every report (<code>Fosforo assim. P</code>, <code>P-plant available</code>, <code>²P</code>). The code is a closed list the backend can map.</td><td>2.1</td></tr>
+  <tr><td><code>analyte.pool</code></td><td>Eurofins reports the same element as <i>plant available</i> and <i>soil stock</i>, sometimes by the same method. Filled only when stated.</td><td>2.1, F2</td></tr>
+  <tr><td><code>method.raw</code> / <code>.code</code> / <code>.source</code></td><td>Olsen, Mehlich-3, CaCl2 and P-AL give non-comparable P numbers. The method is often printed far from the value.</td><td>2.3</td></tr>
+  <tr><td><code>value.raw</code> / <code>.number</code> / <code>.qualifier</code></td><td>Decimal comma (<code>3,9</code>), detection limits (<code>&lt; 140</code>). With <code>&lt;</code>, the number is the limit.</td><td>2.4, F4</td></tr>
+  <tr><td><code>unit.raw</code> / <code>.code</code> / <code>.expressed_as</code></td><td>ppm, ‰, mmol+/kg, kg/ha, lb/A… <code>expressed_as</code> keeps element vs oxide (×2.29 for P).</td><td>2.2</td></tr>
+  <tr><td><code>value_type</code> + <code>derived_from</code></td><td>Calculated values sit next to measured ones. Linking them stops the eval from counting them as duplicates or hallucinations.</td><td>F2</td></tr>
+  <tr><td><code>reference_range</code></td><td>Target ranges are printed beside results and contain <code>&lt;</code> / <code>&gt;</code>. Captured so they are not read as values.</td><td>F3, 2.4</td></tr>
+  <tr><td><code>lab_rating</code></td><td>All three labs rate only with bar graphics. We store the lab's rating, marked <code>graphic</code>. We never compute our own.</td><td>2.5</td></tr>
+  <tr><td><code>flags</code></td><td><code>indicative</code>, <code>accredited</code>, <code>illegible</code>, <code>hidden_in_prose</code>.</td><td>F4</td></tr>
+  <tr><td><code>category</code></td><td>v1 scope: <code>chemical</code> + <code>physical</code>.</td><td>F5</td></tr>
+  <tr><td><code>source</code></td><td>Page + verbatim visible text (+ optional bbox).</td><td>F1</td></tr>
+  <tr><td><code>normalized</code></td><td>Filled by code, safe conversions only.</td><td>2.2</td></tr>
+</table></div>
+
+<!-- ============ 5 ============ -->
+<h2 id="rules">5. Rules for the extractor and the annotators</h2>
+<p>The prompt and the Phase 2 annotation guideline share these rules, so the model and the golden labels follow the same contract.</p>
+<ol class="rules">
+  <li><b>One measurement per printed value, per sample.</b><span class="eg">Penn State pH 7.0 appears twice (summary and table) → one measurement. Source: the table. Rating: from the summary bar.</span></li>
+  <li><b>Different unit or chemical form = different measurement.</b><span class="eg">P2O5 160 lb/A (derived) and P 70 lb/A (measured) → two measurements, linked.</span></li>
+  <li><b>Empty cells are not values.</b><span class="eg">Penn State "Optional Tests" are empty → nothing is emitted.</span></li>
+  <li><b>Numbers in prose are not measurements</b>, unless clearly a result of this sample (then flag <code>hidden_in_prose</code>).<span class="eg">"above about 310 lbs P2O5/acre" is advice text, not a result.</span></li>
+  <li><b>Read the visible page, not the text layer.</b><span class="eg">AGRI's text layer puts Cu and B on the wrong lines.</span></li>
+  <li><b>Labels decide, positions don't.</b><span class="eg">Depth is the value next to "Soil layer:" (Eurofins p.6). The <code>20 - 30</code> on p.1 is a target range.</span></li>
+  <li><b>Never use the file name as data.</b><span class="eg">AGRI's file name says <code>A6-45cm</code>, but the report prints neither.</span></li>
+  <li><b>Lab country ≠ language ≠ field location.</b><span class="eg">A Dutch lab, an English report, a field in Armenia.</span></li>
+  <li><b>No personal data.</b><span class="eg">The schema has no field for names, addresses or phone numbers, so they cannot leak.</span></li>
+</ol>
+
+<!-- ============ 6 ============ -->
+<h2 id="units">6. Units: safe conversions only</h2>
+<p><code>normalized</code> is filled by code, never by the model.</p>
+<div class="tablewrap"><table>
+  <tr><th>From</th><th>To</th><th>Factor</th></tr>
+  <tr><td>ppm</td><td>mg/kg</td><td>1</td></tr>
+  <tr><td>µg/kg</td><td>mg/kg</td><td>0.001</td></tr>
+  <tr><td>g/kg</td><td>mg/kg</td><td>1000</td></tr>
+  <tr><td>mg/100g</td><td>mg/kg</td><td>10</td></tr>
+  <tr><td>‰</td><td>%</td><td>0.1</td></tr>
+  <tr><td>meq/100g</td><td>cmol(+)/kg</td><td>1</td></tr>
+  <tr><td>mmol(+)/kg</td><td>cmol(+)/kg</td><td>0.1</td></tr>
+  <tr><td>mmhos/cm, mS/cm</td><td>dS/m</td><td>1</td></tr>
+  <tr><td>P2O5 · K2O · CaO · MgO</td><td>P · K · Ca · Mg (same unit)</td><td>0.4364 · 0.8301 · 0.7147 · 0.6031</td></tr>
+</table></div>
+<div class="never">
+  <div><b>✗ per-area ↔ concentration</b><span>kg/ha, g/ha, lb/acre ↔ mg/kg. Needs depth and bulk density, often missing or client-supplied.</span></div>
+  <div><b>✗ method ↔ method</b><span>Olsen ↔ Mehlich-3 ↔ CaCl2 ↔ P-AL. No universal factor; it depends on the soil.</span></div>
+  <div><b>✗ mmol/l</b><span>Eurofins Ca-plant available. Not converted to anything.</span></div>
+</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="checks">7. How the backend checks a proposal</h2>
+<div class="pipe">
+  <div class="step"><div class="n">1</div><h3>Schema</h3><p>JSON Schema validation. One repair retry, then review.</p></div>
+  <div class="step"><div class="n">2</div><h3>Grounding</h3><p><code>source.text</code> is on the cited page and contains <code>value.raw</code>. OCR text for scans. Main hallucination detector.</p></div>
+  <div class="step"><div class="n">3</div><h3>Vocabulary</h3><p><code>(analyte, unit)</code> is an allowed pair. pH has no unit; CEC is in cmol/meq/mmol.</p></div>
+  <div class="step"><div class="n">4</div><h3>Plausibility</h3><p>pH 3–10. Texture 0–100 % and sums to ~100.</p></div>
+  <div class="step"><div class="n">5</div><h3>Consistency</h3><p><code>derived_from</code> and <code>sample_id</code> exist. <code>&lt;</code> has a number.</p></div>
+</div>
+<div class="routes">
+  <div class="ok"><b>auto_ok</b>: all checks pass. Shown pre-filled for the grower to confirm.</div>
+  <div class="warn"><b>needs_review</b>: any check fails. Shown highlighted, with the source snippet.</div>
+</div>
+<div class="trap"><b>Known limit:</b> AGRI's text layer is misaligned, so an exact row can fail even when it is correct on the image. Grounding therefore checks tokens (value and label both on the page), and a mismatch sends the value to review instead of rejecting it. On the Penn State example, 13 of 13 snippets were found.</div>
+
+<!-- ============ 8 ============ -->
+<h2 id="defaults">8. Defaults for the open questions</h2>
+<p>v1 picks a default for each survey question so we can build now. Each one is a single switch to change later.</p>
+<div class="tablewrap"><table>
+  <tr><th>Question</th><th>v1 default</th><th>Why</th><th>Status</th></tr>
+  <tr><td>Scope: biology / physics?</td><td>Chemistry + basic physics. Biology and structure scores skipped with a warning</td><td>Values AygiGen can act on. No shared vocabulary for biology</td><td><span class="badge warn">to confirm</span></td></tr>
+  <tr><td>Derived vs measured: which does the grower see?</td><td>Both extracted and linked. UI shows <code>measured</code> by default</td><td>Keeps all information. Becomes a UI choice</td><td><span class="badge warn">to confirm</span></td></tr>
+  <tr><td>Lab ratings: store or compute?</td><td>Store the lab's, marked <code>graphic</code>. Never compute our own</td><td>Our own rating = agronomic advice, out of scope</td><td><span class="badge warn">to confirm</span></td></tr>
+  <tr><td>Is depth required?</td><td>Optional, with a <code>depth_missing</code> warning</td><td>Missing in 2 of 3 reports</td><td><span class="badge warn">to confirm</span></td></tr>
+  <tr><td>Link reports by field (<code>A6</code>)?</td><td>Not in v1. <code>field_name</code> extracted raw</td><td>Needs grower confirmation of which field is which</td><td><span class="badge warn">to confirm</span></td></tr>
+</table></div>
+
+<!-- ============ 9 ============ -->
+<h2 id="scope">9. Out of scope for v1</h2>
+<div class="scorecard">
+  <div class="score"><div class="k">AygiGen's own advice or ratings</div><div class="v">not produced</div></div>
+  <div class="score"><div class="k">Method ↔ method, area ↔ concentration</div><div class="v">never converted</div></div>
+  <div class="score"><div class="k">Plant tissue, water, manure</div><div class="v">rejected</div></div>
+  <div class="score"><div class="k">Biology, structure scores</div><div class="v">skipped + warning</div></div>
+  <div class="score"><div class="k">Handwritten values</div><div class="v">flagged, review</div></div>
+  <div class="score"><div class="k">Field GPS, personal data</div><div class="v">not extracted</div></div>
+</div>
+
+<!-- ============ 10 ============ -->
+<h2 id="eval">10. How the eval uses this schema</h2>
+<div class="tablewrap"><table>
+  <tr><th>Metric</th><th>Defined with</th></tr>
+  <tr><td>Precision / recall (match key)</td><td><code>(sample, analyte.code, pool, unit.code, expressed_as, value_type)</code>. Measured and derived are different items.</td></tr>
+  <tr><td>Value correct</td><td>Same <code>qualifier</code>, and <code>number</code> within 0.5 % (rounding).</td></tr>
+  <tr><td>Unit / method accuracy</td><td><code>unit.code</code>, <code>expressed_as</code>, <code>method.code</code> on matched items.</td></tr>
+  <tr><td>Hallucination</td><td>Grounding fails, or no golden match and not on the page.</td></tr>
+  <tr><td>Advice leakage</td><td>A golden recommendation inside <code>measurements[]</code>, or the reverse.</td></tr>
+  <tr><td>Provenance accuracy</td><td>Predicted <code>source.page</code> = golden page.</td></tr>
+</table></div>
+
+<footer>Generated from <code>docs/schema.md</code> · AygiGen Applied AI Engineer task · 2026-12-02</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "document": {
+    "file_name": "sample-soil-test-report-for-tree-fruits.pdf",
+    "page_count": 2,
+    "input_type": "pdf_text"
+  },
+  "report": {
+    "document_type": "soil_test_report",
+    "lab_name": "Agricultural Analytical Services Laboratory, The Pennsylvania State University",
+    "lab_country": "US",
+    "report_language": "en",
+    "report_id": "S01-19627",
+    "report_date": {
+      "raw": "06/11/2014",
+      "iso": "2014-06-11",
+      "ambiguous": true
+    },
+    "sampling_date": null,
+    "received_date": null
+  },
+  "samples": [
+    {
+      "id": "s1",
+      "lab_sample_ref": "S01-19627",
+      "field_name": "Back 40",
+      "depth": null,
+      "sampling_date": null,
+      "source": {
+        "page": 1,
+        "text": "06/11/2014 S01-19627 55 Centre 40 Back 40",
+        "bbox": null
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "id": "m1",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "pH",
+        "code": "ph",
+        "pool": null
+      },
+      "method": {
+        "raw": "1:1 soil:water pH",
+        "code": "water_1_1",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "7.0",
+        "number": 7.0,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": null,
+        "code": "pH",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": {
+        "label_raw": "Exceeds Crop Needs",
+        "level": "high",
+        "rating_source": "graphic"
+      },
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "Soil pH 7.0",
+        "bbox": null
+      },
+      "confidence": null,
+      "normalized": null
+    },
+    {
+      "id": "m2",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "P",
+        "code": "p",
+        "pool": null
+      },
+      "method": {
+        "raw": "Mehlich 3 (ICP)",
+        "code": "mehlich3",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "70",
+        "number": 70,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "P"
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "confidence": null,
+      "normalized": null
+    },
+    {
+      "id": "m3",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Phosphate (P2O5)",
+        "code": "p",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "calculated",
+        "source": null
+      },
+      "value": {
+        "raw": "160",
+        "number": 160,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "P2O5"
+      },
+      "value_type": "derived",
+      "derived_from": [
+        "m2"
+      ],
+      "reference_range": null,
+      "lab_rating": {
+        "label_raw": "Deficient",
+        "level": "low",
+        "rating_source": "graphic"
+      },
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "Phosphate (P2O5) 160 lb/A",
+        "bbox": null
+      },
+      "confidence": null,
+      "normalized": null
+    },
+    {
+      "id": "m4",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "K",
+        "code": "k",
+        "pool": "exchangeable"
+      },
+      "method": {
+        "raw": "Mehlich 3 (ICP)",
+        "code": "mehlich3",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "0.3",
+        "number": 0.3,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "confidence": null,
+      "normalized": {
+        "number": 0.3,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m5",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "CEC",
+        "code": "cec",
+        "pool": null
+      },
+      "method": {
+        "raw": "Summation of Cations",
+        "code": "summation_of_cations",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "9.1",
+        "number": 9.1,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "confidence": null,
+      "normalized": {
+        "number": 9.1,
+        "unit": "cmol(+)/kg"
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "r1",
+      "sample_id": "s1",
+      "basis": "crop",
+      "nutrient": {
+        "raw": "Limestone",
+        "code": "lime"
+      },
+      "amount": {
+        "raw": "NONE",
+        "number": 0,
+        "qualifier": "="
+      },
+      "unit": null,
+      "crop": {
+        "raw": "Apples-Maintain",
+        "cultivar": null
+      },
+      "horizon_raw": null,
+      "source": {
+        "page": 1,
+        "text": "Limestone: NONE",
+        "bbox": null
+      }
+    },
+    {
+      "id": "r2",
+      "sample_id": "s1",
+      "basis": "crop",
+      "nutrient": {
+        "raw": "Phosphate (P2O5)",
+        "code": "p"
+      },
+      "amount": {
+        "raw": "100",
+        "number": 100,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "P2O5"
+      },
+      "crop": {
+        "raw": "Apples-Maintain",
+        "cultivar": null
+      },
+      "horizon_raw": null,
+      "source": {
+        "page": 1,
+        "text": "Phosphate (P2O5): 100 lb/A",
+        "bbox": null
+      }
+    }
+  ],
+  "lab_notes": [
+    {
+      "id": "n1",
+      "sample_id": "s1",
+      "topic": "nitrogen",
+      "text": "Nitrogen should be applied based on leaf analysis and shoot growth.",
+      "source": {
+        "page": 1,
+        "text": "Nitrogen should be applied based on leaf analysis and shoot growth.",
+        "bbox": null
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "code": "date_ambiguous",
+      "message": "06/11/2014 read as MM/DD (US lab); could be 6 November elsewhere.",
+      "source": {
+        "page": 1,
+        "text": "06/11/2014",
+        "bbox": null
+      }
+    },
+    {
+      "code": "depth_missing",
+      "message": "Sampling depth is not printed for this sample.",
+      "source": null
+    }
+  ]
+}

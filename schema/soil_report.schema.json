@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aygigen.example/schema/soil_report/v1",
+  "title": "Soil lab report extraction (v1)",
+  "description": "Structured proposals extracted from one soil lab report. Values are PROPOSALS for grower confirmation, never stored automatically. Measurements and lab advice are kept in separate arrays. Rationale: docs/schema.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document", "report", "samples", "measurements", "recommendations", "lab_notes", "warnings"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file_name", "page_count", "input_type"],
+      "properties": {
+        "file_name": { "type": "string" },
+        "page_count": { "type": "integer", "minimum": 1 },
+        "input_type": { "enum": ["pdf_text", "pdf_scan", "photo"], "description": "pdf_text = digital PDF with a text layer" }
+      }
+    },
+
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_type", "lab_name", "lab_country", "report_language", "report_id", "report_date", "sampling_date", "received_date"],
+      "properties": {
+        "document_type": {
+          "enum": ["soil_test_report", "not_a_soil_test_report"],
+          "description": "Plant tissue, water, manure or unrelated documents are rejected with not_a_soil_test_report and empty arrays."
+        },
+        "lab_name": { "type": ["string", "null"] },
+        "lab_country": { "type": ["string", "null"], "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 alpha-2 of the LAB, not of the field (they differ: survey F7)." },
+        "report_language": { "type": ["string", "null"], "description": "BCP 47 code of the report text, e.g. it, en, nl." },
+        "report_id": { "type": ["string", "null"] },
+        "report_date": { "$ref": "#/$defs/date_field" },
+        "sampling_date": { "$ref": "#/$defs/date_field" },
+        "received_date": { "$ref": "#/$defs/date_field" }
+      }
+    },
+
+    "samples": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "lab_sample_ref", "field_name", "depth", "sampling_date", "source"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^s[0-9]+$", "description": "Internal id (s1, s2...) used by measurements[].sample_id." },
+          "lab_sample_ref": { "type": ["string", "null"], "description": "As printed, e.g. 'Sample N4: A6', 'S01-19627'." },
+          "field_name": { "type": ["string", "null"], "description": "Field/block/parcel name as printed, e.g. 'A6', 'Back 40', 'Tumasyan'. Never taken from the file name." },
+          "depth": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["raw", "top_cm", "bottom_cm", "source"],
+            "properties": {
+              "raw": { "type": "string" },
+              "top_cm": { "type": ["number", "null"] },
+              "bottom_cm": { "type": ["number", "null"] },
+              "source": { "$ref": "#/$defs/source" }
+            }
+          },
+          "sampling_date": { "$ref": "#/$defs/date_field" },
+          "source": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
+
+    "measurements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/measurement" }
+    },
+
+    "recommendations": {
+      "type": "array",
+      "description": "Quantified lab advice (amounts to apply). NEVER mixed into measurements, even when the row looks like a result.",
+      "items": { "$ref": "#/$defs/recommendation" }
+    },
+
+    "lab_notes": {
+      "type": "array",
+      "description": "Free-text advice and messages from the lab, kept verbatim. Numbers inside notes are not measurements.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "sample_id", "topic", "text", "source"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^n[0-9]+$" },
+          "sample_id": { "type": ["string", "null"] },
+          "topic": { "type": ["string", "null"], "description": "Short label, e.g. nitrogen, timing, irrigation." },
+          "text": { "type": "string", "description": "Verbatim, original language." },
+          "source": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
+
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "source"],
+        "properties": {
+          "code": {
+            "enum": [
+              "date_ambiguous",
+              "depth_missing",
+              "method_missing",
+              "unit_unrecognized",
+              "analyte_unrecognized",
+              "out_of_scope_skipped",
+              "value_illegible",
+              "rating_unreadable",
+              "page_unreadable",
+              "not_a_soil_test_report",
+              "other"
+            ]
+          },
+          "message": { "type": "string" },
+          "source": { "anyOf": [{ "$ref": "#/$defs/source" }, { "type": "null" }] }
+        }
+      }
+    },
+
+    "extraction": {
+      "type": "object",
+      "description": "Filled by the pipeline, not by the model.",
+      "additionalProperties": false,
+      "properties": {
+        "model": { "type": "string" },
+        "prompt_version": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "latency_ms": { "type": "integer" },
+        "cost_usd": { "type": "number" }
+      }
+    }
+  },
+
+  "$defs": {
+    "source": {
+      "type": "object",
+      "description": "Provenance. text must be VISIBLE on the page (not only in the PDF text layer) and contain the value as printed.",
+      "additionalProperties": false,
+      "required": ["page", "text"],
+      "properties": {
+        "page": { "type": "integer", "minimum": 1 },
+        "text": { "type": "string", "minLength": 1, "description": "Verbatim snippet, e.g. the full table row 'Fosforo assim. P ppm 12'." },
+        "bbox": {
+          "type": ["array", "null"],
+          "items": { "type": "number", "minimum": 0, "maximum": 1 },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Optional [x0, y0, x1, y1], normalised 0-1 to the page."
+        }
+      }
+    },
+
+    "date_field": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["raw", "iso", "ambiguous"],
+      "properties": {
+        "raw": { "type": "string", "description": "As printed, e.g. 06/11/2014." },
+        "iso": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "Best reading; null if it cannot be decided." },
+        "ambiguous": { "type": "boolean", "description": "true when day/month order cannot be proven from the document." }
+      }
+    },
+
+    "number_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw", "number", "qualifier"],
+      "properties": {
+        "raw": { "type": "string", "description": "As printed, including qualifier and decimal comma: '< 140', '3,9'." },
+        "number": { "type": ["number", "null"], "description": "Parsed number (3,9 -> 3.9). null if not numeric (e.g. NONE)." },
+        "qualifier": { "enum": ["=", "<", ">", "<=", ">="], "description": "'<' = below detection/reporting limit; number is then the limit." }
+      }
+    },
+
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw", "code", "expressed_as"],
+      "properties": {
+        "raw": { "type": ["string", "null"], "description": "As printed; null when the report prints no unit (pH, ratios)." },
+        "code": {
+          "enum": [
+            "mg/kg", "ppm", "µg/kg", "g/kg", "mg/100g",
+            "%", "‰",
+            "cmol(+)/kg", "mmol(+)/kg", "meq/100g", "mmol/l",
+            "kg/ha", "g/ha", "lb/acre",
+            "dS/m", "mmhos/cm", "mS/cm",
+            "kg/m3", "mm", "score", "ratio", "pH", "other"
+          ],
+          "description": "Canonical spelling of the REPORTED unit. No conversion here."
+        },
+        "expressed_as": {
+          "type": ["string", "null"],
+          "description": "Chemical form the number refers to, when the report says so: P, P2O5, K, K2O, MgO, CaO, N, SO3. Never assumed."
+        }
+      }
+    },
+
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sample_id", "category", "analyte", "method", "value", "unit", "value_type", "derived_from", "reference_range", "lab_rating", "flags", "source"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^m[0-9]+$" },
+        "sample_id": { "type": "string", "pattern": "^s[0-9]+$" },
+        "category": { "enum": ["chemical", "physical"], "description": "v1 scope. Biological and soil-structure scores are skipped with a warning." },
+        "analyte": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["raw", "code", "pool"],
+          "properties": {
+            "raw": { "type": "string", "description": "Name as printed, original language." },
+            "code": {
+              "enum": [
+                "ph", "ec",
+                "om", "soc", "c_inorganic", "n_total", "nitrate_n", "c_n_ratio",
+                "p", "k", "ca", "mg", "na", "s",
+                "fe", "mn", "zn", "cu", "b", "mo", "co", "se", "si",
+                "cec", "base_saturation", "ca_saturation", "mg_saturation", "k_saturation", "na_saturation", "h_saturation", "al_saturation",
+                "exchangeable_acidity", "mg_k_ratio",
+                "carbonate_total", "carbonate_active",
+                "clay", "silt", "sand", "bulk_density"
+              ]
+            },
+            "pool": {
+              "enum": ["available", "exchangeable", "stock", "total", null],
+              "description": "Only when the report states it (e.g. Eurofins 'plant available' vs 'soil stock'). Otherwise null."
+            }
+          }
+        },
+        "method": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["raw", "code", "source"],
+          "properties": {
+            "raw": { "type": ["string", "null"], "description": "Method text as printed (footer, legend, or row)." },
+            "code": {
+              "enum": [
+                "water_1_1", "water_1_2", "water_1_2_5", "cacl2_0_01m", "kcl",
+                "mehlich3", "olsen", "bray1", "p_al", "ammonium_acetate", "barium_chloride",
+                "dtpa", "hot_water", "azomethine_h",
+                "walkley_black", "loss_on_ignition", "dumas", "kjeldahl",
+                "mehlich_buffer", "smp_buffer", "sikora_buffer",
+                "summation_of_cations", "hydrometer", "pipette", "calcimeter", "druineau",
+                "nirs", "calculated", "other", "unknown"
+              ],
+              "description": "unknown when the report does not say. Methods are NEVER converted into each other."
+            },
+            "source": { "anyOf": [{ "$ref": "#/$defs/source" }, { "type": "null" }] }
+          }
+        },
+        "value": { "$ref": "#/$defs/number_value" },
+        "unit": { "$ref": "#/$defs/unit" },
+        "value_type": {
+          "enum": ["measured", "derived"],
+          "description": "derived = calculated by the lab from another reported value (e.g. Eurofins kg/ha from mg/kg, PSU P2O5 lb/A from P lb/A)."
+        },
+        "derived_from": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^m[0-9]+$" },
+          "description": "Ids of the measured values this one was derived from, when identifiable."
+        },
+        "reference_range": {
+          "type": ["object", "null"],
+          "description": "The lab's target/optimal range printed next to the result. NOT a measurement.",
+          "additionalProperties": false,
+          "required": ["raw", "low", "high"],
+          "properties": {
+            "raw": { "type": "string" },
+            "low": { "type": ["number", "null"] },
+            "high": { "type": ["number", "null"] }
+          }
+        },
+        "lab_rating": {
+          "type": ["object", "null"],
+          "description": "The lab's own rating. Read, never computed by us.",
+          "additionalProperties": false,
+          "required": ["label_raw", "level", "rating_source"],
+          "properties": {
+            "label_raw": { "type": ["string", "null"], "description": "Label of the category the value falls in, e.g. NORMALE, rath.low, Optimum." },
+            "level": { "enum": ["very_low", "low", "medium", "high", "very_high"] },
+            "rating_source": { "enum": ["text", "graphic"], "description": "graphic = read from a bar/marker, lower trust." }
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": { "enum": ["indicative", "accredited", "illegible", "hidden_in_prose"] }
+        },
+        "source": { "$ref": "#/$defs/source" },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "normalized": {
+          "type": ["object", "null"],
+          "description": "Filled by code (safe conversions only), never by the model.",
+          "additionalProperties": false,
+          "required": ["number", "unit"],
+          "properties": {
+            "number": { "type": ["number", "null"] },
+            "unit": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sample_id", "basis", "nutrient", "amount", "unit", "crop", "horizon_raw", "source"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^r[0-9]+$" },
+        "sample_id": { "type": ["string", "null"] },
+        "basis": { "enum": ["soil", "crop", "unspecified"], "description": "Eurofins separates soil-based and crop-based advice." },
+        "nutrient": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["raw", "code"],
+          "properties": {
+            "raw": { "type": "string" },
+            "code": { "enum": ["n", "p", "k", "ca", "mg", "s", "na", "zn", "mn", "cu", "b", "fe", "mo", "lime", "organic_matter", "other"] }
+          }
+        },
+        "amount": { "$ref": "#/$defs/number_value" },
+        "unit": { "anyOf": [{ "$ref": "#/$defs/unit" }, { "type": "null" }] },
+        "crop": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["raw", "cultivar"],
+          "properties": {
+            "raw": { "type": "string" },
+            "cultivar": { "type": ["string", "null"] }
+          }
+        },
+        "horizon_raw": { "type": ["string", "null"], "description": "e.g. 'annual', '4 year period', as stated." },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    }
+  }
+}
