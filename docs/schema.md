@@ -1,7 +1,7 @@
 # Output schema (v1)
 
 Machine-readable schema: [`schema/soil_report.schema.json`](../schema/soil_report.schema.json) (JSON Schema 2020-12).
-Illustrative example: [`schema/examples/psu_us.partial.example.json`](../schema/examples/psu_us.partial.example.json). It is a partial, hand-written example used to test the schema. It is **not** a golden label. Golden labels are made by hand in Phase 2.
+Illustrative example: [`schema/examples/psu_us.partial.example.json`](../schema/examples/psu_us.partial.example.json). It is a partial, hand-written example used to test the schema. It is **not** a golden label. Golden labels are drafted by the golden model (Claude Opus 5.5) and checked by a person in Phase 2 (see [annotation_guideline.md](annotation_guideline.md)).
 
 Every design choice below traces back to a finding in the [report survey](report_survey.md). Section numbers like 2.4 and F2 refer to that survey.
 

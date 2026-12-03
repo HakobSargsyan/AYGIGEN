@@ -161,10 +161,10 @@ This file records which AI tools I used on the AygiGen soil-report exercise, wha
 
 ## Summary: how AI was used
 
-- **Claude Code** did most of the reading, drafting and coding: the report survey, schema, prefill parser, pipeline, eval harness and docs. It also checked the live Claude API docs instead of relying on memory, and probed the API to find the structured-output limit.
+- **Claude Code** did most of the reading, drafting and coding: the report survey, schema, pipeline, eval harness and docs, plus the first golden pre-fill parser (later replaced by drafts from the golden model, Claude Opus 5.5). It also checked the live Claude API docs instead of relying on memory, and probed the API to find the structured-output limit.
 - **I** made the scope and design decisions: no UI or agents, which data to publish, how golden labels are made, the model and budget, and dropping structured outputs. I verified the survey claims against the PDFs (7/7) and own the golden-label verification.
 - **Guardrails** kept the AI from grading itself:
-  - golden labels come from a non-LLM parser plus human checks against page images;
+  - golden labels are drafted by a different, stronger model (Claude Opus 5.5) than the one being scored (Claude Haiku 5.5), and a person checks every row against the page images (this check is still pending);
   - the eval refuses unverified labels unless explicitly told to use drafts, and then says so in bold;
   - every model output records the model and prompt version.
 
@@ -206,3 +206,4 @@ This file records which AI tools I used on the AygiGen soil-report exercise, wha
 - **What Claude found:** code and the main docs agree: Claude Opus 5.5 drafts the golden labels, Claude Haiku 5.5 is the feature model being scored, and a person verifies. All 136 golden rows are still unverified. Four older lines still describe the deleted parser or claim the golden set is already hand-checked (PLAN.md §8 item, AI_WORKFLOW.md summary, docs/schema.md intro). Not fixed yet; flagged for my decision.
 - **My request:** an HTML version of the annotation guideline, like the other docs.
 - **What Claude did:** wrote `docs/annotation_guideline.html` from `docs/annotation_guideline.md` (same content, same style as `schema.html`, light and dark mode), and linked it from README.md and DESIGN.md. Checked that it renders and has no horizontal scroll.
+- **Follow-up (my decision):** fixed the four outdated lines: PLAN.md §8 now says the golden check is pending; the AI_WORKFLOW.md summary and docs/schema.md now describe Opus drafts plus human review instead of a parser or hand-made labels.

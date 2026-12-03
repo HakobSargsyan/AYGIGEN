@@ -177,7 +177,7 @@
   - **Մոնիտորինգ.** validation reject rate, **user edit rate**, latency, cost, drift նոր լաբորատորիաների և լեզուների գծով
   - **Feedback loop.** user corrections → triage → anonymize → test set (regression case)
 - [x] 7. Արդյունքներ (աղյուսակ) և հայտնի սահմանափակումներ
-- [x] 8. **AI tools.** ինչ գործիքներ և ինչ workflow։ Ինչ է արել AI-ն, ինչ է ստուգվել ձեռքով (golden set-ը ձեռքով է ստուգված)
+- [x] 8. **AI tools.** ինչ գործիքներ և ինչ workflow։ Ինչ է արել AI-ն, ինչ է ստուգվել ձեռքով (golden set-ը սևագրել է Opus 5.5-ը, ձեռքով ստուգումը դեռ սպասվում է)
 
 ---
 
