@@ -249,3 +249,8 @@ This file records which AI tools I used on the AygiGen soil-report exercise, wha
 - **Docs updated:** DESIGN.md (§3 modes, model cost, §7 results now final with a gate check and a mode table, errors, §11 next steps), design.html, comparison.md/html rewritten for the v2 runs, README (status, run commands, links).
 - **PLAN.md translated to English** (it was written in Armenian). Same structure, checkboxes and links; content unchanged, so some checkboxes still show the state of 03.12 morning.
 - **PLAN.md brought up to date:** the golden human check and the final numbers are marked done, and the AI-tools item no longer says the check is pending.
+
+### 2026-12-03 — Session 14: held-out check and reviewer readiness
+
+- **Held-out check (no changes made):** ran Haiku hybrid on two unseen public reports, German (Bodengesundheitsdienst, EUF, 2 pages) and Russian (MSU Analytical Center protocol, 4 pages), $0.021 total, and checked every value against the pages by hand. All 33 numbers right, 7/7 German ratings right, advice kept separate, no personal data extracted, no crash. Misses were classification and vocabulary: the EUF method not recognised from the title, one German pH marked measured although the lab says it is calculated, GOST methods and `ммоль/100г` not in the vocabulary, hydrolytic acidity and ammonium N skipped (no codes), measurement uncertainty (±) kept only in `raw`. I decided not to change anything for now; files stayed outside the repo.
+- **Reviewer readiness:** a clean clone installs and re-scores to the same numbers. README now has "Run it on your own report" (command, typical time and cost, what to read in the output) and a warning that `evals.run all` costs credit and overwrites `results/<name>/`.

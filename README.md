@@ -22,11 +22,37 @@ uv run python -m soil_extract "data/reports/sample-soil-test-report-for-tree-fru
 Options: `--mode text|image|hybrid|pdf` (default `hybrid`: page image + its text layer), `--model` (default: the feature model, `claude-haiku-5-5`), `--effort low|medium|high|xhigh|max`.
 The output follows [`schema/soil_report.schema.json`](schema/soil_report.schema.json) and includes `review.route` (`auto_ok` / `needs_review` / `rejected`) with the issues found by the deterministic checks.
 
+### Run it on your own report
+
+Any soil lab report works: a digital PDF, a scan or a phone photo (png/jpg/webp), from any lab and in any language.
+
+```bash
+uv run python -m soil_extract "path/to/your-report.pdf" -o out/your-report.json
+```
+
+The last line on the terminal is a one-line summary: route, number of measurements and recommendations, issues by severity, model, time and cost.
+
+| Report size | Typical time | Typical cost (Haiku 5.5, hybrid) |
+|---|---|---|
+| 1–4 pages | about 1 minute | about $0.01 |
+| 7 pages | about 4 minutes | about $0.05 |
+
+Measured on the three test reports and on two unseen reports (German, Russian).
+
+What to look at in the output JSON:
+- `measurements[]`: each value with `value.raw` (as printed) and `value.number`, `unit`, `analyte.code`, `method`, `lab_rating` and `source.page` / `source.text` (where it was found).
+- `recommendations[]` and `lab_notes[]`: the lab's advice, kept apart from the measurements.
+- `warnings[]`: what the model could not settle (no depth printed, ambiguous date, skipped out-of-scope tests).
+- `review.route` and `review.issues[]`: whether a person should check the report, and which values and why.
+- `extraction`: model, prompt version, tokens, cost and latency of this run.
+
 Run the whole test set and score it against the golden labels:
 
 ```bash
-uv run python -m evals.run all --name haiku55_hybrid_v2
+uv run python -m evals.run all --name my_run
 ```
+
+> **Costs API credit and overwrites.** `all` (and `extract`) calls the model on all three reports: about $0.06 and 4 minutes for hybrid. It writes to `results/<name>/`, so reusing a committed name such as `haiku55_hybrid_v2` replaces the committed results. Use a new `--name`. To re-score the committed runs for free, use `score` (no API calls): `uv run python -m evals.run score --name haiku55_hybrid_v2`.
 
 Add `--mode text` or `--mode image` (with another `--name`) to compare input modes; `--reports eurofins_nl` runs one report. Results go to `results/<name>/`: one output JSON per report, `metrics.json` and a readable `report.md`.
 Add `--allow-draft` to score against golden labels that are not yet human-verified (the report then says so).
