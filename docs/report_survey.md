@@ -2,7 +2,7 @@
 
 **Purpose:** study the example reports before designing the output schema, so the schema comes from real data and not from assumptions.
 **Scope:** the 3 provided reports.
-**Method:** Claude Code read the full text layer of every page (`pdftotext -layout`) and the rendered page images (200 DPI), then compared what the text layer says with what a person sees on the page. A human reviewer checks the key claims against the PDFs (section 5).
+**Method:** Claude Code read the full text layer of every page (`pdftotext -layout`) and the rendered page images (200 DPI), then compared what the text layer says with what a person sees on the page. A human reviewer checks the key claims against the PDFs (section 7).
 **Date:** 2026-12-02
 
 ---

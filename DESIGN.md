@@ -4,7 +4,7 @@
 
 **What exists in this repo (v1).** A CLI (`file → JSON`), deterministic checks and routing, golden labels for the 3 example reports (drafted by a second, stronger LLM; awaiting human review), an eval harness, and first measured runs. The backend integration, UI and monitoring are designed here, not built. AygiGen already has an agent harness, so v1 is a single well-tested capability that harness can call.
 
-Visual version: [docs/design.html](docs/design.html). Related documents: [report survey](docs/report_survey.md) · [output schema and rationale](docs/schema.md) · [annotation guideline](docs/annotation_guideline.md) · [eval results](results/haiku55_hybrid/report.md) · [mode comparison](results/comparison.md) · [AI workflow](AI_WORKFLOW.md).
+Visual version: [docs/design.html](docs/design.html). Related documents: [report survey](docs/report_survey.md) · [output schema and rationale](docs/schema.md) · [annotation guideline](docs/annotation_guideline.md) ([html](docs/annotation_guideline.html)) · [eval results](results/haiku55_hybrid/report.md) · [mode comparison](results/comparison.md) · [AI workflow](AI_WORKFLOW.md).
 
 ---
 

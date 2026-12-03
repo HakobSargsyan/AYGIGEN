@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotation Guideline v1</title>
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee7; --text:#1d1f1c; --muted:#5f645c;
+  --border:#dddad0; --accent:#2f6b3a; --accent-soft:#e3efe3;
+  --ok:#2f6b3a; --ok-bg:#e3efe3; --warn:#8a5a00; --warn-bg:#fbefd6; --bad:#9b2c2c; --bad-bg:#f8e1e1;
+  --info:#2b5a8a; --info-bg:#e2ecf6; --code-bg:#efede6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141613; --surface:#1c1f1b; --surface-2:#242822; --text:#e8eae4; --muted:#a3a99e;
+    --border:#33382f; --accent:#7fc08a; --accent-soft:#223326;
+    --ok:#7fc08a; --ok-bg:#1f3323; --warn:#e8b65a; --warn-bg:#3a2e16; --bad:#f08f8f; --bad-bg:#3d2020;
+    --info:#86b4e3; --info-bg:#1d2b3a; --code-bg:#262a24;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141613; --surface:#1c1f1b; --surface-2:#242822; --text:#e8eae4; --muted:#a3a99e;
+  --border:#33382f; --accent:#7fc08a; --accent-soft:#223326;
+  --ok:#7fc08a; --ok-bg:#1f3323; --warn:#e8b65a; --warn-bg:#3a2e16; --bad:#f08f8f; --bad-bg:#3d2020;
+  --info:#86b4e3; --info-bg:#1d2b3a; --code-bg:#262a24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 80px}
+header{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:28px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:20px;margin:44px 0 14px;padding-top:8px;border-top:1px solid var(--border)}
+h3{font-size:16px;margin:26px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+nav.toc a{font-size:13px;color:var(--accent);text-decoration:none;padding:3px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
+nav.toc a:hover{background:var(--accent-soft)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .thumbs{display:flex;gap:6px;padding:10px;background:var(--surface-2);overflow-x:auto}
+.card .thumbs a{flex:0 0 auto}
+.card .thumbs img{height:150px;width:auto;border:1px solid var(--border);border-radius:4px;background:#fff;display:block}
+.card .body{padding:14px 16px}
+.card h3{margin:0 0 4px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:13.5px}
+.card dt{color:var(--muted)}
+.card dd{margin:0}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--border)}
+th{background:var(--surface-2);font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.c{text-align:center}
+
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.bad{background:var(--bad-bg);color:var(--bad)}
+.info{background:var(--info-bg);color:var(--info)}
+.none{color:var(--muted)}
+
+.scorecard{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 18px}
+.score{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.score .k{font-size:13px;color:var(--muted)}
+.score .v{font-size:15px;font-weight:600;margin-top:4px}
+
+.item{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:14px 0}
+.item.gap{border-left-color:var(--bad)}
+.item h3{margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.arrow{background:var(--accent-soft);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+.arrow b{color:var(--accent)}
+.trap{background:var(--warn-bg);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+.trap b{color:var(--warn)}
+ul{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.finding{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.finding .id{font:600 12px ui-monospace,monospace;color:var(--accent)}
+.finding h3{margin:2px 0 6px;font-size:15.5px}
+.finding .tag{float:right}
+
+figure{margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
+figure .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure pre{margin:0;font:12.5px/1.45 ui-monospace,monospace;background:var(--code-bg);padding:10px;border-radius:6px;overflow-x:auto;white-space:pre}
+figure .lbl{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.hl{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.hl-ok{background:var(--ok-bg);color:var(--ok);font-weight:600}
+
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.checklist input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:0 0 auto}
+.checklist label.done{opacity:.6}
+.checklist label.done span{text-decoration:line-through}
+.progress{font-size:13px;color:var(--muted)}
+ol{padding-left:22px}
+footer{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
+
+@media (max-width:640px){
+  h1{font-size:23px}
+  figure .pair{grid-template-columns:1fr}
+  .card .thumbs img{height:120px}
+}
+</style>
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;position:relative}
+.step .n{font:600 12px ui-monospace,monospace;color:var(--accent)}
+.step h3{margin:2px 0 4px;font-size:15px}
+.step p{margin:0;font-size:13.5px;color:var(--muted)}
+.step.human{border-color:var(--warn);background:var(--warn-bg)}
+.step.human .n,.step.human h3{color:var(--warn)}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.note{background:var(--info-bg);border-radius:10px;padding:12px 14px;font-size:14px}
+.note b{color:var(--info)}
+.note.warnbox{background:var(--warn-bg)}
+.note.warnbox b{color:var(--warn)}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0}
+.file{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13.5px}
+.file code{font-weight:600}
+.file.first{border-color:var(--warn)}
+td code,th code{white-space:nowrap}
+.lv{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px}
+.lv1{background:var(--bad-bg);color:var(--bad)}
+.lv2{background:var(--warn-bg);color:var(--warn)}
+.lv3{background:var(--ok-bg);color:var(--ok)}
+.lv4{background:var(--info-bg);color:var(--info)}
+.lv5{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.traps .item{margin:0}
+.traps .item h3{font-size:15px}
+.traps .item p{font-size:14px;margin:4px 0}
+.yes{color:var(--ok);font-weight:600}
+.no{color:var(--bad);font-weight:600}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}}
+@media (max-width:480px){.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Annotation Guideline v1</h1>
+  <p class="sub">How the golden labels are made and checked. The golden labels are the ground truth the extractor is scored against.</p>
+  <div class="meta">
+    <span class="pill">2026-12-03</span>
+    <span class="pill">Golden model drafts · a person verifies</span>
+    <span class="pill">3 reports · IT · NL · US</span>
+    <span class="pill">Source: docs/annotation_guideline.md</span>
+  </div>
+  <nav class="toc">
+    <a href="#workflow">1. Workflow</a>
+    <a href="#what">2. What is a measurement</a>
+    <a href="#columns">3. measurements.csv</a>
+    <a href="#ratings">4. Rating levels</a>
+    <a href="#traps">5. Rules and traps</a>
+    <a href="#recs">6. recommendations.csv</a>
+    <a href="#report">7. report.json</a>
+    <a href="#scale">8. At production scale</a>
+  </nav>
+</header>
+
+<p>Golden labels must describe <b>what is on the page</b>, checked by a person against the page image. They are never just model output.</p>
+<p>This guideline and the extraction prompt share the same rules (<a href="schema.html#rules">schema §4</a>). If the two disagree, fix both.</p>
+
+<h2 id="workflow">1. Workflow</h2>
+
+<div class="flow">
+  <div class="step">
+    <div class="n">1 · DRAFT</div>
+    <h3>Golden model reads the PDF</h3>
+    <p><code>tools/make_golden.py</code> with <code>GOLDEN_MODEL</code> (Claude Opus 5.5). Strong, and <b>not</b> the model being evaluated.</p>
+  </div>
+  <div class="step human">
+    <div class="n">2 · CHECK</div>
+    <h3>A person checks every row</h3>
+    <p>Against the visible <b>page</b>, not against copied PDF text. Fix, add missing rows, delete wrong ones.</p>
+  </div>
+  <div class="step human">
+    <div class="n">3 · SIGN</div>
+    <h3>Mark <code>verified = y</code></h3>
+    <p>On each checked row, and <code>"verified": true</code> in <code>report.json</code>.</p>
+  </div>
+  <div class="step">
+    <div class="n">4 · BUILD</div>
+    <h3>Golden JSON</h3>
+    <p><code>tools/build_golden.py</code> refuses unverified rows, validates the schema, runs grounding, writes <code>&lt;id&gt;.golden.json</code>.</p>
+  </div>
+</div>
+
+<h3>Step 1: what the draft writes to <code>data/golden/&lt;report_id&gt;/</code></h3>
+<p><code>python tools/make_golden.py [report_id]</code></p>
+<div class="files">
+  <div class="file first"><code>review_first.txt</code><br>Rows the pipeline's own checks flagged. <b>Read it first.</b></div>
+  <div class="file"><code>measurements.csv</code><br>One row per measured or derived value.</div>
+  <div class="file"><code>recommendations.csv</code><br>One row per quantified lab recommendation.</div>
+  <div class="file"><code>report.json</code><br>Report metadata and samples (<code>_drafted_by</code> names the model).</div>
+  <div class="file"><code>model_output.json</code><br>The model's raw output, kept for reference.</div>
+</div>
+
+<h3>Steps 2 to 5</h3>
+<ol>
+  <li>Open each CSV next to the visible page (the PDF or <code>data/report_images/…</code>). Check <b>every row against the page, not against copied PDF text.</b> The text layer can be wrong (AGRI Cu/B).</li>
+  <li>Fix wrong cells, add rows the model missed, delete rows that should not exist. Check the ratings against the bar graphics.</li>
+  <li>Set <code>verified</code> to <code>y</code> on each row you have checked. In <code>report.json</code>, set <code>"verified": true</code>.</li>
+  <li>Build: <code>python tools/build_golden.py</code>. It refuses unverified rows, validates against the schema, runs the grounding check, and writes <code>data/golden/&lt;report_id&gt;.golden.json</code>.</li>
+</ol>
+
+<div class="why">
+  <div class="note"><b>Why an LLM draft?</b> About 100 rows across 3 reports, and any new lab adds more. Typing them by hand is slow and error-prone, and a hand-written parser only works for layouts it was written for. A strong model drafts every layout the same way.</div>
+  <div class="note warnbox"><b>Why a person still reviews.</b> The golden model and the evaluated model can share a mistake (same family), and a shared mistake would be counted as correct. <b>Anchoring risk:</b> a drafted value looks right even when it is wrong. Counter-measures: check against the page, start with <code>review_first.txt</code>, look for the known traps in <a href="#traps">§5</a>, and look for <i>missing</i> rows, not only wrong ones.</div>
+</div>
+
+<h2 id="what">2. What is a measurement</h2>
+<p>A <b>measurement</b> is a value the lab reports <b>about this soil sample</b>: a number (or a <code>&lt;</code> / <code>&gt;</code> limit) with an analyte, and usually a unit.</p>
+<div class="tablewrap"><table>
+  <tr><th><span class="yes">✓</span> Is a measurement</th><th><span class="no">✗</span> Is NOT a measurement</th></tr>
+  <tr><td>A result in a results table</td><td>A target / optimal range next to a result (<code>2,6 - 4,3</code>) → goes into <code>range_*</code> of that row</td></tr>
+  <tr><td>A value calculated by the lab from another value (→ <code>value_type = derived</code>)</td><td>A recommended amount to apply (→ <code>recommendations.csv</code>)</td></tr>
+  <tr><td>A value printed in prose that is clearly this sample's result (flag <code>hidden_in_prose</code>)</td><td>A threshold in advice text ("above about 310 lbs P2O5/acre")</td></tr>
+  <tr><td class="none">—</td><td>An empty cell (Penn State "Optional Tests")</td></tr>
+  <tr><td class="none">—</td><td>Yield assumptions, moisture points, scores, biology (out of scope v1)</td></tr>
+</table></div>
+<p><b>In scope (v1):</b> the analytes listed in <code>analyte.code</code> of <a href="../schema/soil_report.schema.json">the schema</a>. Anything else is out of scope. Do not add a row for it. The model lists what it skipped in an <code>out_of_scope_skipped</code> warning (in <code>report.json</code>), so you can confirm nothing in scope was dropped.</p>
+
+<h2 id="columns">3. Columns: <code>measurements.csv</code></h2>
+<div class="tablewrap"><table>
+  <tr><th>Column</th><th>How to fill</th></tr>
+  <tr><td><code>id</code></td><td><code>m1</code>, <code>m2</code>… Unique within the report. Keep ids stable once referenced.</td></tr>
+  <tr><td><code>sample_id</code></td><td><code>s1</code> (all three reports have one sample).</td></tr>
+  <tr><td><code>page</code></td><td>Page where the value is printed (1-based).</td></tr>
+  <tr><td><code>alt_pages</code></td><td>Other pages where the <b>same</b> value with the same unit is printed (e.g. Eurofins p.1 repeats pH from p.7). The eval accepts any of these pages. <code>;</code>-separated.</td></tr>
+  <tr><td><code>category</code></td><td><code>chemical</code> or <code>physical</code> (texture, bulk density, carbonate).</td></tr>
+  <tr><td><code>analyte_raw</code></td><td>Name <b>exactly as printed</b>, original language.</td></tr>
+  <tr><td><code>analyte_code</code></td><td>Canonical code from the schema list.</td></tr>
+  <tr><td><code>pool</code></td><td><code>available</code>, <code>exchangeable</code>, <code>stock</code>, <code>total</code>, or empty. <b>Only if the report says it</b> ("plant available", "soil stock", "scambiabile", "assimilabile").</td></tr>
+  <tr><td><code>method_raw</code></td><td>Method text as printed (footer, legend or row). Empty if not stated.</td></tr>
+  <tr><td><code>method_code</code></td><td>From the schema list. <code>unknown</code> if not stated. <code>calculated</code> for lab-derived values.</td></tr>
+  <tr><td><code>method_page</code></td><td>Page where the method text is printed.</td></tr>
+  <tr><td><code>value_raw</code></td><td>As printed, including <code>&lt;</code> and decimal comma: <code>&lt; 140</code>, <code>3,9</code>.</td></tr>
+  <tr><td><code>number</code></td><td>Parsed number with a dot: <code>140</code>, <code>3.9</code>.</td></tr>
+  <tr><td><code>qualifier</code></td><td><code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.</td></tr>
+  <tr><td><code>unit_raw</code></td><td>Unit as printed. Empty if none (pH, ratios).</td></tr>
+  <tr><td><code>unit_code</code></td><td>From the schema list. Use <code>pH</code> for pH, <code>ratio</code> for ratios.</td></tr>
+  <tr><td><code>expressed_as</code></td><td>Chemical form, <b>only if printed</b>: <code>P2O5</code>, <code>K2O</code>, <code>P</code>, <code>CaCO3</code>…</td></tr>
+  <tr><td><code>value_type</code></td><td><code>measured</code>, or <code>derived</code> (the lab calculated it from another value it also reports).</td></tr>
+  <tr><td><code>derived_from</code></td><td>Ids of the measured rows it was calculated from, <code>;</code>-separated, if identifiable.</td></tr>
+  <tr><td><code>range_raw</code>, <code>range_low</code>, <code>range_high</code></td><td>The lab's target range for this value, if printed next to it. <code>&gt; 6,4</code> → low <code>6.4</code>, high empty.</td></tr>
+  <tr><td><code>rating_label</code></td><td>Text of the category the bar/marker points to, from the column header (<code>NORMALE</code>, <code>rath.low</code>, <code>Optimum</code>). <b>Read from the image.</b> Empty if no rating is shown.</td></tr>
+  <tr><td><code>rating_level</code></td><td><code>very_low</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>very_high</code> (see <a href="#ratings">§4</a>).</td></tr>
+  <tr><td><code>rating_source</code></td><td><code>graphic</code> (bar or marker) or <code>text</code> (printed word).</td></tr>
+  <tr><td><code>flags</code></td><td><code>indicative</code>, <code>accredited</code>, <code>illegible</code>, <code>hidden_in_prose</code>, <code>;</code>-separated.</td></tr>
+  <tr><td><code>source_text</code></td><td>Shortest verbatim snippet that contains the value, as you <b>see</b> it on the page: <code>Fosforo assim. P ppm 12</code>.</td></tr>
+  <tr><td><code>verified</code></td><td><code>y</code> once checked against the image.</td></tr>
+  <tr><td><code>note</code></td><td>Anything unusual. Free text.</td></tr>
+</table></div>
+
+<h2 id="ratings">4. Rating levels</h2>
+<p>Map each lab's scale to five levels. Use the column the bar <b>ends in</b>.</p>
+<div class="tablewrap"><table>
+  <tr><th>Lab</th><th><span class="lv lv1">very_low</span></th><th><span class="lv lv2">low</span></th><th><span class="lv lv3">medium</span></th><th><span class="lv lv4">high</span></th><th><span class="lv lv5">very_high</span></th></tr>
+  <tr><td><b>AGRI</b></td><td>M.BAS.</td><td>BASSO</td><td>NORMALE</td><td>ALTO</td><td>M.ALTO</td></tr>
+  <tr><td><b>Eurofins</b></td><td>low</td><td>rath.low</td><td>good</td><td>rath.high</td><td>high</td></tr>
+  <tr><td><b>Penn State</b></td><td class="none">—</td><td>Deficient</td><td>Optimum</td><td>Exceeds Crop Needs</td><td class="none">—</td></tr>
+</table></div>
+<p>If the bar is too ambiguous to read, leave the rating empty and write why in <code>note</code>.</p>
+
+<h2 id="traps">5. Rules and known traps</h2>
+<div class="traps">
+  <div class="item gap"><h3>1. Image beats text layer</h3><p>AGRI: Cu and B values sit one line <i>above</i> their labels in the text layer, so their source text is not found by the grounding check (a <code>WARN</code>).</p><div class="trap"><b>Do:</b> confirm them on the page (it shows Cu 1,1 and B 0,5).</div></div>
+  <div class="item"><h3>2. Same value printed twice = one row</h3><p>Same analyte, same value, same unit → one row. Put the lab-results page in <code>page</code>, the other in <code>alt_pages</code>, and take range and rating from wherever they are printed.</p><div class="trap"><b>Where:</b> Eurofins pH, OM, C-organic, carbonate, texture, CEC on p.1 and p.7. Penn State pH in the summary and in the table.</div></div>
+  <div class="item"><h3>3. Different unit or form = different row</h3><p>Eurofins P-plant available <code>3,9 kg P/ha</code> (p.1, derived) and <code>2,7 mg P/kg</code> (p.7, measured).</p><p>Penn State <code>P2O5 160 lb/A</code> (derived) and <code>P 70 lb/A</code> (measured).</p></div>
+  <div class="item gap"><h3>4. Ranges are not values</h3><p>Eurofins <code>20 - 30</code> on p.1 is a target range.</p><div class="trap"><b>Depth</b> <code>20 - 30 cm</code> is only the value next to "Soil layer:" on p.6.</div></div>
+  <div class="item gap"><h3>5. Recommendations look like results</h3><p>Eurofins p.2 "Potassium (K2O) 230 kg/ha" is a recommendation.</p><div class="trap"><b>Goes to</b> <code>recommendations.csv</code>, never to <code>measurements.csv</code>.</div></div>
+  <div class="item"><h3>6. Superscript method digits</h3><p>Penn State <code>²P lb/A</code>: the <code>2</code> points to method 2 in the "Test Methods" legend (Mehlich 3). It is not a value.</p></div>
+  <div class="item gap"><h3>7. Hidden text</h3><p>AGRI's text layer has a line (<code>EDRC 10/02/2022 Tumasyan 8,24 8 4</code>) that is not visible on the page. Not a measurement.</p></div>
+  <div class="item"><h3>8. Never use the file name</h3><p><code>A6-45cm</code> in the AGRI file name is not printed in the report. No depth for AGRI.</p></div>
+  <div class="item"><h3>9. Indicative values</h3><p>Eurofins <code>ind)</code> → flag <code>indicative</code>. RvA <code>Q</code> → flag <code>accredited</code>.</p></div>
+</div>
+
+<h2 id="recs">6. <code>recommendations.csv</code></h2>
+<ul>
+  <li>One row per quantified recommendation (nutrient × crop). <code>basis</code> is <code>soil</code>, <code>crop</code> or <code>unspecified</code>.</li>
+  <li>A printed <code>0</code> or <code>NONE</code> <b>is</b> a recommendation (the lab says "apply nothing"): <code>number</code> 0.</li>
+  <li>Empty cells (Eurofins Sodium) are not rows.</li>
+  <li>Text-only advice ("See the explanation.") is a row with <code>number</code> empty and the text in <code>amount_raw</code>.</li>
+</ul>
+
+<h2 id="report">7. <code>report.json</code></h2>
+<p>Lab name, lab country (ISO 2 letters), report language, report id, dates (<code>raw</code>, <code>iso</code>, <code>ambiguous</code>), samples with depth.</p>
+<div class="note">A date is <code>ambiguous: true</code> only if the day/month order cannot be proven from the document. AGRI <code>28/02/2022</code> proves DD/MM. Penn State <code>06/11/2014</code> proves nothing.</div>
+
+<h2 id="scale">8. At production scale (not done for v1)</h2>
+<ul>
+  <li>Two annotators per report, inter-annotator agreement measured per field, disagreements resolved by an agronomist.</li>
+  <li>The agronomist owns the analyte, method and unit vocabularies. Product owns the error-severity table (a wrong number is worse than a missing rating).</li>
+  <li>Golden sets are stratified by lab, country, language and format (digital PDF, scan, phone photo).</li>
+  <li>The test split is never used to tune prompts.</li>
+</ul>
+
+<footer>Generated from <code>docs/annotation_guideline.md</code> · AygiGen Applied AI Engineer task · 2026-12-03</footer>
+</div>
+</body>
+</html>

@@ -193,3 +193,16 @@ This file records which AI tools I used on the AygiGen soil-report exercise, wha
 
 **Why the human review stays:** Opus and Haiku are both Claude and can share a mistake, which the eval would count as correct. The review turns the draft into ground truth.
 
+
+### 2026-12-03 — Session 8: survey walkthrough and Phase 0–1 checks in the README
+
+- **My request:** go through the report survey line by line in Armenian, then asked whether the README tells a reviewer how to run and check Phase 0–1.
+- **What Claude did:** explained every section of `docs/report_survey.md` in Armenian. Found that the README covered the pipeline, eval and golden review, but had no commands for Phase 0–1. Added a "Check the research and the schema (Phase 0–1)" section: how to reproduce the page images with `pdftoppm`, where the survey checklist is, and a one-line JSON Schema check. Ran both commands: 2 pages rendered, `schema valid; example errors: 0`.
+- Fixed a wrong cross-reference in the survey ("section 5" → "section 7", the human checklist).
+
+### 2026-12-03 — Session 9: model roles check and annotation guideline as HTML
+
+- **My questions:** which model makes the golden files, and do all docs say the same?
+- **What Claude found:** code and the main docs agree: Claude Opus 5.5 drafts the golden labels, Claude Haiku 5.5 is the feature model being scored, and a person verifies. All 136 golden rows are still unverified. Four older lines still describe the deleted parser or claim the golden set is already hand-checked (PLAN.md §8 item, AI_WORKFLOW.md summary, docs/schema.md intro). Not fixed yet; flagged for my decision.
+- **My request:** an HTML version of the annotation guideline, like the other docs.
+- **What Claude did:** wrote `docs/annotation_guideline.html` from `docs/annotation_guideline.md` (same content, same style as `schema.html`, light and dark mode), and linked it from README.md and DESIGN.md. Checked that it renders and has no horizontal scroll.

@@ -31,6 +31,25 @@ uv run python -m evals.run all --name haiku55_hybrid
 Results go to `results/<name>/`: one output JSON per report, `metrics.json` and a readable `report.md`.
 Add `--allow-draft` to score against golden labels that are not yet human-verified (the report then says so).
 
+## Check the research and the schema (Phase 0–1)
+
+These checks need no API key and cost nothing.
+
+1. **Page images (Phase 0).** Every page is already rendered at 200 DPI in `data/report_images/<group>/<report>/page-N.png` (10 pages). To reproduce one report's images:
+
+   ```bash
+   mkdir -p /tmp/psu && pdftoppm -r 200 -png "data/reports/sample-soil-test-report-for-tree-fruits.pdf" /tmp/psu/page
+   ```
+
+2. **Report survey (Phase 1).** Open [`docs/report_survey.md`](docs/report_survey.md) and go through its section 7 checklist next to the PDFs or the page images. Each item is a claim the schema relies on.
+3. **Schema (Phase 1).** Read [`docs/schema.md`](docs/schema.md), then check that the JSON Schema is valid and that the example output passes it:
+
+   ```bash
+   uv run python -c "import json,jsonschema; s=json.load(open('schema/soil_report.schema.json')); jsonschema.Draft202012Validator.check_schema(s); e=json.load(open('schema/examples/psu_us.partial.example.json')); errs=list(jsonschema.Draft202012Validator(s).iter_errors(e)); print('schema valid; example errors:', len(errs))"
+   ```
+
+   Expected output: `schema valid; example errors: 0`.
+
 ## Two models, two roles
 
 | Role | Default | Why |
@@ -128,7 +147,7 @@ file ─► ingest ─► Claude call ─► normalise ─► checks ─► rout
 | [`docs/report_survey.md`](docs/report_survey.md) · [html](docs/report_survey.html) | How the 3 example reports differ, and what that means for the schema |
 | [`docs/schema.md`](docs/schema.md) · [html](docs/schema.html) | Output schema v1 and the reason for every field |
 | [`schema/soil_report.schema.json`](schema/soil_report.schema.json) | Machine-readable JSON Schema |
-| [`docs/annotation_guideline.md`](docs/annotation_guideline.md) | How golden labels are made and checked |
+| [`docs/annotation_guideline.md`](docs/annotation_guideline.md) · [html](docs/annotation_guideline.html) | How golden labels are made and checked |
 | `data/golden/<id>/` | Golden-label review sheets (CSV + `report.json`) drafted by the golden model, verified by hand |
 | `tools/make_golden.py` | Drafts the golden labels with the golden model, for any report |
 | `tools/build_golden.py` | Builds `data/golden/<id>.golden.json` from verified sheets (schema + grounding checks) |
