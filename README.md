@@ -2,7 +2,7 @@
 
 A grower uploads a soil lab report (PDF or photo). The feature reads it and **proposes** each measurement as a structured value, with a link to where it came from in the report. Lab advice is kept separate from measurements. Reports come from different labs, countries and languages.
 
-> **Status (2026-12-03):** v1 complete: research, output schema, pipeline, eval harness, first measured runs (Claude Haiku 5.5) and the design doc. **Start with [DESIGN.md](DESIGN.md).** Golden labels are drafted by Claude Opus 5.5 and awaiting human review, so the reported numbers are provisional.
+> **Status (2026-12-03):** v1 complete: research, output schema, pipeline, eval harness, measured runs (Claude Haiku 5.5, three input modes, prompt v2) and the design doc. **Start with [DESIGN.md](DESIGN.md).** Golden labels were drafted by Claude Opus 5.5 and checked row by row by a person for all three reports.
 
 ## Run it
 
@@ -25,10 +25,10 @@ The output follows [`schema/soil_report.schema.json`](schema/soil_report.schema.
 Run the whole test set and score it against the golden labels:
 
 ```bash
-uv run python -m evals.run all --name haiku55_hybrid
+uv run python -m evals.run all --name haiku55_hybrid_v2
 ```
 
-Results go to `results/<name>/`: one output JSON per report, `metrics.json` and a readable `report.md`.
+Add `--mode text` or `--mode image` (with another `--name`) to compare input modes; `--reports eurofins_nl` runs one report. Results go to `results/<name>/`: one output JSON per report, `metrics.json` and a readable `report.md`.
 Add `--allow-draft` to score against golden labels that are not yet human-verified (the report then says so).
 
 ## Check the research and the schema (Phase 0–1)
@@ -65,7 +65,7 @@ The golden labels are the "right answers" the feature is scored against. One log
 
 ```bash
 uv run python tools/make_golden.py              # GOLDEN_MODEL drafts all reports -> data/golden/<id>/ + <id>.draft.json
-uv run python -m evals.run score --name haiku55_hybrid --allow-draft   # score the feature against the drafts
+uv run python -m evals.run score --name haiku55_hybrid_v2 --allow-draft   # score the feature against the drafts
 ```
 
 For each report this writes, in `data/golden/<id>/`:
@@ -90,18 +90,22 @@ The drafts become ground truth only after a person checks them. Anyone, includin
    - read `data/golden/<id>/review_first.txt` first: it lists the rows the pipeline's checks flagged
    - compare with the **visible page** (the PDF, or `data/report_images/…/page-N.png`), not with copied PDF text; the text layer can be wrong (AGRI Cu/B). Look for missed values too: compare the page with the sheet row by row
 2. For each row: fix any wrong cell, check the lab rating against the bar graphic (`rating_label`, `rating_level`), add missing rows, delete wrong ones, and write `y` in the `verified` column. In PyCharm: right-click the CSV → *Edit as Table*.
-3. Once **every row of a file has been checked**, you can mark the whole file in one go instead of typing `y` per row:
+3. Once **every row of a file has been checked**, you can mark the whole file in one go instead of typing `y` per row. Do it for **both** sheets of the report, `measurements.csv` **and** `recommendations.csv`:
 
    ```bash
    uv run python -c "
-   import csv,sys; f=sys.argv[1]; r=list(csv.DictReader(open(f,encoding='utf-8')))
+   import csv,sys; f=sys.argv[1]
+   with open(f,encoding='utf-8') as fh: rd=csv.DictReader(fh); cols=rd.fieldnames; r=list(rd)
+   if not r: sys.exit(f'{f}: no rows, nothing to verify')
    for x in r: x['verified']='y'
-   w=csv.DictWriter(open(f,'w',newline='',encoding='utf-8'),fieldnames=r[0].keys()); w.writeheader(); w.writerows(r)
+   with open(f,'w',newline='',encoding='utf-8') as fh: w=csv.DictWriter(fh,fieldnames=cols); w.writeheader(); w.writerows(r)
    print(len(r),'rows marked verified in',f)
    " data/golden/psu_us/measurements.csv
    ```
 
-   Run it again with `recommendations.csv`. Only do this after checking. It is a signature, and an unchecked `y` turns a draft into false ground truth.
+   Then the same command with `data/golden/psu_us/recommendations.csv` at the end. A sheet with no rows (AGRI has no recommendations) needs nothing: the command says so and leaves the file untouched, and `build_golden.py` accepts an empty sheet. The file is only rewritten after it has been read, so an empty sheet keeps its header.
+
+   Only do this after checking. It is a signature, and an unchecked `y` turns a draft into false ground truth.
 4. In `report.json`, check the metadata and the `_notes` decisions, then set `"verified": true`.
 5. Build the golden file. It refuses unverified rows and validates the schema and grounding:
 
@@ -113,8 +117,10 @@ The drafts become ground truth only after a person checks them. Anyone, includin
 6. Re-score the existing runs against the checked labels. No API calls, free:
 
    ```bash
-   uv run python -m evals.run score --name haiku55_hybrid
+   uv run python -m evals.run score --name haiku55_hybrid_v2
    ```
+
+   Repeat for `haiku55_text_v2` and `haiku55_image_v2`. While some reports are still unverified, add `--allow-draft` to score them against their drafts (the report says which).
 
 ## How it works
 
@@ -141,7 +147,7 @@ file ─► ingest ─► Claude call ─► normalise ─► checks ─► rout
 | Path | What |
 |---|---|
 | [`DESIGN.md`](DESIGN.md) · [html](docs/design.html) | **Design doc**: scope, schema, methods, test set, metrics, thresholds, integration, regression, monitoring |
-| [`results/`](results/) | Run outputs and metrics: [`haiku55_hybrid/report.md`](results/haiku55_hybrid/report.md), [mode comparison](results/comparison.md) · [html](results/comparison.html) |
+| [`results/`](results/) | Run outputs and metrics, prompt v2: [`haiku55_hybrid_v2/report.md`](results/haiku55_hybrid_v2/report.md) (default), [`haiku55_text_v2`](results/haiku55_text_v2/report.md), [`haiku55_image_v2`](results/haiku55_image_v2/report.md); [mode comparison](results/comparison.md) · [html](results/comparison.html). Prompt v1 runs are in git history. |
 | [`PLAN.md`](PLAN.md) | Working plan by phase (in Armenian) |
 | [`AI_WORKFLOW.md`](AI_WORKFLOW.md) | AI tools used and how, logged step by step |
 | [`docs/report_survey.md`](docs/report_survey.md) · [html](docs/report_survey.html) | How the 3 example reports differ, and what that means for the schema |

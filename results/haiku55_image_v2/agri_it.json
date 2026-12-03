@@ -45,29 +45,29 @@
     {
       "id": "m1",
       "sample_id": "s1",
-      "category": "chemical",
+      "category": "physical",
       "analyte": {
-        "raw": "pH (Acqua)",
-        "code": "ph",
+        "raw": "Sabbia",
+        "code": "sand",
         "pool": null
       },
       "method": {
-        "raw": "pH- Acqua 1:2",
-        "code": "water_1_2",
+        "raw": "Tessitura Bouyoucous",
+        "code": "hydrometer",
         "source": {
           "page": 1,
-          "text": "pH- Acqua 1:2 * CO3-Calcare Totale",
+          "text": "Assorbimento Atomico * Tessitura Bouyoucous * Boro assim.",
           "bbox": null
         }
       },
       "value": {
-        "raw": "8,24",
-        "number": 8.24,
+        "raw": "51,0",
+        "number": 51.0,
         "qualifier": "="
       },
       "unit": {
-        "raw": null,
-        "code": "pH",
+        "raw": "%",
+        "code": "%",
         "expressed_as": null
       },
       "value_type": "measured",
@@ -77,40 +77,40 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "pH (Acqua) : 8,24",
+        "text": "Sabbia % 51,0",
         "bbox": null
       },
       "normalized": {
-        "number": 8.24,
-        "unit": "pH"
+        "number": 51.0,
+        "unit": "%"
       }
     },
     {
       "id": "m2",
       "sample_id": "s1",
-      "category": "chemical",
+      "category": "physical",
       "analyte": {
-        "raw": "Salinità dS/m",
-        "code": "ec",
+        "raw": "Limo",
+        "code": "silt",
         "pool": null
       },
       "method": {
-        "raw": "Salinità 1:2 dS/m",
-        "code": "water_1_2",
+        "raw": "Tessitura Bouyoucous",
+        "code": "hydrometer",
         "source": {
           "page": 1,
-          "text": "* Salinità 1:2 dS/m* Sostanza",
+          "text": "Assorbimento Atomico * Tessitura Bouyoucous * Boro assim.",
           "bbox": null
         }
       },
       "value": {
-        "raw": "0,32",
-        "number": 0.32,
+        "raw": "34,0",
+        "number": 34.0,
         "qualifier": "="
       },
       "unit": {
-        "raw": "dS/m",
-        "code": "dS/m",
+        "raw": "%",
+        "code": "%",
         "expressed_as": null
       },
       "value_type": "measured",
@@ -120,12 +120,12 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "Salinità dS/m : 0,32",
+        "text": "Limo % 34,0",
         "bbox": null
       },
       "normalized": {
-        "number": 0.32,
-        "unit": "dS/m"
+        "number": 34.0,
+        "unit": "%"
       }
     },
     {
@@ -133,7 +133,7 @@
       "sample_id": "s1",
       "category": "physical",
       "analyte": {
-        "raw": "Argilla %",
+        "raw": "Argilla",
         "code": "clay",
         "pool": null
       },
@@ -142,7 +142,7 @@
         "code": "hydrometer",
         "source": {
           "page": 1,
-          "text": "Tessitura Bouyoucous * Boro assim.",
+          "text": "Assorbimento Atomico * Tessitura Bouyoucous * Boro assim.",
           "bbox": null
         }
       },
@@ -174,29 +174,29 @@
     {
       "id": "m4",
       "sample_id": "s1",
-      "category": "physical",
+      "category": "chemical",
       "analyte": {
-        "raw": "Limo %",
-        "code": "silt",
+        "raw": "pH (Acqua)",
+        "code": "ph",
         "pool": null
       },
       "method": {
-        "raw": "Tessitura Bouyoucous",
-        "code": "hydrometer",
+        "raw": "pH- Acqua 1:2",
+        "code": "water_1_2",
         "source": {
           "page": 1,
-          "text": "Tessitura Bouyoucous * Boro assim.",
+          "text": "pH- Acqua 1:2 * CO3-Calcare Totale Gasvolumetrico",
           "bbox": null
         }
       },
       "value": {
-        "raw": "34,0",
-        "number": 34.0,
+        "raw": "8,24",
+        "number": 8.24,
         "qualifier": "="
       },
       "unit": {
-        "raw": "%",
-        "code": "%",
+        "raw": null,
+        "code": "pH",
         "expressed_as": null
       },
       "value_type": "measured",
@@ -206,40 +206,40 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "Limo % 34,0",
+        "text": "pH (Acqua) : 8,24",
         "bbox": null
       },
       "normalized": {
-        "number": 34.0,
-        "unit": "%"
+        "number": 8.24,
+        "unit": "pH"
       }
     },
     {
       "id": "m5",
       "sample_id": "s1",
-      "category": "physical",
+      "category": "chemical",
       "analyte": {
-        "raw": "Sabbia %",
-        "code": "sand",
+        "raw": "Salinità",
+        "code": "ec",
         "pool": null
       },
       "method": {
-        "raw": "Tessitura Bouyoucous",
-        "code": "hydrometer",
+        "raw": "Salinità 1:2 dS/m",
+        "code": "water_1_2",
         "source": {
           "page": 1,
-          "text": "Tessitura Bouyoucous * Boro assim.",
+          "text": "Salinità 1:2 dS/m",
           "bbox": null
         }
       },
       "value": {
-        "raw": "51,0",
-        "number": 51.0,
+        "raw": "0,32",
+        "number": 0.32,
         "qualifier": "="
       },
       "unit": {
-        "raw": "%",
-        "code": "%",
+        "raw": "dS/m",
+        "code": "dS/m",
         "expressed_as": null
       },
       "value_type": "measured",
@@ -249,12 +249,12 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "Sabbia % 51,0",
+        "text": "Salinità dS/m : 0,32",
         "bbox": null
       },
       "normalized": {
-        "number": 51.0,
-        "unit": "%"
+        "number": 0.32,
+        "unit": "dS/m"
       }
     },
     {
@@ -262,7 +262,7 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Calcare Totale %",
+        "raw": "Calcare Totale",
         "code": "carbonate_total",
         "pool": null
       },
@@ -271,7 +271,7 @@
         "code": "calcimeter",
         "source": {
           "page": 1,
-          "text": "Calcare Totale Gasvolumetrico (De Astis % CaCO3)",
+          "text": "CO3-Calcare Totale Gasvolumetrico (De Astis % CaCO3)",
           "bbox": null
         }
       },
@@ -305,7 +305,7 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Calcare attivo %",
+        "raw": "Calcare attivo",
         "code": "carbonate_active",
         "pool": null
       },
@@ -314,7 +314,7 @@
         "code": "druineau",
         "source": {
           "page": 1,
-          "text": "* Calcare attivo (Druineau %)*",
+          "text": "Calcare attivo (Druineau %)",
           "bbox": null
         }
       },
@@ -348,7 +348,7 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "C.S.C. (meq /100 g)",
+        "raw": "C.S.C.",
         "code": "cec",
         "pool": null
       },
@@ -393,7 +393,7 @@
       },
       "method": {
         "raw": null,
-        "code": "unknown",
+        "code": "calculated",
         "source": null
       },
       "value": {
@@ -406,7 +406,7 @@
         "code": "ratio",
         "expressed_as": null
       },
-      "value_type": "measured",
+      "value_type": "derived",
       "derived_from": [],
       "reference_range": null,
       "lab_rating": null,
@@ -426,13 +426,13 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Mg / K (meq/meq)",
+        "raw": "Mg / K",
         "code": "mg_k_ratio",
         "pool": null
       },
       "method": {
         "raw": null,
-        "code": "unknown",
+        "code": "calculated",
         "source": null
       },
       "value": {
@@ -445,7 +445,7 @@
         "code": "ratio",
         "expressed_as": null
       },
-      "value_type": "measured",
+      "value_type": "derived",
       "derived_from": [],
       "reference_range": null,
       "lab_rating": null,
@@ -465,7 +465,7 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Sostanza Organica %",
+        "raw": "Sostanza Organica",
         "code": "om",
         "pool": null
       },
@@ -512,7 +512,7 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Azoto Totale ‰",
+        "raw": "Azoto Totale",
         "code": "n_total",
         "pool": null
       },
@@ -574,13 +574,13 @@
       },
       "value": {
         "raw": "12",
-        "number": 12,
+        "number": 12.0,
         "qualifier": "="
       },
       "unit": {
         "raw": "ppm",
         "code": "ppm",
-        "expressed_as": null
+        "expressed_as": "P"
       },
       "value_type": "measured",
       "derived_from": [],
@@ -597,7 +597,7 @@
         "bbox": null
       },
       "normalized": {
-        "number": 12,
+        "number": 12.0,
         "unit": "mg/kg"
       }
     },
@@ -611,7 +611,7 @@
         "pool": "exchangeable"
       },
       "method": {
-        "raw": "Potassio-Calcio-Magnesio Sodio scam. Ext Cl.Bario",
+        "raw": "Potassio-Calcio -Magnesio Sodio scam. Ext Cl.Bario",
         "code": "barium_chloride",
         "source": {
           "page": 1,
@@ -621,7 +621,7 @@
       },
       "value": {
         "raw": "440",
-        "number": 440,
+        "number": 440.0,
         "qualifier": "="
       },
       "unit": {
@@ -644,7 +644,7 @@
         "bbox": null
       },
       "normalized": {
-        "number": 440,
+        "number": 440.0,
         "unit": "mg/kg"
       }
     },
@@ -668,7 +668,7 @@
       },
       "value": {
         "raw": "4584",
-        "number": 4584,
+        "number": 4584.0,
         "qualifier": "="
       },
       "unit": {
@@ -691,7 +691,7 @@
         "bbox": null
       },
       "normalized": {
-        "number": 4584,
+        "number": 4584.0,
         "unit": "mg/kg"
       }
     },
@@ -715,7 +715,7 @@
       },
       "value": {
         "raw": "729",
-        "number": 729,
+        "number": 729.0,
         "qualifier": "="
       },
       "unit": {
@@ -738,7 +738,7 @@
         "bbox": null
       },
       "normalized": {
-        "number": 729,
+        "number": 729.0,
         "unit": "mg/kg"
       }
     },
@@ -762,7 +762,7 @@
       },
       "value": {
         "raw": "105",
-        "number": 105,
+        "number": 105.0,
         "qualifier": "="
       },
       "unit": {
@@ -785,7 +785,7 @@
         "bbox": null
       },
       "normalized": {
-        "number": 105,
+        "number": 105.0,
         "unit": "mg/kg"
       }
     },
@@ -875,7 +875,7 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "Manganese ass. Mn ppm 2,6",
+        "text": "Manganese ass.Mn ppm 2,6",
         "bbox": null
       },
       "normalized": {
@@ -1041,7 +1041,7 @@
     {
       "id": "n2",
       "sample_id": null,
-      "topic": "sample_retention",
+      "topic": "retention",
       "text": "Il campione viene conservato per 60 giorni dal termine delle prove.",
       "source": {
         "page": 1,
@@ -1058,31 +1058,25 @@
     },
     {
       "code": "method_missing",
-      "message": "No extraction method is printed for CEC, C/N or Mg/K ratio.",
+      "message": "No method is printed for C.S.C. (cation exchange capacity).",
       "source": null
     }
   ],
   "extraction": {
     "model": "claude-haiku-5-5",
-    "prompt_version": "v1",
+    "prompt_version": "v2",
     "input_mode": "image",
     "effort": "medium",
-    "created_at": "2026-12-02T16:43:18+00:00",
-    "latency_ms": 41212,
-    "input_tokens": 9721,
-    "output_tokens": 11731,
+    "created_at": "2026-12-03T17:57:04+00:00",
+    "latency_ms": 36759,
+    "input_tokens": 10050,
+    "output_tokens": 10921,
     "repaired": false,
-    "cost_usd": 0.00684
+    "cost_usd": 0.00647
   },
   "review": {
     "route": "needs_review",
     "issues": [
-      {
-        "item_id": "m19",
-        "check": "grounding",
-        "severity": "review",
-        "message": "source text not verbatim on p.1 text layer (5/5 words found)"
-      },
       {
         "item_id": "m21",
         "check": "grounding",

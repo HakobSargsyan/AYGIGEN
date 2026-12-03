@@ -20,7 +20,7 @@ PDF ──(GOLDEN_MODEL, e.g. Opus)──► draft sheets ──(person checks e
    - `model_output.json`: the model's raw output, kept for reference
 2. Open each CSV next to the visible page (the PDF or `data/report_images/…`). Check **every row against the page, not against copied PDF text.** The text layer can be wrong (AGRI Cu/B).
 3. Fix wrong cells, add rows the model missed, delete rows that should not exist. Check the ratings against the bar graphics.
-4. Set `verified` to `y` on each row you have checked. In `report.json`, set `"verified": true`.
+4. Set `verified` to `y` on each row you have checked, in **both** `measurements.csv` and `recommendations.csv` (a sheet with no rows needs nothing). In `report.json`, set `"verified": true`. To mark a whole checked sheet at once, use the command in the README ("Check the golden labels yourself").
 5. Build: `python tools/build_golden.py`. It refuses unverified rows, validates against the schema, runs the grounding check, and writes `data/golden/<report_id>.golden.json`.
 
 > **Why an LLM draft?** About 100 rows across 3 reports, and any new lab adds more. Typing them by hand is slow and error-prone, and a hand-written parser only works for layouts it was written for. A strong model drafts every layout the same way.
@@ -61,7 +61,7 @@ A **measurement** is a value the lab reports **about this soil sample**: a numbe
 | `unit_raw` | Unit as printed. Empty if none (pH, ratios). |
 | `unit_code` | From the schema list. Use `pH` for pH, `ratio` for ratios. |
 | `expressed_as` | Chemical form, **only if printed**: `P2O5`, `K2O`, `P`, `CaCO3`… |
-| `value_type` | `measured`, or `derived` (the lab calculated it from another value it also reports), even if the report does not say so: an oxide printed in addition to a result for the same element, a per-area amount from a concentration, base saturation %, any ratio of two results. An oxide that is the only form printed is `measured`. |
+| `value_type` | `measured`, or `derived` (the lab calculated it from another value it also reports), even if the report does not say so: an oxide printed in addition to a result for the same element, a per-area amount from a concentration, base saturation %, any ratio of two results. An oxide that is the only form printed is `measured`. CEC by summation of cations is `measured`, with method `summation_of_cations`. |
 | `derived_from` | Ids of the measured rows it was calculated from, `;`-separated, if identifiable. |
 | `range_raw`, `range_low`, `range_high` | The lab's target range for this value, if printed next to it. `> 6,4` → low `6.4`, high empty. |
 | `rating_label` | Text of the category the bar/marker points to, from the column header (`NORMALE`, `rath.low`, `Optimum`). **Read from the image.** Empty if no rating is shown. |

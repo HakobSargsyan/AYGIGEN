@@ -131,6 +131,9 @@ td.worst{background:var(--bad-bg);color:var(--bad);font-weight:600}
 .note{background:var(--warn-bg);border-radius:10px;padding:12px 14px;font-size:14px;margin:12px 0}
 .note b{color:var(--warn)}
 @media (max-width:760px){.modes{grid-template-columns:1fr}}
+
+.note.ok{background:var(--ok-bg)}
+.note.ok b{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -138,89 +141,96 @@ td.worst{background:var(--bad-bg);color:var(--bad);font-weight:600}
 
 <header>
   <h1>Input-Mode Comparison</h1>
-  <p class="sub">Phase 5. Same model and prompt; only what the model is given changes.</p>
+  <p class="sub">Same model and prompt; only what the model is given changes.</p>
   <div class="meta">
     <span class="pill">2026-12-03</span>
-    <span class="pill">Claude Haiku 5.5 · effort medium · prompt v1</span>
-    <span class="pill">AGRI (IT) + Penn State (US)</span>
+    <span class="pill">Claude Haiku 5.5 · effort medium · prompt v2</span>
+    <span class="pill">AGRI (IT) · Eurofins (NL) · Penn State (US)</span>
     <span class="pill">Source: results/comparison.md</span>
   </div>
   <nav class="toc">
     <a href="#modes">Modes</a>
     <a href="#table">Results</a>
     <a href="#charts">Charts</a>
-    <a href="#hybrid3">Hybrid on 3 reports</a>
     <a href="#reading">Reading</a>
+    <a href="#prompt">Prompt v1 → v2</a>
     <a href="#notcompared">Not compared</a>
   </nav>
 </header>
 
-<div class="note"><b>Provisional.</b> Scored against golden labels <b>drafted by Claude Opus 5.5</b> (the golden model); Penn State's are human-verified, AGRI's are still a draft. Eurofins (7 pages) was run in hybrid only, to stay inside the API budget.</div>
+<div class="note ok"><b>Golden labels verified.</b> All three reports are scored against labels drafted by Claude Opus 5.5 and <b>checked row by row by a person</b>. One run per mode. The whole re-run cost $0.18.</div>
 
 <h2 id="modes">The three modes</h2>
 <div class="modes">
-  <div class="mode"><div class="n">results/haiku55_text/</div><h3>text</h3><p>PDF text layer only.</p></div>
-  <div class="mode"><div class="n">results/haiku55_image/</div><h3>image</h3><p>Page images only (what a phone photo gives).</p></div>
-  <div class="mode win"><div class="n">results/haiku55_hybrid/</div><h3>hybrid <span class="badge ok">v1 default</span></h3><p>Each page image followed by its text layer.</p></div>
+  <div class="mode"><div class="n">results/haiku55_text_v2/</div><h3>text</h3><p>PDF text layer only.</p></div>
+  <div class="mode"><div class="n">results/haiku55_image_v2/</div><h3>image</h3><p>Page images only (what a phone photo gives).</p></div>
+  <div class="mode win"><div class="n">results/haiku55_hybrid_v2/</div><h3>hybrid <span class="badge ok">v1 default</span></h3><p>Each page image followed by its text layer.</p></div>
 </div>
 
-<h2 id="table">Results: AGRI + Penn State</h2>
+<h2 id="table">Results: all three reports</h2>
 <div class="tablewrap"><table>
   <tr><th></th><th>text</th><th>image</th><th>hybrid</th></tr>
-  <tr><td><b>AGRI</b> recall / fully correct</td><td class="num">1.00 / 0.82</td><td class="num">1.00 / 0.86</td><td class="num">1.00 / 0.86</td></tr>
-  <tr><td><b>AGRI</b> lab ratings correct (bar graphics)</td><td class="num worst">0.00</td><td class="num best">1.00</td><td class="num best">1.00</td></tr>
-  <tr><td><b>AGRI</b> Cu / B (page: 1,1 / 0,5)</td><td class="num">1,1 / 0,5</td><td class="num">1,1 / 0,5</td><td class="num">1,1 / 0,5</td></tr>
-  <tr><td><b>PSU</b> recall / precision</td><td class="num">1.00 / 1.00</td><td class="num">1.00 / 1.00</td><td class="num">1.00 / 1.00</td></tr>
-  <tr><td><b>PSU</b> fully correct</td><td class="num">0.64</td><td class="num worst">0.43</td><td class="num best">0.71</td></tr>
-  <tr><td><b>PSU</b> derived values found</td><td class="num">3/7</td><td class="num worst">0/7</td><td class="num">3/7</td></tr>
-  <tr><td><b>PSU</b> lab ratings correct</td><td class="num worst">0.00</td><td class="num best">0.80</td><td class="num best">0.80</td></tr>
-  <tr><td>Measured/derived label correct (AGRI / PSU)</td><td class="num">0.91 / 0.71</td><td class="num worst">0.91 / 0.50</td><td class="num">0.91 / 0.71</td></tr>
+  <tr><td>Recall / precision</td><td class="num">1.00 / 1.00</td><td class="num">1.00 / 1.00</td><td class="num">1.00 / 1.00</td></tr>
+  <tr><td>Fully correct (all)</td><td class="num best">0.96</td><td class="num">0.88</td><td class="num">0.87</td></tr>
+  <tr><td>Fully correct AGRI / Eurofins / PSU</td><td class="num">0.91 / 0.98 / 1.00</td><td class="num">0.95 / 0.98 / 0.71</td><td class="num">0.91 / 0.98 / 0.71</td></tr>
   <tr><td>Value accuracy (matched)</td><td class="num">1.00</td><td class="num">1.00</td><td class="num">1.00</td></tr>
-  <tr><td>Hallucinated values</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
-  <tr><td>Cost, AGRI + PSU (USD)</td><td class="num">0.013</td><td class="num">0.021</td><td class="num">0.016</td></tr>
-  <tr><td>Latency AGRI / PSU (s)</td><td class="num">38 / 46</td><td class="num">41 / 66</td><td class="num">44 / 54</td></tr>
+  <tr><td><b>Lab ratings correct</b> (bar graphics)</td><td class="num worst">0 of 44</td><td class="num">42 of 44 (PSU 3 of 5)</td><td class="num best">44 of 44</td></tr>
+  <tr><td><b>Recommendations found</b></td><td class="num best">37 of 37</td><td class="num worst">33 of 37 (PSU 0 of 4)</td><td class="num best">37 of 37</td></tr>
+  <tr><td>Pool / method accuracy</td><td class="num">0.98 / 0.92</td><td class="num">0.89 / 0.92</td><td class="num">0.89 / 0.91</td></tr>
+  <tr><td>AGRI Cu / B (page: 1,1 / 0,5)</td><td class="num">1,1 / 0,5</td><td class="num">1,1 / 0,5</td><td class="num">1,1 / 0,5</td></tr>
+  <tr><td>Hallucinated values / advice leakage</td><td class="num">0 / 0</td><td class="num">0 / 0</td><td class="num">0 / 0</td></tr>
+  <tr><td>Failed runs</td><td class="num worst">Eurofins once (broken JSON; retry worked)</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr><td>Cost, 3 reports (USD)</td><td class="num">0.057</td><td class="num">0.056</td><td class="num">0.064</td></tr>
+  <tr><td>Latency AGRI / Eurofins / PSU (s)</td><td class="num">34 / 220 / 46</td><td class="num">37 / 211 / 41</td><td class="num">48 / 227 / 52</td></tr>
 </table></div>
-
-<p>Every mode finds every value (recall 1.00). Since 2026-12-03 the metric counts a wrong measured/derived label as a field error, not as a missed value plus an invented one; before that, these rows lowered recall and precision.</p>
 
 <h2 id="charts">At a glance</h2>
 <div class="bargrid">
-  <div class="barset"><h3>AGRI lab ratings correct</h3>
-    <div class="bar"><span>text</span><div class="track"><div class="fill low" style="width:0%"></div></div><span class="v">0.00</span></div>
-    <div class="bar"><span>image</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">1.00</span></div>
-    <div class="bar"><span>hybrid</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">1.00</span></div>
+  <div class="barset"><h3>Lab ratings correct (of 44)</h3>
+    <div class="bar"><span>text</span><div class="track"><div class="fill low" style="width:0%"></div></div><span class="v">0</span></div>
+    <div class="bar"><span>image</span><div class="track"><div class="fill" style="width:95%"></div></div><span class="v">42</span></div>
+    <div class="bar"><span>hybrid</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">44</span></div>
   </div>
-  <div class="barset"><h3>PSU fully correct</h3>
-    <div class="bar"><span>text</span><div class="track"><div class="fill" style="width:64%"></div></div><span class="v">0.64</span></div>
-    <div class="bar"><span>image</span><div class="track"><div class="fill low" style="width:43%"></div></div><span class="v">0.43</span></div>
-    <div class="bar"><span>hybrid</span><div class="track"><div class="fill" style="width:71%"></div></div><span class="v">0.71</span></div>
+  <div class="barset"><h3>Recommendations found (of 37)</h3>
+    <div class="bar"><span>text</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">37</span></div>
+    <div class="bar"><span>image</span><div class="track"><div class="fill low" style="width:89%"></div></div><span class="v">33</span></div>
+    <div class="bar"><span>hybrid</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">37</span></div>
   </div>
-  <div class="barset"><h3>Cost, AGRI + PSU (USD)</h3>
-    <div class="bar"><span>text</span><div class="track"><div class="fill" style="width:62%"></div></div><span class="v">0.013</span></div>
-    <div class="bar"><span>image</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">0.021</span></div>
-    <div class="bar"><span>hybrid</span><div class="track"><div class="fill" style="width:76%"></div></div><span class="v">0.016</span></div>
+  <div class="barset"><h3>Fully correct</h3>
+    <div class="bar"><span>text</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="v">0.96</span></div>
+    <div class="bar"><span>image</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="v">0.88</span></div>
+    <div class="bar"><span>hybrid</span><div class="track"><div class="fill" style="width:87%"></div></div><span class="v">0.87</span></div>
   </div>
-</div>
-
-<h2 id="hybrid3">Hybrid on all three reports</h2>
-<p>Full report: <a href="haiku55_hybrid/report.md">results/haiku55_hybrid/report.md</a>.</p>
-<div class="scorecard">
-  <div class="score"><div class="k">Eurofins values found</div><div class="v">63 / 63</div></div>
-  <div class="score"><div class="k">Value accuracy</div><div class="v">1.00</div></div>
-  <div class="score"><div class="k">Recommendations</div><div class="v">33 / 33</div></div>
-  <div class="score"><div class="k">Hallucinations</div><div class="v">0</div></div>
-  <div class="score"><div class="k">Eurofins lab ratings</div><div class="v"><span class="badge bad">0 (Opus read 29)</span></div></div>
-  <div class="score"><div class="k">Cost, 3 reports</div><div class="v">$0.06</div></div>
+  <div class="barset"><h3>Cost, 3 reports (USD)</h3>
+    <div class="bar"><span>text</span><div class="track"><div class="fill" style="width:89%"></div></div><span class="v">0.057</span></div>
+    <div class="bar"><span>image</span><div class="track"><div class="fill" style="width:87%"></div></div><span class="v">0.056</span></div>
+    <div class="bar"><span>hybrid</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">0.064</span></div>
+  </div>
 </div>
 
 <h2 id="reading">Reading</h2>
 <div class="findings">
-  <div class="finding"><div class="id">TEXT</div><h3>Text only cannot read the lab's ratings</h3>All three labs print ratings only as bar graphics. Text mode returned no ratings at all. It also cannot work on photos or scans. It is the cheapest and fastest mode, but it loses a field the task asks for.</div>
-  <div class="finding"><div class="id">IMAGE</div><h3>Image only reads ratings, but lost structure on Penn State</h3>It found every value but marked all 7 lab-calculated rows as <code>measured</code>, and made one pool error. Image-only is still the mode a phone photo will get, so photos need their own slice in the test set (none of the 3 reports is a photo; see <a href="../docs/design.html#testset">DESIGN</a>).</div>
-  <div class="finding"><div class="id">HYBRID</div><h3>Hybrid keeps both, for about the same cost</h3>It keeps the ratings and the text-mode accuracy. It is the v1 default; image-only is the automatic fallback when there is no text layer.</div>
-  <div class="finding"><div class="id">AGRI CU/B</div><h3>The text-layer misalignment fooled no mode</h3>Cu/B sit one row off in the text layer, yet the model paired label and value correctly even from text alone, which a plain text-layer parser could not.</div>
-  <div class="finding"><div class="id">SHARED</div><h3>All modes share the same coding errors</h3>Penn State's oxide summary values marked <code>measured</code> instead of <code>derived</code>; Eurofins' <code>Em: CCL3</code> not mapped to CaCl2. These are prompt/vocabulary issues, not reading issues.</div>
+  <div class="finding"><div class="id">TEXT</div><h3>Text only cannot read the lab's ratings</h3>All three labs print ratings only as bar graphics: 0 of 44. It cannot work on photos or scans, and it was the only mode that failed (the 7-page Eurofins output was invalid JSON twice in a row; a retry worked).</div>
+  <div class="finding"><div class="id">TEXT</div><h3>…but it classifies best</h3>It got Penn State's pools right ("Exchangeable Cations" is a table header) where both image-based modes missed them. Hybrid receives the same text, so hybrid's pool misses are a prompt issue, not a reading limit.</div>
+  <div class="finding"><div class="id">IMAGE</div><h3>Image only lost structure on Penn State</h3>3 of 5 ratings and none of the 4 recommendations. It is still the mode a phone photo will get, so photos need their own slice in the test set (see <a href="../docs/design.html#testset">DESIGN</a>).</div>
+  <div class="finding"><div class="id">HYBRID</div><h3>Hybrid is the only complete mode</h3>Every rating and every recommendation, for about the same cost. It is the v1 default; image-only is the automatic fallback when there is no text layer.</div>
+  <div class="finding"><div class="id">SHARED</div><h3>Same coding errors in every mode</h3>Eurofins' <code>Em: CCL3</code> not mapped to CaCl2 (14 rows) and Eurofins P-soil stock marked <code>derived</code>. Vocabulary/prompt issues, not reading issues. The AGRI Cu/B misalignment fooled no mode.</div>
+  <div class="finding"><div class="id">LONG</div><h3>Long reports are the reliability risk</h3>Eurofins needed a repair round in every mode and takes 211–227 s.</div>
 </div>
+
+<h2 id="prompt">Prompt v1 → v2 (hybrid)</h2>
+<p>Prompt v2 (same model and mode) adds two general rules: values the lab calculated are <code>derived</code> even when unstated, and every rated measurement gets its rating, checked row by row. Measured before AGRI and Eurofins were verified; the v1 run outputs are in git history.</p>
+<div class="tablewrap"><table>
+  <tr><th></th><th>v1</th><th>v2</th></tr>
+  <tr><td>Fully correct</td><td class="num">0.86</td><td class="num best">0.88</td></tr>
+  <tr><td>Lab ratings correct</td><td class="num worst">0.60 (Eurofins 0/29)</td><td class="num best">1.00 (Eurofins 29/29)</td></tr>
+  <tr><td>Derived values found</td><td class="num">0.48</td><td class="num best">1.00</td></tr>
+  <tr><td>Measured/derived correct</td><td class="num">0.87</td><td class="num best">0.99</td></tr>
+  <tr><td>Method accuracy</td><td class="num">0.80</td><td class="num best">0.93</td></tr>
+  <tr><td>Pool accuracy</td><td class="num best">0.98</td><td class="num worst">0.89</td></tr>
+  <tr><td>Cost, 3 reports (USD)</td><td class="num">0.060</td><td class="num best">0.043</td></tr>
+</table></div>
+<p>Rules written after seeing these reports' errors, one run each: treat the gain as optimistic. Re-running v2 hybrid gave fully correct 0.87 instead of 0.88 (run-to-run variation of one or two values).</p>
 
 <h2 id="notcompared">Not compared (budget), and how it would be done</h2>
 <ul>

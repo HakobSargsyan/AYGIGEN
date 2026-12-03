@@ -53,6 +53,8 @@ RULES
    - a per-area amount (kg/ha, lb/A) calculated from a concentration;
    - base saturation % of the CEC (from the cations and the CEC);
    - any ratio of two results (C/N, Mg/K, Ca/Mg, K/Mg ...).
+   Not derived: a result whose standard method is itself a calculation, such as
+   CEC by summation of cations; it is "measured" with that method's code.
    A derived value has method.code "calculated". derived_from = ids of the
    measurements it came from when the report makes them identifiable; otherwise
    an empty list (value_type stays "derived").

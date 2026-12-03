@@ -11,11 +11,11 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
-    "fully_correct_of_gold": 0.8843,
+    "fully_correct_of_gold": 0.8691666666666666,
     "value_accuracy": 1.0,
-    "unit_accuracy": 1.0,
+    "unit_accuracy": 0.9848333333333333,
     "pool_accuracy": 0.8896000000000001,
-    "method_accuracy": 0.9259333333333334,
+    "method_accuracy": 0.9054666666666668,
     "value_type_accuracy": 0.9946999999999999,
     "provenance_page_accuracy": 1.0,
     "rating_accuracy": 1.0,
@@ -26,9 +26,9 @@
     "rec_precision": 1.0,
     "rec_recall": 1.0,
     "review_catch_rate": 0.0,
-    "review_false_alarm_rate": 0.053,
-    "cost_usd": 0.04274,
-    "latency_s_mean": 83.967
+    "review_false_alarm_rate": 0.049466666666666666,
+    "cost_usd": 0.06441000000000001,
+    "latency_s_mean": 108.89566666666667
   },
   "per_report": {
     "agri_it": {
@@ -42,11 +42,11 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "fully_correct_of_gold": 0.9545,
+      "fully_correct_of_gold": 0.9091,
       "value_accuracy": 1.0,
-      "unit_accuracy": 1.0,
+      "unit_accuracy": 0.9545,
       "pool_accuracy": 0.9545,
-      "method_accuracy": 1.0,
+      "method_accuracy": 0.9545,
       "value_type_accuracy": 1.0,
       "provenance_page_accuracy": 1.0,
       "rating_accuracy": 1.0,
@@ -66,29 +66,31 @@
       },
       "route": "needs_review",
       "review_catch_rate": 0.0,
-      "review_false_alarm_rate": 0.1429,
+      "review_false_alarm_rate": 0.1,
       "errors": {
         "missed": [],
         "false_positives": [],
         "hallucinated": [],
         "field_errors": [
-          "m10~m12 n_total: pool"
+          "m8~m8 cec: method",
+          "m6~m6 carbonate_total: unit",
+          "m12~m12 n_total: pool"
         ],
         "advice_leakage": []
       },
-      "golden": "DRAFT (not human-verified)",
+      "golden": "verified",
       "golden_drafted_by": "claude-opus-5-5",
       "extraction": {
         "model": "claude-haiku-5-5",
         "prompt_version": "v2",
         "input_mode": "hybrid",
         "effort": "medium",
-        "created_at": "2026-12-03T16:32:06+00:00",
-        "latency_ms": 44771,
+        "created_at": "2026-12-03T17:57:15+00:00",
+        "latency_ms": 48168,
         "input_tokens": 11214,
-        "output_tokens": 12714,
+        "output_tokens": 13587,
         "repaired": false,
-        "cost_usd": 0.00748
+        "cost_usd": 0.00791
       }
     },
     "eurofins_nl": {
@@ -106,7 +108,7 @@
       "value_accuracy": 1.0,
       "unit_accuracy": 1.0,
       "pool_accuracy": 1.0,
-      "method_accuracy": 0.7778,
+      "method_accuracy": 0.7619,
       "value_type_accuracy": 0.9841,
       "provenance_page_accuracy": 1.0,
       "rating_accuracy": 1.0,
@@ -126,43 +128,43 @@
       },
       "route": "needs_review",
       "review_catch_rate": 0.0,
-      "review_false_alarm_rate": 0.0161,
+      "review_false_alarm_rate": 0.0484,
       "errors": {
         "missed": [],
         "false_positives": [],
         "hallucinated": [],
         "field_errors": [
-          "m43~m2 s: method",
-          "m44~m4 p: method",
-          "m47~m7 k: method",
-          "m51~m11 mg: method",
-          "m53~m13 na: method",
-          "m55~m15 si: method",
-          "m56~m16 fe: method",
-          "m57~m17 zn: method",
-          "m58~m18 mn: method",
-          "m59~m19 cu: method",
-          "m60~m20 co: method",
-          "m61~m21 b: method",
-          "m62~m22 mo: method",
-          "m63~m23 se: method",
-          "m45~m5 p: value_type"
+          "m2~m2 s: method",
+          "m4~m4 p: method",
+          "m7~m7 k: method",
+          "m11~m11 mg: method",
+          "m13~m13 na: method",
+          "m15~m15 si: method",
+          "m16~m16 fe: method",
+          "m17~m17 zn: method",
+          "m18~m18 mn: method",
+          "m19~m19 cu: method",
+          "m20~m20 co: method",
+          "m21~m21 b: method",
+          "m22~m22 mo: method",
+          "m23~m23 se: method",
+          "m5~m5 p: method, value_type"
         ],
         "advice_leakage": []
       },
-      "golden": "DRAFT (not human-verified)",
+      "golden": "verified",
       "golden_drafted_by": "claude-opus-5-5",
       "extraction": {
         "model": "claude-haiku-5-5",
         "prompt_version": "v2",
         "input_mode": "hybrid",
         "effort": "medium",
-        "created_at": "2026-12-03T16:33:54+00:00",
-        "latency_ms": 153489,
-        "input_tokens": 35642,
-        "output_tokens": 46040,
-        "repaired": false,
-        "cost_usd": 0.02658
+        "created_at": "2026-12-03T18:00:14+00:00",
+        "latency_ms": 226845,
+        "input_tokens": 117682,
+        "output_tokens": 72200,
+        "repaired": true,
+        "cost_usd": 0.04787
       }
     },
     "psu_us": {
@@ -206,10 +208,10 @@
         "false_positives": [],
         "hallucinated": [],
         "field_errors": [
-          "m3~m4 exchangeable_acidity: pool",
           "m4~m5 k: pool",
-          "m5~m6 mg: pool",
-          "m6~m7 ca: pool"
+          "m6~m6 mg: pool",
+          "m8~m7 ca: pool",
+          "m10~m4 exchangeable_acidity: pool"
         ],
         "advice_leakage": []
       },
@@ -220,12 +222,12 @@
         "prompt_version": "v2",
         "input_mode": "hybrid",
         "effort": "medium",
-        "created_at": "2026-12-03T16:32:14+00:00",
-        "latency_ms": 53641,
+        "created_at": "2026-12-03T17:57:18+00:00",
+        "latency_ms": 51674,
         "input_tokens": 14165,
-        "output_tokens": 14523,
+        "output_tokens": 14432,
         "repaired": false,
-        "cost_usd": 0.00868
+        "cost_usd": 0.00863
       }
     }
   },

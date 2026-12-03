@@ -7,13 +7,13 @@
   },
   "report": {
     "document_type": "soil_test_report",
-    "lab_name": "The Pennsylvania State University Agricultural Analytical Services Laboratory",
-    "lab_country": "US",
+    "lab_name": null,
+    "lab_country": null,
     "report_language": "en",
     "report_id": "S01-19627",
     "report_date": {
       "raw": "06/11/2014",
-      "iso": "2014-06-11",
+      "iso": null,
       "ambiguous": true
     },
     "sampling_date": null,
@@ -28,7 +28,7 @@
       "sampling_date": null,
       "source": {
         "page": 1,
-        "text": "06/11/2014 S01-19627 55 Centre 40 Back 40",
+        "text": "06/11/2014    S01-19627                   55                  Centre                   40                    Back 40",
         "bbox": null
       }
     }
@@ -39,7 +39,7 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "pH",
+        "raw": "Soil pH",
         "code": "ph",
         "pool": null
       },
@@ -48,7 +48,7 @@
         "code": "water_1_1",
         "source": {
           "page": 1,
-          "text": "1:1 soil:water pH",
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
           "bbox": null
         }
       },
@@ -69,7 +69,7 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "text": "7.0        70       0.0           0.3        0.8        8.0          9.1        2.8      9.2     88.0",
         "bbox": null
       },
       "normalized": {
@@ -82,7 +82,7 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "P",
+        "raw": "P lb/A",
         "code": "p",
         "pool": null
       },
@@ -91,7 +91,7 @@
         "code": "mehlich3",
         "source": {
           "page": 1,
-          "text": "2Mehlich 3 (ICP)",
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
           "bbox": null
         }
       },
@@ -103,7 +103,7 @@
       "unit": {
         "raw": "lb/A",
         "code": "lb/acre",
-        "expressed_as": null
+        "expressed_as": "P"
       },
       "value_type": "measured",
       "derived_from": [],
@@ -112,7 +112,7 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "text": "7.0        70       0.0           0.3        0.8        8.0          9.1        2.8      9.2     88.0",
         "bbox": null
       },
       "normalized": {
@@ -125,46 +125,42 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Phosphate (P2O5)",
-        "code": "p",
-        "pool": null
+        "raw": "Acidity",
+        "code": "exchangeable_acidity",
+        "pool": "exchangeable"
       },
       "method": {
-        "raw": "Mehlich 3 (ICP)",
-        "code": "mehlich3",
+        "raw": "Mehlich Buffer pH",
+        "code": "mehlich_buffer",
         "source": {
           "page": 1,
-          "text": "2Mehlich 3 (ICP)",
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
           "bbox": null
         }
       },
       "value": {
-        "raw": "160",
-        "number": 160,
+        "raw": "0.0",
+        "number": 0.0,
         "qualifier": "="
       },
       "unit": {
-        "raw": "lb/A",
-        "code": "lb/acre",
-        "expressed_as": "P2O5"
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
       },
       "value_type": "measured",
       "derived_from": [],
       "reference_range": null,
-      "lab_rating": {
-        "label_raw": "Deficient",
-        "level": "low",
-        "rating_source": "graphic"
-      },
+      "lab_rating": null,
       "flags": [],
       "source": {
         "page": 1,
-        "text": "Phosphate (P2O5) 160 lb/A",
+        "text": "7.0        70       0.0           0.3        0.8        8.0          9.1        2.8      9.2     88.0",
         "bbox": null
       },
       "normalized": {
-        "number": 69.824,
-        "unit": "lb/acre"
+        "number": 0.0,
+        "unit": "cmol(+)/kg"
       }
     },
     {
@@ -181,7 +177,7 @@
         "code": "mehlich3",
         "source": {
           "page": 1,
-          "text": "2Mehlich 3 (ICP)",
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
           "bbox": null
         }
       },
@@ -202,7 +198,7 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "text": "7.0        70       0.0           0.3        0.8        8.0          9.1        2.8      9.2     88.0",
         "bbox": null
       },
       "normalized": {
@@ -224,7 +220,7 @@
         "code": "mehlich3",
         "source": {
           "page": 1,
-          "text": "2Mehlich 3 (ICP)",
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
           "bbox": null
         }
       },
@@ -245,7 +241,7 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "text": "7.0        70       0.0           0.3        0.8        8.0          9.1        2.8      9.2     88.0",
         "bbox": null
       },
       "normalized": {
@@ -267,7 +263,7 @@
         "code": "mehlich3",
         "source": {
           "page": 1,
-          "text": "2Mehlich 3 (ICP)",
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
           "bbox": null
         }
       },
@@ -288,7 +284,7 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "text": "7.0        70       0.0           0.3        0.8        8.0          9.1        2.8      9.2     88.0",
         "bbox": null
       },
       "normalized": {
@@ -301,49 +297,6 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Acidity",
-        "code": "exchangeable_acidity",
-        "pool": null
-      },
-      "method": {
-        "raw": "Mehlich Buffer pH",
-        "code": "mehlich_buffer",
-        "source": {
-          "page": 1,
-          "text": "3Mehlich Buffer pH",
-          "bbox": null
-        }
-      },
-      "value": {
-        "raw": "0.0",
-        "number": 0.0,
-        "qualifier": "="
-      },
-      "unit": {
-        "raw": "meq/100g",
-        "code": "meq/100g",
-        "expressed_as": null
-      },
-      "value_type": "measured",
-      "derived_from": [],
-      "reference_range": null,
-      "lab_rating": null,
-      "flags": [],
-      "source": {
-        "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
-        "bbox": null
-      },
-      "normalized": {
-        "number": 0.0,
-        "unit": "cmol(+)/kg"
-      }
-    },
-    {
-      "id": "m8",
-      "sample_id": "s1",
-      "category": "chemical",
-      "analyte": {
         "raw": "CEC",
         "code": "cec",
         "pool": null
@@ -353,7 +306,7 @@
         "code": "summation_of_cations",
         "source": {
           "page": 1,
-          "text": "4Summation of Cations",
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
           "bbox": null
         }
       },
@@ -374,7 +327,7 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "text": "7.0        70       0.0           0.3        0.8        8.0          9.1        2.8      9.2     88.0",
         "bbox": null
       },
       "normalized": {
@@ -383,17 +336,17 @@
       }
     },
     {
-      "id": "m9",
+      "id": "m8",
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "K",
+        "raw": "K % saturation of CEC",
         "code": "k_saturation",
         "pool": null
       },
       "method": {
         "raw": null,
-        "code": "unknown",
+        "code": "calculated",
         "source": null
       },
       "value": {
@@ -406,14 +359,17 @@
         "code": "%",
         "expressed_as": null
       },
-      "value_type": "measured",
-      "derived_from": [],
+      "value_type": "derived",
+      "derived_from": [
+        "m4",
+        "m7"
+      ],
       "reference_range": null,
       "lab_rating": null,
       "flags": [],
       "source": {
         "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "text": "7.0        70       0.0           0.3        0.8        8.0          9.1        2.8      9.2     88.0",
         "bbox": null
       },
       "normalized": {
@@ -422,17 +378,17 @@
       }
     },
     {
-      "id": "m10",
+      "id": "m9",
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Mg",
+        "raw": "Mg % saturation of CEC",
         "code": "mg_saturation",
         "pool": null
       },
       "method": {
         "raw": null,
-        "code": "unknown",
+        "code": "calculated",
         "source": null
       },
       "value": {
@@ -445,14 +401,17 @@
         "code": "%",
         "expressed_as": null
       },
-      "value_type": "measured",
-      "derived_from": [],
+      "value_type": "derived",
+      "derived_from": [
+        "m5",
+        "m7"
+      ],
       "reference_range": null,
       "lab_rating": null,
       "flags": [],
       "source": {
         "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "text": "7.0        70       0.0           0.3        0.8        8.0          9.1        2.8      9.2     88.0",
         "bbox": null
       },
       "normalized": {
@@ -461,17 +420,17 @@
       }
     },
     {
-      "id": "m11",
+      "id": "m10",
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Ca",
+        "raw": "Ca % saturation of CEC",
         "code": "ca_saturation",
         "pool": null
       },
       "method": {
         "raw": null,
-        "code": "unknown",
+        "code": "calculated",
         "source": null
       },
       "value": {
@@ -484,19 +443,63 @@
         "code": "%",
         "expressed_as": null
       },
-      "value_type": "measured",
-      "derived_from": [],
+      "value_type": "derived",
+      "derived_from": [
+        "m6",
+        "m7"
+      ],
       "reference_range": null,
       "lab_rating": null,
       "flags": [],
       "source": {
         "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "text": "7.0        70       0.0           0.3        0.8        8.0          9.1        2.8      9.2     88.0",
         "bbox": null
       },
       "normalized": {
         "number": 88.0,
         "unit": "%"
+      }
+    },
+    {
+      "id": "m11",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Phosphate (P2O5)",
+        "code": "p",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "calculated",
+        "source": null
+      },
+      "value": {
+        "raw": "160",
+        "number": 160,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "lb/A",
+        "code": "lb/acre",
+        "expressed_as": "P2O5"
+      },
+      "value_type": "derived",
+      "derived_from": [
+        "m2"
+      ],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "Phosphate (P2O5)             160                 lb/A",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 69.824,
+        "unit": "lb/acre"
       }
     },
     {
@@ -509,13 +512,9 @@
         "pool": null
       },
       "method": {
-        "raw": "Mehlich 3 (ICP)",
-        "code": "mehlich3",
-        "source": {
-          "page": 1,
-          "text": "2Mehlich 3 (ICP)",
-          "bbox": null
-        }
+        "raw": null,
+        "code": "calculated",
+        "source": null
       },
       "value": {
         "raw": "240",
@@ -527,18 +526,16 @@
         "code": "lb/acre",
         "expressed_as": "K2O"
       },
-      "value_type": "measured",
-      "derived_from": [],
+      "value_type": "derived",
+      "derived_from": [
+        "m4"
+      ],
       "reference_range": null,
-      "lab_rating": {
-        "label_raw": "Deficient",
-        "level": "low",
-        "rating_source": "graphic"
-      },
+      "lab_rating": null,
       "flags": [],
       "source": {
         "page": 1,
-        "text": "Potash (K2O) 240 lb/A",
+        "text": "Potash    (K2O)              240                 lb/A",
         "bbox": null
       },
       "normalized": {
@@ -556,13 +553,9 @@
         "pool": null
       },
       "method": {
-        "raw": "Mehlich 3 (ICP)",
-        "code": "mehlich3",
-        "source": {
-          "page": 1,
-          "text": "2Mehlich 3 (ICP)",
-          "bbox": null
-        }
+        "raw": null,
+        "code": "calculated",
+        "source": null
       },
       "value": {
         "raw": "332",
@@ -574,18 +567,16 @@
         "code": "lb/acre",
         "expressed_as": "MgO"
       },
-      "value_type": "measured",
-      "derived_from": [],
+      "value_type": "derived",
+      "derived_from": [
+        "m5"
+      ],
       "reference_range": null,
-      "lab_rating": {
-        "label_raw": "Optimum",
-        "level": "medium",
-        "rating_source": "graphic"
-      },
+      "lab_rating": null,
       "flags": [],
       "source": {
         "page": 1,
-        "text": "Magnesium (MgO) 332 lb/A",
+        "text": "Magnesium (MgO)              332                 lb/A",
         "bbox": null
       },
       "normalized": {
@@ -598,18 +589,14 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Calcium (CaO)",
+        "raw": "Calcium   (CaO)",
         "code": "ca",
         "pool": null
       },
       "method": {
-        "raw": "Mehlich 3 (ICP)",
-        "code": "mehlich3",
-        "source": {
-          "page": 1,
-          "text": "2Mehlich 3 (ICP)",
-          "bbox": null
-        }
+        "raw": null,
+        "code": "calculated",
+        "source": null
       },
       "value": {
         "raw": "4448",
@@ -621,18 +608,16 @@
         "code": "lb/acre",
         "expressed_as": "CaO"
       },
-      "value_type": "measured",
-      "derived_from": [],
+      "value_type": "derived",
+      "derived_from": [
+        "m6"
+      ],
       "reference_range": null,
-      "lab_rating": {
-        "label_raw": "Exceeds Crop Needs",
-        "level": "high",
-        "rating_source": "graphic"
-      },
+      "lab_rating": null,
       "flags": [],
       "source": {
         "page": 1,
-        "text": "Calcium (CaO) 4448 lb/A",
+        "text": "Calcium   (CaO)              4448                lb/A",
         "bbox": null
       },
       "normalized": {
@@ -663,7 +648,7 @@
       "horizon_raw": null,
       "source": {
         "page": 1,
-        "text": "Limestone: NONE",
+        "text": "Limestone:                     NONE",
         "bbox": null
       }
     },
@@ -688,7 +673,7 @@
       "horizon_raw": null,
       "source": {
         "page": 1,
-        "text": "Magnesium (Mg): NONE",
+        "text": "Magnesium (Mg):                NONE",
         "bbox": null
       }
     },
@@ -717,7 +702,7 @@
       "horizon_raw": null,
       "source": {
         "page": 1,
-        "text": "Phosphate (P2O5): 100 lb/A",
+        "text": "Phosphate (P2O5):              100 lb/A",
         "bbox": null
       }
     },
@@ -746,7 +731,7 @@
       "horizon_raw": null,
       "source": {
         "page": 1,
-        "text": "Potash (K2O): 80 lb/A",
+        "text": "Potash (K2O):                  80 lb/A",
         "bbox": null
       }
     }
@@ -756,7 +741,7 @@
       "id": "n1",
       "sample_id": null,
       "topic": "nitrogen",
-      "text": "Nitrogen should be applied based on leaf analysis and shoot growth.  In absence of a current season's leaf analysis, shoot growth on bearing trees should be 12 to 18 inches.  Another general guideline is to apply 0.02 lb of actual N per tree per year of tree age. If following this guideline, do not exceed 0.30 lb of actual N per tree per year.",
+      "text": "Nitrogen should be applied based on leaf analysis and shoot growth. In absence of a current season's leaf analysis, shoot growth on bearing trees should be 12 to 18 inches. Another general guideline is to apply 0.02 lb of actual N per tree per year of tree age. If following this guideline, do not exceed 0.30 lb of actual N per tree per year.",
       "source": {
         "page": 1,
         "text": "Nitrogen should be applied based on leaf analysis and shoot growth.",
@@ -770,7 +755,7 @@
       "text": "If terminal growth was excessive, fruit color was inadequate or major renovative pruning was performed, a reduction in the rate of N application is in order.",
       "source": {
         "page": 1,
-        "text": "If terminal growth was excessive, fruit color was inadequate",
+        "text": "If terminal growth was excessive, fruit color was inadequate or major renovative pruning was performed,",
         "bbox": null
       }
     },
@@ -778,17 +763,17 @@
       "id": "n3",
       "sample_id": null,
       "topic": "timing",
-      "text": "TIME OF APPLICATION:  lime and fertilizer materials, except for N, may be applied anytime during the year.  Apply N four to six weeks before bloom.  Additions of manganese, zinc, or copper may be applied as dormant sprays and boron sprays may be applied during bloom or petal fall or after the fruit has been harvested but while the leaves are still active.",
+      "text": "TIME OF APPLICATION: lime and fertilizer materials, except for N, may be applied anytime during the year. Apply N four to six weeks before bloom. Additions of manganese, zinc, or copper may be applied as dormant sprays and boron sprays may be applied during bloom or petal fall or after the fruit has been harvested but while the leaves are still active.",
       "source": {
         "page": 2,
-        "text": "TIME OF APPLICATION:  lime and fertilizer materials, except for N, may be applied",
+        "text": "TIME OF APPLICATION: lime and fertilizer materials, except for N, may be applied",
         "bbox": null
       }
     },
     {
       "id": "n4",
       "sample_id": null,
-      "topic": "sampling",
+      "topic": "pre_plant_sampling",
       "text": "If soil test is for a pre plant situation, the pH should be adjusted to a minimum of 18 inches. This means it will be necessary to take a soil sample at the 8 to 12 inch depth and one at the 12 to 18 inch depth.",
       "source": {
         "page": 2,
@@ -800,18 +785,18 @@
       "id": "n5",
       "sample_id": null,
       "topic": "leaf_analysis",
-      "text": "To obtain the maximum benefit from a soil testing program in your orchard, it is best to take soil and leaf analysis from the same block during the same year.  The comparison of both results will give the best picture of nutritional status of your orchard.  Contact your local county Extension office for information on the proper method and timing of leaf analysis.",
+      "text": "To obtain the maximum benefit from a soil testing program in your orchard, it is best to take soil and leaf analysis from the same block during the same year. The comparison of both results will give the best picture of nutritional status of your orchard. Contact your local county Extension office for information on the proper method and timing of leaf analysis.",
       "source": {
         "page": 2,
-        "text": "To obtain the maximum benefit from a soil testing program in your orchard",
+        "text": "To obtain the maximum benefit from a soil testing program in your orchard, it is best to take",
         "bbox": null
       }
     },
     {
       "id": "n6",
       "sample_id": null,
-      "topic": "excess_levels",
-      "text": "Soil nutrient levels exceeding crop needs can be as bad as deficient levels.  High soil nutrient levels not only might represent an economic loss, but they may also result in crop, animal or environmental problems.  Very high P levels (above about 310 lbs P2O5/acre or 140 lbs P/acre) in the soil may lead to nutrient deficiencies, especially of iron and zinc.  If K, Mg and/or Ca levels are high, serious nutrient imbalances can occur.  When K levels are above about 5% saturation; Mg levels 15%; and Ca levels 80%, soil nutrition is beginning to get out of the optimum range.  Use best management practices to avoid increasing nutrient levels that exceed crop needs.",
+      "topic": "nutrient_excess",
+      "text": "Soil nutrient levels exceeding crop needs can be as bad as deficient levels. High soil nutrient levels not only might represent an economic loss, but they may also result in crop, animal or environmental problems. Very high P levels (above about 310 lbs P2O5/acre or 140 lbs P/acre) in the soil may lead to nutrient deficiencies, especially of iron and zinc. If K, Mg and/or Ca levels are high, serious nutrient imbalances can occur. When K levels are above about 5% saturation; Mg levels 15%; and Ca levels 80%, soil nutrition is beginning to get out of the optimum range. Use best management practices to avoid increasing nutrient levels that exceed crop needs.",
       "source": {
         "page": 2,
         "text": "Soil nutrient levels exceeding crop needs can be as bad as deficient levels.",
@@ -822,10 +807,10 @@
   "warnings": [
     {
       "code": "date_ambiguous",
-      "message": "Report date 06/11/2014 could be June 11 or November 6; no other date in the document settles the order.",
+      "message": "Report date 06/11/2014 could be 6 November or 11 June; no other date in the document settles the order.",
       "source": {
         "page": 1,
-        "text": "06/11/2014",
+        "text": "06/11/2014    S01-19627",
         "bbox": null
       }
     },
@@ -835,35 +820,22 @@
       "source": null
     },
     {
-      "code": "method_missing",
-      "message": "No extraction method is printed for the % saturation values.",
-      "source": {
-        "page": 1,
-        "text": "% Saturation of the CEC",
-        "bbox": null
-      }
-    },
-    {
-      "code": "rating_unreadable",
-      "message": "The soil pH bar on the nutrient levels chart does not map clearly to one lab rating category; no rating recorded.",
-      "source": {
-        "page": 1,
-        "text": "Soil pH 7.0",
-        "bbox": null
-      }
+      "code": "other",
+      "message": "Lab name and lab country are not printed on the report.",
+      "source": null
     }
   ],
   "extraction": {
     "model": "claude-haiku-5-5",
-    "prompt_version": "v1",
-    "input_mode": "image",
+    "prompt_version": "v2",
+    "input_mode": "text",
     "effort": "medium",
-    "created_at": "2026-12-02T16:43:44+00:00",
-    "latency_ms": 66879,
-    "input_tokens": 38249,
-    "output_tokens": 19601,
-    "repaired": true,
-    "cost_usd": 0.01363
+    "created_at": "2026-12-03T17:57:13+00:00",
+    "latency_ms": 45968,
+    "input_tokens": 8703,
+    "output_tokens": 13436,
+    "repaired": false,
+    "cost_usd": 0.00759
   },
   "review": {
     "route": "auto_ok",
