@@ -250,7 +250,7 @@ td code,th code{white-space:nowrap}
   <tr><td><code>unit_raw</code></td><td>Unit as printed. Empty if none (pH, ratios).</td></tr>
   <tr><td><code>unit_code</code></td><td>From the schema list. Use <code>pH</code> for pH, <code>ratio</code> for ratios.</td></tr>
   <tr><td><code>expressed_as</code></td><td>Chemical form, <b>only if printed</b>: <code>P2O5</code>, <code>K2O</code>, <code>P</code>, <code>CaCO3</code>…</td></tr>
-  <tr><td><code>value_type</code></td><td><code>measured</code>, or <code>derived</code> (the lab calculated it from another value it also reports).</td></tr>
+  <tr><td><code>value_type</code></td><td><code>measured</code>, or <code>derived</code> (the lab calculated it from another value it also reports), even if the report does not say so: an oxide printed in addition to a result for the same element, a per-area amount from a concentration, base saturation %, any ratio of two results. An oxide that is the only form printed is <code>measured</code>.</td></tr>
   <tr><td><code>derived_from</code></td><td>Ids of the measured rows it was calculated from, <code>;</code>-separated, if identifiable.</td></tr>
   <tr><td><code>range_raw</code>, <code>range_low</code>, <code>range_high</code></td><td>The lab's target range for this value, if printed next to it. <code>&gt; 6,4</code> → low <code>6.4</code>, high empty.</td></tr>
   <tr><td><code>rating_label</code></td><td>Text of the category the bar/marker points to, from the column header (<code>NORMALE</code>, <code>rath.low</code>, <code>Optimum</code>). <b>Read from the image.</b> Empty if no rating is shown.</td></tr>

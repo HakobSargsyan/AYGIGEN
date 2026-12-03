@@ -3,19 +3,20 @@
   "counts": {
     "pred": 36,
     "gold": 36,
-    "matched": 30,
-    "false_pos": 6,
-    "missed": 6
+    "matched": 36,
+    "false_pos": 0,
+    "missed": 0
   },
   "aggregate": {
-    "precision": 0.8333333333333334,
-    "recall": 0.8333333333333334,
-    "f1": 0.8333333333333334,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
     "fully_correct_of_gold": 0.73055,
     "value_accuracy": 1.0,
-    "unit_accuracy": 0.975,
-    "pool_accuracy": 0.925,
-    "method_accuracy": 1.0,
+    "unit_accuracy": 0.97725,
+    "pool_accuracy": 0.94155,
+    "method_accuracy": 0.8117000000000001,
+    "value_type_accuracy": 0.8117000000000001,
     "provenance_page_accuracy": 1.0,
     "rating_accuracy": 0.0,
     "range_accuracy": null,
@@ -34,18 +35,19 @@
       "counts": {
         "pred": 22,
         "gold": 22,
-        "matched": 20,
-        "false_pos": 2,
-        "missed": 2
+        "matched": 22,
+        "false_pos": 0,
+        "missed": 0
       },
-      "precision": 0.9091,
-      "recall": 0.9091,
-      "f1": 0.9091,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
       "fully_correct_of_gold": 0.8182,
       "value_accuracy": 1.0,
-      "unit_accuracy": 0.95,
-      "pool_accuracy": 0.95,
-      "method_accuracy": 1.0,
+      "unit_accuracy": 0.9545,
+      "pool_accuracy": 0.9545,
+      "method_accuracy": 0.9091,
+      "value_type_accuracy": 0.9091,
       "provenance_page_accuracy": 1.0,
       "rating_accuracy": 0.0,
       "range_accuracy": null,
@@ -66,17 +68,13 @@
       "review_catch_rate": 0.0,
       "review_false_alarm_rate": 0.0556,
       "errors": {
-        "missed": [
-          "m9 C/N 5,4 ratio (derived)",
-          "m10 Mg / K 5,4 ratio (derived)"
-        ],
-        "false_positives": [
-          "m9 C/N 5,4 ratio (measured)",
-          "m10 Mg / K (meq/meq) 5,4 ratio (measured)"
-        ],
+        "missed": [],
+        "false_positives": [],
         "hallucinated": [],
         "field_errors": [
           "m7~m7 carbonate_active: unit",
+          "m9~m9 c_n_ratio: method, value_type",
+          "m10~m10 mg_k_ratio: method, value_type",
           "m12~m12 n_total: pool"
         ],
         "advice_leakage": []
@@ -100,18 +98,19 @@
       "counts": {
         "pred": 14,
         "gold": 14,
-        "matched": 10,
-        "false_pos": 4,
-        "missed": 4
+        "matched": 14,
+        "false_pos": 0,
+        "missed": 0
       },
-      "precision": 0.7143,
-      "recall": 0.7143,
-      "f1": 0.7143,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
       "fully_correct_of_gold": 0.6429,
       "value_accuracy": 1.0,
       "unit_accuracy": 1.0,
-      "pool_accuracy": 0.9,
-      "method_accuracy": 1.0,
+      "pool_accuracy": 0.9286,
+      "method_accuracy": 0.7143,
+      "value_type_accuracy": 0.7143,
       "provenance_page_accuracy": 1.0,
       "rating_accuracy": 0.0,
       "range_accuracy": null,
@@ -132,25 +131,19 @@
       "review_catch_rate": 0.0,
       "review_false_alarm_rate": 0.0,
       "errors": {
-        "missed": [
-          "m3 Phosphate (P2O5) 160 lb/acre (derived)",
-          "m12 Potash (K2O) 240 lb/acre (derived)",
-          "m13 Magnesium (MgO) 332 lb/acre (derived)",
-          "m14 Calcium (CaO) 4448 lb/acre (derived)"
-        ],
-        "false_positives": [
-          "m11 Phosphate (P2O5) 160 lb/acre (measured)",
-          "m12 Potash (K2O) 240 lb/acre (measured)",
-          "m13 Magnesium (MgO) 332 lb/acre (measured)",
-          "m14 Calcium (CaO) 4448 lb/acre (measured)"
-        ],
+        "missed": [],
+        "false_positives": [],
         "hallucinated": [],
         "field_errors": [
-          "m3~m4 exchangeable_acidity: pool"
+          "m3~m4 exchangeable_acidity: pool",
+          "m11~m3 p: method, value_type",
+          "m12~m12 k: method, value_type",
+          "m13~m13 mg: method, value_type",
+          "m14~m14 ca: method, value_type"
         ],
         "advice_leakage": []
       },
-      "golden": "DRAFT (not human-verified)",
+      "golden": "verified",
       "golden_drafted_by": "claude-opus-5-5",
       "extraction": {
         "model": "claude-haiku-5-5",
@@ -166,5 +159,7 @@
       }
     }
   },
-  "notes": []
+  "notes": [
+    "eurofins_nl: no pipeline output"
+  ]
 }

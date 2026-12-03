@@ -61,7 +61,7 @@ A **measurement** is a value the lab reports **about this soil sample**: a numbe
 | `unit_raw` | Unit as printed. Empty if none (pH, ratios). |
 | `unit_code` | From the schema list. Use `pH` for pH, `ratio` for ratios. |
 | `expressed_as` | Chemical form, **only if printed**: `P2O5`, `K2O`, `P`, `CaCO3`… |
-| `value_type` | `measured`, or `derived` (the lab calculated it from another value it also reports). |
+| `value_type` | `measured`, or `derived` (the lab calculated it from another value it also reports), even if the report does not say so: an oxide printed in addition to a result for the same element, a per-area amount from a concentration, base saturation %, any ratio of two results. An oxide that is the only form printed is `measured`. |
 | `derived_from` | Ids of the measured rows it was calculated from, `;`-separated, if identifiable. |
 | `range_raw`, `range_low`, `range_high` | The lab's target range for this value, if printed next to it. `> 6,4` → low `6.4`, high empty. |
 | `rating_label` | Text of the category the bar/marker points to, from the column header (`NORMALE`, `rath.low`, `Optimum`). **Read from the image.** Empty if no rating is shown. |

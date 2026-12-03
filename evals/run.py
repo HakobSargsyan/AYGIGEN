@@ -30,7 +30,7 @@ from soil_extract.config import DEFAULT_EFFORT, DEFAULT_MODE, DEFAULT_MODEL, RES
 from evals.metrics import score  # noqa: E402
 
 HEADLINE = ["precision", "recall", "f1", "fully_correct_of_gold", "value_accuracy", "unit_accuracy",
-            "pool_accuracy", "method_accuracy", "provenance_page_accuracy", "rating_accuracy", "range_accuracy",
+            "pool_accuracy", "method_accuracy", "value_type_accuracy", "provenance_page_accuracy", "rating_accuracy", "range_accuracy",
             "derived_found", "hallucination_rate", "advice_leakage", "rec_precision", "rec_recall",
             "review_catch_rate", "review_false_alarm_rate"]
 

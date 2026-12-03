@@ -155,7 +155,7 @@ td.worst{background:var(--bad-bg);color:var(--bad);font-weight:600}
   </nav>
 </header>
 
-<div class="note"><b>Provisional.</b> Scored against golden labels <b>drafted by Claude Opus 5.5</b> (the golden model), not yet reviewed by a person. Eurofins (7 pages) was run in hybrid only, to stay inside the API budget.</div>
+<div class="note"><b>Provisional.</b> Scored against golden labels <b>drafted by Claude Opus 5.5</b> (the golden model); Penn State's are human-verified, AGRI's are still a draft. Eurofins (7 pages) was run in hybrid only, to stay inside the API budget.</div>
 
 <h2 id="modes">The three modes</h2>
 <div class="modes">
@@ -167,17 +167,21 @@ td.worst{background:var(--bad-bg);color:var(--bad);font-weight:600}
 <h2 id="table">Results: AGRI + Penn State</h2>
 <div class="tablewrap"><table>
   <tr><th></th><th>text</th><th>image</th><th>hybrid</th></tr>
-  <tr><td><b>AGRI</b> recall / fully correct</td><td class="num">0.91 / 0.82</td><td class="num">0.91 / 0.86</td><td class="num">0.91 / 0.86</td></tr>
+  <tr><td><b>AGRI</b> recall / fully correct</td><td class="num">1.00 / 0.82</td><td class="num">1.00 / 0.86</td><td class="num">1.00 / 0.86</td></tr>
   <tr><td><b>AGRI</b> lab ratings correct (bar graphics)</td><td class="num worst">0.00</td><td class="num best">1.00</td><td class="num best">1.00</td></tr>
   <tr><td><b>AGRI</b> Cu / B (page: 1,1 / 0,5)</td><td class="num">1,1 / 0,5</td><td class="num">1,1 / 0,5</td><td class="num">1,1 / 0,5</td></tr>
-  <tr><td><b>PSU</b> recall / precision</td><td class="num">0.71 / 0.71</td><td class="num worst">0.50 / 0.50</td><td class="num">0.71 / 0.71</td></tr>
+  <tr><td><b>PSU</b> recall / precision</td><td class="num">1.00 / 1.00</td><td class="num">1.00 / 1.00</td><td class="num">1.00 / 1.00</td></tr>
   <tr><td><b>PSU</b> fully correct</td><td class="num">0.64</td><td class="num worst">0.43</td><td class="num best">0.71</td></tr>
   <tr><td><b>PSU</b> derived values found</td><td class="num">3/7</td><td class="num worst">0/7</td><td class="num">3/7</td></tr>
+  <tr><td><b>PSU</b> lab ratings correct</td><td class="num worst">0.00</td><td class="num best">0.80</td><td class="num best">0.80</td></tr>
+  <tr><td>Measured/derived label correct (AGRI / PSU)</td><td class="num">0.91 / 0.71</td><td class="num worst">0.91 / 0.50</td><td class="num">0.91 / 0.71</td></tr>
   <tr><td>Value accuracy (matched)</td><td class="num">1.00</td><td class="num">1.00</td><td class="num">1.00</td></tr>
   <tr><td>Hallucinated values</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
   <tr><td>Cost, AGRI + PSU (USD)</td><td class="num">0.013</td><td class="num">0.021</td><td class="num">0.016</td></tr>
   <tr><td>Latency AGRI / PSU (s)</td><td class="num">38 / 46</td><td class="num">41 / 66</td><td class="num">44 / 54</td></tr>
 </table></div>
+
+<p>Every mode finds every value (recall 1.00). Since 2026-12-03 the metric counts a wrong measured/derived label as a field error, not as a missed value plus an invented one; before that, these rows lowered recall and precision.</p>
 
 <h2 id="charts">At a glance</h2>
 <div class="bargrid">
@@ -212,7 +216,7 @@ td.worst{background:var(--bad-bg);color:var(--bad);font-weight:600}
 <h2 id="reading">Reading</h2>
 <div class="findings">
   <div class="finding"><div class="id">TEXT</div><h3>Text only cannot read the lab's ratings</h3>All three labs print ratings only as bar graphics. Text mode returned no ratings at all. It also cannot work on photos or scans. It is the cheapest and fastest mode, but it loses a field the task asks for.</div>
-  <div class="finding"><div class="id">IMAGE</div><h3>Image only reads ratings, but lost structure on Penn State</h3>It missed the derived saturation % row and the oxide summary rows, and made one unit error. Image-only is still the mode a phone photo will get, so photos need their own slice in the test set (none of the 3 reports is a photo; see <a href="../docs/design.html#testset">DESIGN</a>).</div>
+  <div class="finding"><div class="id">IMAGE</div><h3>Image only reads ratings, but lost structure on Penn State</h3>It found every value but marked all 7 lab-calculated rows as <code>measured</code>, and made one pool error. Image-only is still the mode a phone photo will get, so photos need their own slice in the test set (none of the 3 reports is a photo; see <a href="../docs/design.html#testset">DESIGN</a>).</div>
   <div class="finding"><div class="id">HYBRID</div><h3>Hybrid keeps both, for about the same cost</h3>It keeps the ratings and the text-mode accuracy. It is the v1 default; image-only is the automatic fallback when there is no text layer.</div>
   <div class="finding"><div class="id">AGRI CU/B</div><h3>The text-layer misalignment fooled no mode</h3>Cu/B sit one row off in the text layer, yet the model paired label and value correctly even from text alone, which a plain text-layer parser could not.</div>
   <div class="finding"><div class="id">SHARED</div><h3>All modes share the same coding errors</h3>Penn State's oxide summary values marked <code>measured</code> instead of <code>derived</code>; Eurofins' <code>Em: CCL3</code> not mapped to CaCl2. These are prompt/vocabulary issues, not reading issues.</div>

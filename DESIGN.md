@@ -84,14 +84,14 @@ Why the person matters: the two models come from the same family and can share a
 
 ## 5. Metrics
 
-Computed by `evals/metrics.py` against the golden labels. Measurements are matched per sample on `(analyte, pool, unit, chemical form, measured/derived)`. A second pass matches "same analyte, same number", so a value found with a wrong unit counts as a unit error, not as a miss. `expressed_as` is compared by chemical form: naming the analyte's own element ("P" for phosphorus) and leaving it null both mean element form and count as equal; only an oxide (P2O5, K2O, ...) is a different form.
+Computed by `evals/metrics.py` against the golden labels. Measurements are matched per sample on `(analyte, pool, unit, chemical form, measured/derived)`. A second pass matches "same analyte, same number", so a value found with a wrong unit, pool or measured/derived label counts as a field error, not as a miss plus an invented value. `expressed_as` is compared by chemical form: naming the analyte's own element ("P" for phosphorus) and leaving it null both mean element form and count as equal; only an oxide (P2O5, K2O, ...) is a different form.
 
 | Metric | Why it matters |
 |---|---|
 | **Hallucination rate** (predicted values that match nothing and are not printed anywhere) | A wrong number can cause wrong fertilisation. The most important metric |
 | **Precision / recall** | Nothing invented, nothing missed |
-| **Fully correct** (value + unit + form + pool right) | A right number with the wrong unit is still wrong |
-| Value / unit / method / pool accuracy | Pinpoints *which* field fails |
+| **Fully correct** (value + unit + form + pool + measured/derived right) | A right number with the wrong unit is still wrong |
+| Value / unit / method / pool / measured-derived accuracy | Pinpoints *which* field fails |
 | **Advice leakage** | A recommendation stored as a measurement misinforms the grower |
 | Provenance (page) accuracy | The "link to where it came from" requirement |
 | Rating and reference-range accuracy | Fields the grower sees next to the value |
@@ -121,15 +121,16 @@ Results are reported overall and per slice (lab, language, format), never only a
 
 ## 7. Results so far (provisional)
 
-Feature model Claude Haiku 5.5 (hybrid mode, prompt v1), scored against golden labels **drafted by Claude Opus 5.5** and not yet reviewed by a person. Full report: [results/haiku55_hybrid/report.md](results/haiku55_hybrid/report.md).
+Feature model Claude Haiku 5.5 (hybrid mode, prompt v1), scored against golden labels **drafted by Claude Opus 5.5**. Penn State's labels are human-verified; Eurofins and AGRI are still drafts. Full report: [results/haiku55_hybrid/report.md](results/haiku55_hybrid/report.md).
 
 | | Eurofins (NL, 7 p.) | Penn State (US, 2 p.) | AGRI (IT, 1 p.) |
 |---|---|---|---|
-| Values found | 63/63 | 10/14 | 20/22 |
-| Fully correct (value, unit, form, pool) | 1.00 | 0.71 | 0.86 |
+| Values found | 63/63 | 14/14 | 22/22 |
+| Fully correct (value, unit, form, pool, measured/derived) | 1.00 | 0.71 | 0.86 |
+| Measured/derived correct | 1.00 | 0.71 | 0.91 |
 | Value accuracy | 1.00 | 1.00 | 1.00 (Cu/B read correctly from the image) |
-| Method accuracy | 0.78 | 1.00 | 1.00 |
-| Lab ratings matching the golden | **0 of 29** | 0 of 1 | all |
+| Method accuracy | 0.78 | 0.71 | 0.91 |
+| Lab ratings matching the golden | **0 of 29** | 4 of 5 | all |
 | Hallucinations / advice leakage | 0 / 0 | 0 / 0 | 0 / 0 |
 | Recommendations | 33/33 | 4/4 | – |
 | Cost / latency | $0.044 / 205 s | $0.009 / 55 s | $0.007 / 44 s |
@@ -138,7 +139,7 @@ Drafting the golden labels with Opus cost $1.34 for the three reports (one-time)
 
 **Errors found**
 - **Ratings on long reports:** on Eurofins, Haiku returned no lab ratings at all, while Opus read 29 rating bars. Numbers are right, but a field the grower sees is missing. This is the clearest gap between the two models.
-- Penn State's 4 oxide summary values were marked `measured` instead of `derived`; AGRI's C/N and Mg/K ratios likewise.
+- Penn State's 4 oxide summary values were marked `measured` instead of `derived`; AGRI's C/N and Mg/K ratios likewise. The numbers are right; the label (and so the method `calculated`) is wrong. Penn State also missed the pH rating.
 - Eurofins' method `Em: CCL3` was not mapped to CaCl2 (14 rows). Opus mapped it.
 
 **Known limits**

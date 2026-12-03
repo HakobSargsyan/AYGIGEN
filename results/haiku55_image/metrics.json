@@ -3,21 +3,22 @@
   "counts": {
     "pred": 36,
     "gold": 36,
-    "matched": 27,
-    "false_pos": 9,
-    "missed": 9
+    "matched": 36,
+    "false_pos": 0,
+    "missed": 0
   },
   "aggregate": {
-    "precision": 0.75,
-    "recall": 0.75,
-    "f1": 0.75,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
     "fully_correct_of_gold": 0.6461,
     "value_accuracy": 1.0,
     "unit_accuracy": 1.0,
-    "pool_accuracy": 0.90355,
-    "method_accuracy": 1.0,
+    "pool_accuracy": 0.94155,
+    "method_accuracy": 0.70455,
+    "value_type_accuracy": 0.70455,
     "provenance_page_accuracy": 1.0,
-    "rating_accuracy": 0.5,
+    "rating_accuracy": 0.9,
     "range_accuracy": null,
     "derived_found": 0.0,
     "hallucination_rate": 0.0,
@@ -34,18 +35,19 @@
       "counts": {
         "pred": 22,
         "gold": 22,
-        "matched": 20,
-        "false_pos": 2,
-        "missed": 2
+        "matched": 22,
+        "false_pos": 0,
+        "missed": 0
       },
-      "precision": 0.9091,
-      "recall": 0.9091,
-      "f1": 0.9091,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
       "fully_correct_of_gold": 0.8636,
       "value_accuracy": 1.0,
       "unit_accuracy": 1.0,
-      "pool_accuracy": 0.95,
-      "method_accuracy": 1.0,
+      "pool_accuracy": 0.9545,
+      "method_accuracy": 0.9091,
+      "value_type_accuracy": 0.9091,
       "provenance_page_accuracy": 1.0,
       "rating_accuracy": 1.0,
       "range_accuracy": null,
@@ -66,16 +68,12 @@
       "review_catch_rate": 0.0,
       "review_false_alarm_rate": 0.1579,
       "errors": {
-        "missed": [
-          "m9 C/N 5,4 ratio (derived)",
-          "m10 Mg / K 5,4 ratio (derived)"
-        ],
-        "false_positives": [
-          "m9 C/N 5,4 ratio (measured)",
-          "m10 Mg / K (meq/meq) 5,4 ratio (measured)"
-        ],
+        "missed": [],
+        "false_positives": [],
         "hallucinated": [],
         "field_errors": [
+          "m9~m9 c_n_ratio: method, value_type",
+          "m10~m10 mg_k_ratio: method, value_type",
           "m12~m12 n_total: pool"
         ],
         "advice_leakage": []
@@ -99,20 +97,21 @@
       "counts": {
         "pred": 14,
         "gold": 14,
-        "matched": 7,
-        "false_pos": 7,
-        "missed": 7
+        "matched": 14,
+        "false_pos": 0,
+        "missed": 0
       },
-      "precision": 0.5,
-      "recall": 0.5,
-      "f1": 0.5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
       "fully_correct_of_gold": 0.4286,
       "value_accuracy": 1.0,
       "unit_accuracy": 1.0,
-      "pool_accuracy": 0.8571,
-      "method_accuracy": 1.0,
+      "pool_accuracy": 0.9286,
+      "method_accuracy": 0.5,
+      "value_type_accuracy": 0.5,
       "provenance_page_accuracy": 1.0,
-      "rating_accuracy": 0.0,
+      "rating_accuracy": 0.8,
       "range_accuracy": null,
       "derived_found": 0.0,
       "hallucination_rate": 0.0,
@@ -131,31 +130,22 @@
       "review_catch_rate": 0.0,
       "review_false_alarm_rate": 0.0,
       "errors": {
-        "missed": [
-          "m3 Phosphate (P2O5) 160 lb/acre (derived)",
-          "m9 % Saturation of the CEC K 2.8 % (derived)",
-          "m10 % Saturation of the CEC Mg 9.2 % (derived)",
-          "m11 % Saturation of the CEC Ca 88.0 % (derived)",
-          "m12 Potash (K2O) 240 lb/acre (derived)",
-          "m13 Magnesium (MgO) 332 lb/acre (derived)",
-          "m14 Calcium (CaO) 4448 lb/acre (derived)"
-        ],
-        "false_positives": [
-          "m3 Phosphate (P2O5) 160 lb/acre (measured)",
-          "m9 K 2.8 % (measured)",
-          "m10 Mg 9.2 % (measured)",
-          "m11 Ca 88.0 % (measured)",
-          "m12 Potash (K2O) 240 lb/acre (measured)",
-          "m13 Magnesium (MgO) 332 lb/acre (measured)",
-          "m14 Calcium (CaO) 4448 lb/acre (measured)"
-        ],
+        "missed": [],
+        "false_positives": [],
         "hallucinated": [],
         "field_errors": [
-          "m7~m4 exchangeable_acidity: pool"
+          "m3~m3 p: method, value_type",
+          "m7~m4 exchangeable_acidity: pool",
+          "m9~m9 k_saturation: method, value_type",
+          "m10~m10 mg_saturation: method, value_type",
+          "m11~m11 ca_saturation: method, value_type",
+          "m12~m12 k: method, value_type",
+          "m13~m13 mg: method, value_type",
+          "m14~m14 ca: method, value_type"
         ],
         "advice_leakage": []
       },
-      "golden": "DRAFT (not human-verified)",
+      "golden": "verified",
       "golden_drafted_by": "claude-opus-5-5",
       "extraction": {
         "model": "claude-haiku-5-5",
@@ -171,5 +161,7 @@
       }
     }
   },
-  "notes": []
+  "notes": [
+    "eurofins_nl: no pipeline output"
+  ]
 }

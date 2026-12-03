@@ -2,15 +2,17 @@
 
 Matching (per sample, model sample ids mapped to golden by order):
   stage 1  exact key  (analyte.code, pool, unit.code, expressed_as, value_type)
-  stage 2  relaxed    (analyte.code, value_type) with the same number
-           -> the value was found, but pool / unit / expressed_as may be wrong;
-              those are counted as field errors, not as misses.
+  stage 2  relaxed    (analyte.code) with the same number
+           -> the value was found, but pool / unit / expressed_as / value_type may be wrong;
+              those are counted as field errors, not as misses. (A value marked "measured"
+              that the lab calculated is a classification error, not a missed value plus an
+              invented one.)
 Within a key, predictions and golden rows are paired by closest number.
 
 Headline numbers:
   recall            golden measurements found (either stage)
   precision         predicted measurements that match a golden one
-  fully_correct     matched AND value, unit, expressed_as, pool all right
+  fully_correct     matched AND value, unit, expressed_as, pool, value_type all right
   hallucination     predicted values that match nothing AND are not printed anywhere in the document
   advice_leakage    predicted measurement that is really a golden recommendation, or vice versa
 """
@@ -49,7 +51,7 @@ def _key1(m):
 
 
 def _key2(m):
-    return (m["analyte"]["code"], m["value_type"])
+    return (m["analyte"]["code"],)
 
 
 def _pair(preds: list, golds: list, key, need_value: bool) -> list[tuple[dict, dict]]:
@@ -114,14 +116,15 @@ def score(pred: dict, gold: dict, doc_text: str | None) -> dict:
     unit = [p["unit"]["code"] == g["unit"]["code"] and form(p) == form(g) for p, g in pairs]
     pool = [p["analyte"]["pool"] == g["analyte"]["pool"] for p, g in pairs]
     method = [p["method"]["code"] == g["method"]["code"] for p, g in pairs]
-    full = [v and u and po for v, u, po in zip(val, unit, pool)]
+    vtype = [p["value_type"] == g["value_type"] for p, g in pairs]
+    full = [v and u and po and vt for v, u, po, vt in zip(val, unit, pool, vtype)]
     pages_ok = [p["source"]["page"] in ({g["source"]["page"]} | set(g.get("_alt_pages", []))) for p, g in pairs]
     rated = [(p, g) for p, g in pairs if g.get("lab_rating")]
     rating_ok = [bool(p.get("lab_rating")) and p["lab_rating"]["level"] == g["lab_rating"]["level"] for p, g in rated]
     ranged = [(p, g) for p, g in pairs if g.get("reference_range")]
     range_ok = [bool(p.get("reference_range")) and _num_eq(p["reference_range"]["low"], g["reference_range"]["low"])
                 and _num_eq(p["reference_range"]["high"], g["reference_range"]["high"]) for p, g in ranged]
-    derived = [(p, g) for p, g in pairs if g["value_type"] == "derived"]
+    derived = [(p, g) for p, g in pairs if g["value_type"] == "derived" and p["value_type"] == "derived"]
 
     # hallucination: unmatched prediction whose value is not printed anywhere
     hay = _norm(doc_text) if doc_text else None
@@ -190,6 +193,7 @@ def score(pred: dict, gold: dict, doc_text: str | None) -> dict:
         "unit_accuracy": _ratio(sum(unit), len(pairs)),
         "pool_accuracy": _ratio(sum(pool), len(pairs)),
         "method_accuracy": _ratio(sum(method), len(pairs)),
+        "value_type_accuracy": _ratio(sum(vtype), len(pairs)),
         "provenance_page_accuracy": _ratio(sum(pages_ok), len(pairs)),
         "rating_accuracy": _ratio(sum(rating_ok), len(rated)),
         "range_accuracy": _ratio(sum(range_ok), len(ranged)),
@@ -206,8 +210,10 @@ def score(pred: dict, gold: dict, doc_text: str | None) -> dict:
             "false_positives": [f"{p['id']} {p['analyte']['raw']} {p['value']['raw']} {p['unit']['code']} ({p['value_type']})" for p in fp],
             "hallucinated": halluc,
             "field_errors": [f"{p['id']}~{g['id']} {g['analyte']['code']}: "
-                             + ", ".join(k for k, ok in (("value", v), ("unit", u), ("pool", po), ("method", me)) if not ok)
-                             for (p, g), v, u, po, me in zip(pairs, val, unit, pool, method) if not (v and u and po and me)],
+                             + ", ".join(k for k, ok in (("value", v), ("unit", u), ("pool", po), ("method", me),
+                                                         ("value_type", vt)) if not ok)
+                             for (p, g), v, u, po, me, vt in zip(pairs, val, unit, pool, method, vtype)
+                             if not (v and u and po and me and vt)],
             "advice_leakage": leak_m + leak_r,
         },
     }

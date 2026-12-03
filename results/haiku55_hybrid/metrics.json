@@ -3,21 +3,22 @@
   "counts": {
     "pred": 99,
     "gold": 99,
-    "matched": 93,
-    "false_pos": 6,
-    "missed": 6
+    "matched": 99,
+    "false_pos": 0,
+    "missed": 0
   },
   "aggregate": {
-    "precision": 0.9393939393939394,
-    "recall": 0.9393939393939394,
-    "f1": 0.9393939393939394,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
     "fully_correct_of_gold": 0.8593000000000001,
     "value_accuracy": 1.0,
     "unit_accuracy": 1.0,
-    "pool_accuracy": 0.9833333333333334,
-    "method_accuracy": 0.9259333333333334,
+    "pool_accuracy": 0.9848333333333333,
+    "method_accuracy": 0.8004000000000001,
+    "value_type_accuracy": 0.8744666666666667,
     "provenance_page_accuracy": 1.0,
-    "rating_accuracy": 0.3333333333333333,
+    "rating_accuracy": 0.6,
     "range_accuracy": 1.0,
     "derived_found": 0.47619999999999996,
     "hallucination_rate": 0.0,
@@ -34,18 +35,19 @@
       "counts": {
         "pred": 22,
         "gold": 22,
-        "matched": 20,
-        "false_pos": 2,
-        "missed": 2
+        "matched": 22,
+        "false_pos": 0,
+        "missed": 0
       },
-      "precision": 0.9091,
-      "recall": 0.9091,
-      "f1": 0.9091,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
       "fully_correct_of_gold": 0.8636,
       "value_accuracy": 1.0,
       "unit_accuracy": 1.0,
-      "pool_accuracy": 0.95,
-      "method_accuracy": 1.0,
+      "pool_accuracy": 0.9545,
+      "method_accuracy": 0.9091,
+      "value_type_accuracy": 0.9091,
       "provenance_page_accuracy": 1.0,
       "rating_accuracy": 1.0,
       "range_accuracy": null,
@@ -66,16 +68,12 @@
       "review_catch_rate": 0.0,
       "review_false_alarm_rate": 0.1579,
       "errors": {
-        "missed": [
-          "m9 C/N 5,4 ratio (derived)",
-          "m10 Mg / K 5,4 ratio (derived)"
-        ],
-        "false_positives": [
-          "m6 C/N 5,4 ratio (measured)",
-          "m7 Mg / K 5,4 ratio (measured)"
-        ],
+        "missed": [],
+        "false_positives": [],
         "hallucinated": [],
         "field_errors": [
+          "m6~m9 c_n_ratio: method, value_type",
+          "m7~m10 mg_k_ratio: method, value_type",
           "m12~m12 n_total: pool"
         ],
         "advice_leakage": []
@@ -111,6 +109,7 @@
       "unit_accuracy": 1.0,
       "pool_accuracy": 1.0,
       "method_accuracy": 0.7778,
+      "value_type_accuracy": 1.0,
       "provenance_page_accuracy": 1.0,
       "rating_accuracy": 0.0,
       "range_accuracy": 1.0,
@@ -171,20 +170,21 @@
       "counts": {
         "pred": 14,
         "gold": 14,
-        "matched": 10,
-        "false_pos": 4,
-        "missed": 4
+        "matched": 14,
+        "false_pos": 0,
+        "missed": 0
       },
-      "precision": 0.7143,
-      "recall": 0.7143,
-      "f1": 0.7143,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
       "fully_correct_of_gold": 0.7143,
       "value_accuracy": 1.0,
       "unit_accuracy": 1.0,
       "pool_accuracy": 1.0,
-      "method_accuracy": 1.0,
+      "method_accuracy": 0.7143,
+      "value_type_accuracy": 0.7143,
       "provenance_page_accuracy": 1.0,
-      "rating_accuracy": 0.0,
+      "rating_accuracy": 0.8,
       "range_accuracy": null,
       "derived_found": 0.4286,
       "hallucination_rate": 0.0,
@@ -203,23 +203,18 @@
       "review_catch_rate": 0.0,
       "review_false_alarm_rate": 0.0,
       "errors": {
-        "missed": [
-          "m3 Phosphate (P2O5) 160 lb/acre (derived)",
-          "m12 Potash (K2O) 240 lb/acre (derived)",
-          "m13 Magnesium (MgO) 332 lb/acre (derived)",
-          "m14 Calcium (CaO) 4448 lb/acre (derived)"
-        ],
-        "false_positives": [
-          "m11 Phosphate (P2O5) 160 lb/acre (measured)",
-          "m12 Potash (K2O) 240 lb/acre (measured)",
-          "m13 Magnesium (MgO) 332 lb/acre (measured)",
-          "m14 Calcium (CaO) 4448 lb/acre (measured)"
-        ],
+        "missed": [],
+        "false_positives": [],
         "hallucinated": [],
-        "field_errors": [],
+        "field_errors": [
+          "m11~m3 p: method, value_type",
+          "m12~m12 k: method, value_type",
+          "m13~m13 mg: method, value_type",
+          "m14~m14 ca: method, value_type"
+        ],
         "advice_leakage": []
       },
-      "golden": "DRAFT (not human-verified)",
+      "golden": "verified",
       "golden_drafted_by": "claude-opus-5-5",
       "extraction": {
         "model": "claude-haiku-5-5",

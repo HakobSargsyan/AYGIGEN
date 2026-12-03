@@ -1,5 +1,5 @@
 id,sample_id,page,basis,nutrient_raw,nutrient_code,amount_raw,number,qualifier,unit_raw,unit_code,expressed_as,crop,cultivar,horizon_raw,source_text,verified,note
-r1,s1,1,crop,Limestone,lime,NONE,0,=,,,,Apples-Maintain,,,Limestone: NONE,,
-r2,s1,1,crop,Magnesium (Mg),mg,NONE,0,=,,,,Apples-Maintain,,,Magnesium (Mg): NONE,,
-r3,s1,1,crop,Phosphate (P2O5),p,100,100,=,lb/A,lb/acre,P2O5,Apples-Maintain,,,Phosphate (P2O5): 100 lb/A,,
-r4,s1,1,crop,Potash (K2O),k,80,80,=,lb/A,lb/acre,K2O,Apples-Maintain,,,Potash (K2O): 80 lb/A,,
+r1,s1,1,crop,Limestone,lime,NONE,0,=,,,,Apples-Maintain,,,Limestone: NONE,y,
+r2,s1,1,crop,Magnesium (Mg),mg,NONE,0,=,,,,Apples-Maintain,,,Magnesium (Mg): NONE,y,
+r3,s1,1,crop,Phosphate (P2O5),p,100,100,=,lb/A,lb/acre,P2O5,Apples-Maintain,,,Phosphate (P2O5): 100 lb/A,y,
+r4,s1,1,crop,Potash (K2O),k,80,80,=,lb/A,lb/acre,K2O,Apples-Maintain,,,Potash (K2O): 80 lb/A,y,

@@ -13,7 +13,7 @@ import json
 
 from .config import SCHEMA_PATH
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 
 SYSTEM_PROMPT = """\
 You extract soil lab test reports into structured JSON. Your output is a set of
@@ -44,11 +44,18 @@ RULES
    Cite the most detailed occurrence (the one with method/unit); take the
    reference range and the lab rating from wherever they are printed.
 2. A different unit or chemical form is a different measurement. "P2O5 160 lb/A"
-   and "P 70 lb/A" are two measurements. When the lab calculated one from the
-   other (oxide from element, per-hectare from mg/kg, saturation % from cations
-   and CEC, ratios), the calculated one has value_type "derived",
-   method.code "calculated" and derived_from = ids of the measurements it came
-   from. Only link when the report shows or states the relationship.
+   and "P 70 lb/A" are two measurements.
+   value_type says HOW the number was obtained. It is "derived" when the lab
+   calculated it from other results, even if the report does not say so. Derived:
+   - an oxide form (P2O5, K2O, MgO, CaO, Na2O, SO3) reported IN ADDITION to a
+     result for the same element (in any unit, e.g. Mehlich-3 K in meq/100g and
+     K2O in lb/A). If the oxide is the only form printed, it is "measured";
+   - a per-area amount (kg/ha, lb/A) calculated from a concentration;
+   - base saturation % of the CEC (from the cations and the CEC);
+   - any ratio of two results (C/N, Mg/K, Ca/Mg, K/Mg ...).
+   A derived value has method.code "calculated". derived_from = ids of the
+   measurements it came from when the report makes them identifiable; otherwise
+   an empty list (value_type stays "derived").
 3. An empty cell is not a value. Do not output 0 or null rows for tests that
    were not run.
 4. Numbers inside advice prose ("above about 310 lbs P2O5/acre") are not
@@ -86,6 +93,9 @@ FIELDS
   medium, high, very_high (a 3-level scale maps to low/medium/high).
   rating_source "graphic" for a bar or symbol, "text" for a printed word next
   to the value. Never invent a rating from the reference range.
+  Give a lab_rating to EVERY measurement the lab rates, on every page: pH too,
+  and long multi-page reports are no exception. Before replying, go through each
+  rating graphic row by row and check that its measurement has the rating.
 - flags: "indicative" (lab marks the value as indicative/approximate),
   "accredited" (lab marks the method as accredited, e.g. a Q mark),
   "illegible" (you cannot read it reliably: give your best reading and flag it),
