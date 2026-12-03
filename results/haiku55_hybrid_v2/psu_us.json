@@ -39,7 +39,7 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
-        "raw": "Soil pH",
+        "raw": "pH",
         "code": "ph",
         "pool": null
       },
@@ -73,7 +73,7 @@
       "flags": [],
       "source": {
         "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "text": "Soil pH 7.0",
         "bbox": null
       },
       "normalized": {
@@ -129,6 +129,347 @@
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
+        "raw": "Acidity",
+        "code": "exchangeable_acidity",
+        "pool": null
+      },
+      "method": {
+        "raw": "Mehlich Buffer pH",
+        "code": "mehlich_buffer",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "0.0",
+        "number": 0.0,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 0.0,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m4",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "K",
+        "code": "k",
+        "pool": null
+      },
+      "method": {
+        "raw": "Mehlich 3 (ICP)",
+        "code": "mehlich3",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "0.3",
+        "number": 0.3,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 0.3,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m5",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Mg",
+        "code": "mg",
+        "pool": null
+      },
+      "method": {
+        "raw": "Mehlich 3 (ICP)",
+        "code": "mehlich3",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "0.8",
+        "number": 0.8,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 0.8,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m6",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Ca",
+        "code": "ca",
+        "pool": null
+      },
+      "method": {
+        "raw": "Mehlich 3 (ICP)",
+        "code": "mehlich3",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "8.0",
+        "number": 8.0,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 8.0,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m7",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "CEC",
+        "code": "cec",
+        "pool": null
+      },
+      "method": {
+        "raw": "Summation of Cations",
+        "code": "summation_of_cations",
+        "source": {
+          "page": 1,
+          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
+          "bbox": null
+        }
+      },
+      "value": {
+        "raw": "9.1",
+        "number": 9.1,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "meq/100g",
+        "code": "meq/100g",
+        "expressed_as": null
+      },
+      "value_type": "measured",
+      "derived_from": [],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 9.1,
+        "unit": "cmol(+)/kg"
+      }
+    },
+    {
+      "id": "m8",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "K % saturation of CEC",
+        "code": "k_saturation",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "calculated",
+        "source": null
+      },
+      "value": {
+        "raw": "2.8",
+        "number": 2.8,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "%",
+        "code": "%",
+        "expressed_as": null
+      },
+      "value_type": "derived",
+      "derived_from": [
+        "m4",
+        "m7"
+      ],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 2.8,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "m9",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Mg % saturation of CEC",
+        "code": "mg_saturation",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "calculated",
+        "source": null
+      },
+      "value": {
+        "raw": "9.2",
+        "number": 9.2,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "%",
+        "code": "%",
+        "expressed_as": null
+      },
+      "value_type": "derived",
+      "derived_from": [
+        "m5",
+        "m7"
+      ],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 9.2,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "m10",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
+        "raw": "Ca % saturation of CEC",
+        "code": "ca_saturation",
+        "pool": null
+      },
+      "method": {
+        "raw": null,
+        "code": "calculated",
+        "source": null
+      },
+      "value": {
+        "raw": "88.0",
+        "number": 88.0,
+        "qualifier": "="
+      },
+      "unit": {
+        "raw": "%",
+        "code": "%",
+        "expressed_as": null
+      },
+      "value_type": "derived",
+      "derived_from": [
+        "m6",
+        "m7"
+      ],
+      "reference_range": null,
+      "lab_rating": null,
+      "flags": [],
+      "source": {
+        "page": 1,
+        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
+        "bbox": null
+      },
+      "normalized": {
+        "number": 88.0,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "m11",
+      "sample_id": "s1",
+      "category": "chemical",
+      "analyte": {
         "raw": "Phosphate (P2O5)",
         "code": "p",
         "pool": null
@@ -170,93 +511,7 @@
       }
     },
     {
-      "id": "m4",
-      "sample_id": "s1",
-      "category": "chemical",
-      "analyte": {
-        "raw": "Acidity",
-        "code": "exchangeable_acidity",
-        "pool": "exchangeable"
-      },
-      "method": {
-        "raw": "Mehlich Buffer pH",
-        "code": "mehlich_buffer",
-        "source": {
-          "page": 1,
-          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
-          "bbox": null
-        }
-      },
-      "value": {
-        "raw": "0.0",
-        "number": 0.0,
-        "qualifier": "="
-      },
-      "unit": {
-        "raw": "meq/100g",
-        "code": "meq/100g",
-        "expressed_as": null
-      },
-      "value_type": "measured",
-      "derived_from": [],
-      "reference_range": null,
-      "lab_rating": null,
-      "flags": [],
-      "source": {
-        "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
-        "bbox": null
-      },
-      "normalized": {
-        "number": 0.0,
-        "unit": "cmol(+)/kg"
-      }
-    },
-    {
-      "id": "m5",
-      "sample_id": "s1",
-      "category": "chemical",
-      "analyte": {
-        "raw": "K",
-        "code": "k",
-        "pool": "exchangeable"
-      },
-      "method": {
-        "raw": "Mehlich 3 (ICP)",
-        "code": "mehlich3",
-        "source": {
-          "page": 1,
-          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
-          "bbox": null
-        }
-      },
-      "value": {
-        "raw": "0.3",
-        "number": 0.3,
-        "qualifier": "="
-      },
-      "unit": {
-        "raw": "meq/100g",
-        "code": "meq/100g",
-        "expressed_as": null
-      },
-      "value_type": "measured",
-      "derived_from": [],
-      "reference_range": null,
-      "lab_rating": null,
-      "flags": [],
-      "source": {
-        "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
-        "bbox": null
-      },
-      "normalized": {
-        "number": 0.3,
-        "unit": "cmol(+)/kg"
-      }
-    },
-    {
-      "id": "m6",
+      "id": "m12",
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
@@ -281,7 +536,7 @@
       },
       "value_type": "derived",
       "derived_from": [
-        "m5"
+        "m4"
       ],
       "reference_range": null,
       "lab_rating": {
@@ -301,50 +556,7 @@
       }
     },
     {
-      "id": "m7",
-      "sample_id": "s1",
-      "category": "chemical",
-      "analyte": {
-        "raw": "Mg",
-        "code": "mg",
-        "pool": "exchangeable"
-      },
-      "method": {
-        "raw": "Mehlich 3 (ICP)",
-        "code": "mehlich3",
-        "source": {
-          "page": 1,
-          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
-          "bbox": null
-        }
-      },
-      "value": {
-        "raw": "0.8",
-        "number": 0.8,
-        "qualifier": "="
-      },
-      "unit": {
-        "raw": "meq/100g",
-        "code": "meq/100g",
-        "expressed_as": null
-      },
-      "value_type": "measured",
-      "derived_from": [],
-      "reference_range": null,
-      "lab_rating": null,
-      "flags": [],
-      "source": {
-        "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
-        "bbox": null
-      },
-      "normalized": {
-        "number": 0.8,
-        "unit": "cmol(+)/kg"
-      }
-    },
-    {
-      "id": "m8",
+      "id": "m13",
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
@@ -369,7 +581,7 @@
       },
       "value_type": "derived",
       "derived_from": [
-        "m7"
+        "m5"
       ],
       "reference_range": null,
       "lab_rating": {
@@ -389,50 +601,7 @@
       }
     },
     {
-      "id": "m9",
-      "sample_id": "s1",
-      "category": "chemical",
-      "analyte": {
-        "raw": "Ca",
-        "code": "ca",
-        "pool": "exchangeable"
-      },
-      "method": {
-        "raw": "Mehlich 3 (ICP)",
-        "code": "mehlich3",
-        "source": {
-          "page": 1,
-          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
-          "bbox": null
-        }
-      },
-      "value": {
-        "raw": "8.0",
-        "number": 8.0,
-        "qualifier": "="
-      },
-      "unit": {
-        "raw": "meq/100g",
-        "code": "meq/100g",
-        "expressed_as": null
-      },
-      "value_type": "measured",
-      "derived_from": [],
-      "reference_range": null,
-      "lab_rating": null,
-      "flags": [],
-      "source": {
-        "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
-        "bbox": null
-      },
-      "normalized": {
-        "number": 8.0,
-        "unit": "cmol(+)/kg"
-      }
-    },
-    {
-      "id": "m10",
+      "id": "m14",
       "sample_id": "s1",
       "category": "chemical",
       "analyte": {
@@ -457,7 +626,7 @@
       },
       "value_type": "derived",
       "derived_from": [
-        "m9"
+        "m6"
       ],
       "reference_range": null,
       "lab_rating": {
@@ -474,180 +643,6 @@
       "normalized": {
         "number": 3178.9856,
         "unit": "lb/acre"
-      }
-    },
-    {
-      "id": "m11",
-      "sample_id": "s1",
-      "category": "chemical",
-      "analyte": {
-        "raw": "CEC",
-        "code": "cec",
-        "pool": null
-      },
-      "method": {
-        "raw": "Summation of Cations",
-        "code": "calculated",
-        "source": {
-          "page": 1,
-          "text": "Test Methods: 1:1 soil:water pH, Mehlich 3 (ICP), Mehlich Buffer pH, Summation of Cations",
-          "bbox": null
-        }
-      },
-      "value": {
-        "raw": "9.1",
-        "number": 9.1,
-        "qualifier": "="
-      },
-      "unit": {
-        "raw": "meq/100g",
-        "code": "meq/100g",
-        "expressed_as": null
-      },
-      "value_type": "derived",
-      "derived_from": [
-        "m4",
-        "m5",
-        "m7",
-        "m9"
-      ],
-      "reference_range": null,
-      "lab_rating": null,
-      "flags": [],
-      "source": {
-        "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
-        "bbox": null
-      },
-      "normalized": {
-        "number": 9.1,
-        "unit": "cmol(+)/kg"
-      }
-    },
-    {
-      "id": "m12",
-      "sample_id": "s1",
-      "category": "chemical",
-      "analyte": {
-        "raw": "K (% saturation of the CEC)",
-        "code": "k_saturation",
-        "pool": null
-      },
-      "method": {
-        "raw": null,
-        "code": "calculated",
-        "source": null
-      },
-      "value": {
-        "raw": "2.8",
-        "number": 2.8,
-        "qualifier": "="
-      },
-      "unit": {
-        "raw": "%",
-        "code": "%",
-        "expressed_as": null
-      },
-      "value_type": "derived",
-      "derived_from": [
-        "m5",
-        "m11"
-      ],
-      "reference_range": null,
-      "lab_rating": null,
-      "flags": [],
-      "source": {
-        "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
-        "bbox": null
-      },
-      "normalized": {
-        "number": 2.8,
-        "unit": "%"
-      }
-    },
-    {
-      "id": "m13",
-      "sample_id": "s1",
-      "category": "chemical",
-      "analyte": {
-        "raw": "Mg (% saturation of the CEC)",
-        "code": "mg_saturation",
-        "pool": null
-      },
-      "method": {
-        "raw": null,
-        "code": "calculated",
-        "source": null
-      },
-      "value": {
-        "raw": "9.2",
-        "number": 9.2,
-        "qualifier": "="
-      },
-      "unit": {
-        "raw": "%",
-        "code": "%",
-        "expressed_as": null
-      },
-      "value_type": "derived",
-      "derived_from": [
-        "m7",
-        "m11"
-      ],
-      "reference_range": null,
-      "lab_rating": null,
-      "flags": [],
-      "source": {
-        "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
-        "bbox": null
-      },
-      "normalized": {
-        "number": 9.2,
-        "unit": "%"
-      }
-    },
-    {
-      "id": "m14",
-      "sample_id": "s1",
-      "category": "chemical",
-      "analyte": {
-        "raw": "Ca (% saturation of the CEC)",
-        "code": "ca_saturation",
-        "pool": null
-      },
-      "method": {
-        "raw": null,
-        "code": "calculated",
-        "source": null
-      },
-      "value": {
-        "raw": "88.0",
-        "number": 88.0,
-        "qualifier": "="
-      },
-      "unit": {
-        "raw": "%",
-        "code": "%",
-        "expressed_as": null
-      },
-      "value_type": "derived",
-      "derived_from": [
-        "m9",
-        "m11"
-      ],
-      "reference_range": null,
-      "lab_rating": null,
-      "flags": [],
-      "source": {
-        "page": 1,
-        "text": "7.0 70 0.0 0.3 0.8 8.0 9.1 2.8 9.2 88.0",
-        "bbox": null
-      },
-      "normalized": {
-        "number": 88.0,
-        "unit": "%"
       }
     }
   ],
@@ -766,7 +761,7 @@
       "id": "n1",
       "sample_id": null,
       "topic": "nitrogen",
-      "text": "Nitrogen should be applied based on leaf analysis and shoot growth.  In absence of a current season's leaf analysis, shoot growth on bearing trees should be 12 to 18 inches.  Another general guideline is to apply 0.02 lb of actual N per tree per year of tree age.  If following this guideline, do not exceed 0.30 lb of actual N per tree per year.",
+      "text": "Nitrogen should be applied based on leaf analysis and shoot growth. In absence of a current season's leaf analysis, shoot growth on bearing trees should be 12 to 18 inches. Another general guideline is to apply 0.02 lb of actual N per tree per year of tree age. If following this guideline, do not exceed 0.30 lb of actual N per tree per year.",
       "source": {
         "page": 1,
         "text": "Nitrogen should be applied based on leaf analysis and shoot growth.",
@@ -780,7 +775,7 @@
       "text": "If terminal growth was excessive, fruit color was inadequate or major renovative pruning was performed, a reduction in the rate of N application is in order.",
       "source": {
         "page": 1,
-        "text": "If terminal growth was excessive, fruit color was inadequate or major renovative pruning was performed",
+        "text": "If terminal growth was excessive, fruit color was inadequate or major renovative pruning was performed,",
         "bbox": null
       }
     },
@@ -788,7 +783,7 @@
       "id": "n3",
       "sample_id": null,
       "topic": "timing",
-      "text": "TIME OF APPLICATION:  lime and fertilizer materials, except for N, may be applied anytime during the year.  Apply N four to six weeks before bloom.  Additions of manganese, zinc, or copper may be applied as dormant sprays and boron sprays may be applied during bloom or petal fall or after the fruit has been harvested but while the leaves are still active.",
+      "text": "TIME OF APPLICATION: lime and fertilizer materials, except for N, may be applied anytime during the year. Apply N four to six weeks before bloom. Additions of manganese, zinc, or copper may be applied as dormant sprays and boron sprays may be applied during bloom or petal fall or after the fruit has been harvested but while the leaves are still active.",
       "source": {
         "page": 2,
         "text": "TIME OF APPLICATION: lime and fertilizer materials, except for N, may be applied",
@@ -798,7 +793,7 @@
     {
       "id": "n4",
       "sample_id": null,
-      "topic": "pre-plant sampling",
+      "topic": "pre-plant pH",
       "text": "If soil test is for a pre plant situation, the pH should be adjusted to a minimum of 18 inches. This means it will be necessary to take a soil sample at the 8 to 12 inch depth and one at the 12 to 18 inch depth.",
       "source": {
         "page": 2,
@@ -813,7 +808,7 @@
       "text": "To obtain the maximum benefit from a soil testing program in your orchard, it is best to take soil and leaf analysis from the same block during the same year. The comparison of both results will give the best picture of nutritional status of your orchard. Contact your local county Extension office for information on the proper method and timing of leaf analysis.",
       "source": {
         "page": 2,
-        "text": "To obtain the maximum benefit from a soil testing program in your orchard",
+        "text": "To obtain the maximum benefit from a soil testing program in your orchard,",
         "bbox": null
       }
     },
@@ -832,31 +827,26 @@
   "warnings": [
     {
       "code": "date_ambiguous",
-      "message": "Report date 06/11/2014 could be 11 June or 6 November 2014; no other date in the report settles the order.",
+      "message": "Report date 06/11/2014 could be 6 November or 11 June; no other date in the document settles the order.",
       "source": {
         "page": 1,
-        "text": "06/11/2014 S01-19627 55 Centre 40 Back 40",
+        "text": "06/11/2014",
         "bbox": null
       }
     },
     {
       "code": "depth_missing",
-      "message": "No sampling depth is printed for this sample.",
-      "source": null
-    },
-    {
-      "code": "other",
-      "message": "Sampling date is not printed; only the report date is shown.",
-      "source": null
-    },
-    {
-      "code": "other",
-      "message": "Soil pH rating is read from a bar that extends from the deficient band past the optimum band into the Exceeds Crop Needs column; the rating is a graphic reading.",
+      "message": "No sampling depth is printed for sample S01-19627.",
       "source": {
         "page": 1,
-        "text": "Soil pH 7.0",
+        "text": "Back 40",
         "bbox": null
       }
+    },
+    {
+      "code": "other",
+      "message": "No sampling date or received date is printed on the report.",
+      "source": null
     }
   ],
   "extraction": {
@@ -864,12 +854,12 @@
     "prompt_version": "v2",
     "input_mode": "hybrid",
     "effort": "medium",
-    "created_at": "2026-12-03T16:25:14+00:00",
-    "latency_ms": 49260,
-    "input_tokens": 14117,
-    "output_tokens": 13630,
+    "created_at": "2026-12-03T16:32:14+00:00",
+    "latency_ms": 53641,
+    "input_tokens": 14165,
+    "output_tokens": 14523,
     "repaired": false,
-    "cost_usd": 0.00823
+    "cost_usd": 0.00868
   },
   "review": {
     "route": "auto_ok",
