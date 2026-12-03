@@ -39,10 +39,18 @@ class LLMResult:
     cost_usd: float | None
     stop_reason: str
     repaired: bool = False           # True if the first reply was invalid and a repair round ran
+    input_mode: str = ""             # mode actually used (hybrid/text fall back to image without a text layer)
 
 
 def _b64(path) -> str:
     return base64.standard_b64encode(path.read_bytes()).decode("ascii")
+
+
+def effective_mode(doc: Document, mode: str) -> str:
+    """The mode the model really gets: scans and photos have no text layer, so text/hybrid become image."""
+    if mode in ("text", "hybrid") and not doc.has_text_layer:
+        return "image"
+    return mode
 
 
 def build_content(doc: Document, mode: str) -> list[dict]:
@@ -53,8 +61,7 @@ def build_content(doc: Document, mode: str) -> list[dict]:
     hybrid - each page image followed by its text layer (image decides, text helps read digits)
     pdf    - the native PDF as a document block (the API renders pages + text itself)
     """
-    if mode in ("text", "hybrid") and not doc.has_text_layer:
-        mode = "image"          # scans and photos have no text layer
+    mode = effective_mode(doc, mode)
     blocks: list[dict] = []
     if mode == "pdf":
         if doc.path.suffix.lower() != ".pdf":
@@ -146,4 +153,4 @@ def extract(doc: Document, mode: str, model: str, effort: str | None, fallback: 
     out_tok = sum(u.output_tokens or 0 for u in usage)
     return LLMResult(data=data, model=msg.model, latency_ms=latency_ms, input_tokens=in_tok,
                      output_tokens=out_tok, cost_usd=cost_usd(msg.model, in_tok, out_tok),
-                     stop_reason=msg.stop_reason, repaired=repaired)
+                     stop_reason=msg.stop_reason, repaired=repaired, input_mode=effective_mode(doc, mode))

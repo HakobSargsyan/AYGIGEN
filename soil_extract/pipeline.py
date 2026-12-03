@@ -30,7 +30,7 @@ def run(path: str | Path, mode: str = DEFAULT_MODE, model: str = DEFAULT_MODEL,
     doc = assemble(res.data, src)
     review, _ = run_checks(doc, src)
     doc["extraction"] = {
-        "model": res.model, "prompt_version": PROMPT_VERSION, "input_mode": mode, "effort": effort,
+        "model": res.model, "prompt_version": PROMPT_VERSION, "input_mode": res.input_mode or mode, "effort": effort,
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "latency_ms": res.latency_ms, "input_tokens": res.input_tokens, "output_tokens": res.output_tokens, "repaired": res.repaired,
         **({"cost_usd": res.cost_usd} if res.cost_usd is not None else {}),

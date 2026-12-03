@@ -207,3 +207,9 @@ This file records which AI tools I used on the AygiGen soil-report exercise, wha
 - **My request:** an HTML version of the annotation guideline, like the other docs.
 - **What Claude did:** wrote `docs/annotation_guideline.html` from `docs/annotation_guideline.md` (same content, same style as `schema.html`, light and dark mode), and linked it from README.md and DESIGN.md. Checked that it renders and has no horizontal scroll.
 - **Follow-up (my decision):** fixed the four outdated lines: PLAN.md §8 now says the golden check is pending; the AI_WORKFLOW.md summary and docs/schema.md now describe Opus drafts plus human review instead of a parser or hand-made labels.
+
+### 2026-12-03 — Session 8 (cont.): Phase 2 walkthrough, and the recorded input mode
+
+- **My request:** walk through Phase 2 (golden labels) and the `tools/` scripts line by line in Armenian; asked where the Claude call is, and what `hybrid` does when there is no image or no text.
+- **What Claude explained:** `make_golden.py` has no prompt of its own; it calls the same `soil_extract` pipeline and prompt as the feature, only with the golden model. `hybrid` always has page images (rendered from the PDF); when a scan or photo has no text layer, it falls back to `image`.
+- **Bug found and fixed:** after that fallback, `extraction.input_mode` still said `hybrid` (the requested mode, not the one used). `llm.extract` now returns the effective mode and the pipeline records it. Tested without API calls using a fake client: digital PDF + hybrid → `hybrid`; photo + hybrid or text → `image`. The three existing runs are digital PDFs, so their recorded mode was already right.
