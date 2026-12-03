@@ -141,7 +141,7 @@ file ─► ingest ─► Claude call ─► normalise ─► checks ─► rout
 | Path | What |
 |---|---|
 | [`DESIGN.md`](DESIGN.md) · [html](docs/design.html) | **Design doc**: scope, schema, methods, test set, metrics, thresholds, integration, regression, monitoring |
-| [`results/`](results/) | Run outputs and metrics: [`haiku55_hybrid/report.md`](results/haiku55_hybrid/report.md), [mode comparison](results/comparison.md) |
+| [`results/`](results/) | Run outputs and metrics: [`haiku55_hybrid/report.md`](results/haiku55_hybrid/report.md), [mode comparison](results/comparison.md) · [html](results/comparison.html) |
 | [`PLAN.md`](PLAN.md) | Working plan by phase (in Armenian) |
 | [`AI_WORKFLOW.md`](AI_WORKFLOW.md) | AI tools used and how, logged step by step |
 | [`docs/report_survey.md`](docs/report_survey.md) · [html](docs/report_survey.html) | How the 3 example reports differ, and what that means for the schema |

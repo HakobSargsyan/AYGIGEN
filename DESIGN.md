@@ -57,7 +57,7 @@ file ─► ingest ─► Claude call ─► normalise ─► checks ─► rout
 
 **Grounding check (the hallucination detector).** After whitespace normalisation, `source.text` must appear on the cited page and `value.raw` must appear inside it. A snippet that is not verbatim, but whose words and value are all on the page (AGRI's misaligned text layer), is a weak match and goes to review instead of being rejected. Scans and photos have no text layer, so grounding needs an OCR step there. That is not built in v1; those documents are reported as "grounding not checked".
 
-**Input modes compared** ([results/comparison.md](results/comparison.md)). On the same model and prompt:
+**Input modes compared** ([results/comparison.md](results/comparison.md) · [html](results/comparison.html)). On the same model and prompt:
 - `text` cannot see any rating, because every lab prints ratings as bars.
 - `image` reads ratings but lost more structure on Penn State.
 - `hybrid` (each page image + its text layer) kept both, at about the same cost.

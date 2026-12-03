@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input-Mode Comparison</title>
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee7; --text:#1d1f1c; --muted:#5f645c;
+  --border:#dddad0; --accent:#2f6b3a; --accent-soft:#e3efe3;
+  --ok:#2f6b3a; --ok-bg:#e3efe3; --warn:#8a5a00; --warn-bg:#fbefd6; --bad:#9b2c2c; --bad-bg:#f8e1e1;
+  --info:#2b5a8a; --info-bg:#e2ecf6; --code-bg:#efede6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141613; --surface:#1c1f1b; --surface-2:#242822; --text:#e8eae4; --muted:#a3a99e;
+    --border:#33382f; --accent:#7fc08a; --accent-soft:#223326;
+    --ok:#7fc08a; --ok-bg:#1f3323; --warn:#e8b65a; --warn-bg:#3a2e16; --bad:#f08f8f; --bad-bg:#3d2020;
+    --info:#86b4e3; --info-bg:#1d2b3a; --code-bg:#262a24;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141613; --surface:#1c1f1b; --surface-2:#242822; --text:#e8eae4; --muted:#a3a99e;
+  --border:#33382f; --accent:#7fc08a; --accent-soft:#223326;
+  --ok:#7fc08a; --ok-bg:#1f3323; --warn:#e8b65a; --warn-bg:#3a2e16; --bad:#f08f8f; --bad-bg:#3d2020;
+  --info:#86b4e3; --info-bg:#1d2b3a; --code-bg:#262a24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 80px}
+header{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:28px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:20px;margin:44px 0 14px;padding-top:8px;border-top:1px solid var(--border)}
+h3{font-size:16px;margin:26px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+nav.toc a{font-size:13px;color:var(--accent);text-decoration:none;padding:3px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
+nav.toc a:hover{background:var(--accent-soft)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .thumbs{display:flex;gap:6px;padding:10px;background:var(--surface-2);overflow-x:auto}
+.card .thumbs a{flex:0 0 auto}
+.card .thumbs img{height:150px;width:auto;border:1px solid var(--border);border-radius:4px;background:#fff;display:block}
+.card .body{padding:14px 16px}
+.card h3{margin:0 0 4px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:13.5px}
+.card dt{color:var(--muted)}
+.card dd{margin:0}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--border)}
+th{background:var(--surface-2);font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.c{text-align:center}
+
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.bad{background:var(--bad-bg);color:var(--bad)}
+.info{background:var(--info-bg);color:var(--info)}
+.none{color:var(--muted)}
+
+.scorecard{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 18px}
+.score{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.score .k{font-size:13px;color:var(--muted)}
+.score .v{font-size:15px;font-weight:600;margin-top:4px}
+
+.item{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:14px 0}
+.item.gap{border-left-color:var(--bad)}
+.item h3{margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.arrow{background:var(--accent-soft);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+.arrow b{color:var(--accent)}
+.trap{background:var(--warn-bg);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+.trap b{color:var(--warn)}
+ul{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.finding{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.finding .id{font:600 12px ui-monospace,monospace;color:var(--accent)}
+.finding h3{margin:2px 0 6px;font-size:15.5px}
+.finding .tag{float:right}
+
+figure{margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
+figure .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure pre{margin:0;font:12.5px/1.45 ui-monospace,monospace;background:var(--code-bg);padding:10px;border-radius:6px;overflow-x:auto;white-space:pre}
+figure .lbl{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.hl{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.hl-ok{background:var(--ok-bg);color:var(--ok);font-weight:600}
+
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.checklist input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:0 0 auto}
+.checklist label.done{opacity:.6}
+.checklist label.done span{text-decoration:line-through}
+.progress{font-size:13px;color:var(--muted)}
+ol{padding-left:22px}
+footer{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
+
+@media (max-width:640px){
+  h1{font-size:23px}
+  figure .pair{grid-template-columns:1fr}
+  .card .thumbs img{height:120px}
+}
+</style>
+<style>
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.mode{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.mode .n{font:600 12px ui-monospace,monospace;color:var(--muted)}
+.mode h3{margin:2px 0 4px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mode p{margin:0;font-size:14px;color:var(--muted)}
+.mode.win{border-color:var(--ok);border-width:2px}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.best{background:var(--ok-bg);color:var(--ok);font-weight:600}
+td.worst{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.bars{display:grid;gap:14px;margin:12px 0}
+.barset{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.barset h3{margin:0 0 8px;font-size:14px}
+.bar{display:grid;grid-template-columns:64px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.track{background:var(--surface-2);border-radius:4px;height:14px;overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:4px}
+.fill.low{background:var(--bad)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right}
+.bargrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--warn-bg);border-radius:10px;padding:12px 14px;font-size:14px;margin:12px 0}
+.note b{color:var(--warn)}
+@media (max-width:760px){.modes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Input-Mode Comparison</h1>
+  <p class="sub">Phase 5. Same model and prompt; only what the model is given changes.</p>
+  <div class="meta">
+    <span class="pill">2026-12-03</span>
+    <span class="pill">Claude Haiku 5.5 · effort medium · prompt v1</span>
+    <span class="pill">AGRI (IT) + Penn State (US)</span>
+    <span class="pill">Source: results/comparison.md</span>
+  </div>
+  <nav class="toc">
+    <a href="#modes">Modes</a>
+    <a href="#table">Results</a>
+    <a href="#charts">Charts</a>
+    <a href="#hybrid3">Hybrid on 3 reports</a>
+    <a href="#reading">Reading</a>
+    <a href="#notcompared">Not compared</a>
+  </nav>
+</header>
+
+<div class="note"><b>Provisional.</b> Scored against golden labels <b>drafted by Claude Opus 5.5</b> (the golden model), not yet reviewed by a person. Eurofins (7 pages) was run in hybrid only, to stay inside the API budget.</div>
+
+<h2 id="modes">The three modes</h2>
+<div class="modes">
+  <div class="mode"><div class="n">results/haiku55_text/</div><h3>text</h3><p>PDF text layer only.</p></div>
+  <div class="mode"><div class="n">results/haiku55_image/</div><h3>image</h3><p>Page images only (what a phone photo gives).</p></div>
+  <div class="mode win"><div class="n">results/haiku55_hybrid/</div><h3>hybrid <span class="badge ok">v1 default</span></h3><p>Each page image followed by its text layer.</p></div>
+</div>
+
+<h2 id="table">Results: AGRI + Penn State</h2>
+<div class="tablewrap"><table>
+  <tr><th></th><th>text</th><th>image</th><th>hybrid</th></tr>
+  <tr><td><b>AGRI</b> recall / fully correct</td><td class="num">0.91 / 0.82</td><td class="num">0.91 / 0.86</td><td class="num">0.91 / 0.86</td></tr>
+  <tr><td><b>AGRI</b> lab ratings correct (bar graphics)</td><td class="num worst">0.00</td><td class="num best">1.00</td><td class="num best">1.00</td></tr>
+  <tr><td><b>AGRI</b> Cu / B (page: 1,1 / 0,5)</td><td class="num">1,1 / 0,5</td><td class="num">1,1 / 0,5</td><td class="num">1,1 / 0,5</td></tr>
+  <tr><td><b>PSU</b> recall / precision</td><td class="num">0.71 / 0.71</td><td class="num worst">0.50 / 0.50</td><td class="num">0.71 / 0.71</td></tr>
+  <tr><td><b>PSU</b> fully correct</td><td class="num">0.64</td><td class="num worst">0.43</td><td class="num best">0.71</td></tr>
+  <tr><td><b>PSU</b> derived values found</td><td class="num">3/7</td><td class="num worst">0/7</td><td class="num">3/7</td></tr>
+  <tr><td>Value accuracy (matched)</td><td class="num">1.00</td><td class="num">1.00</td><td class="num">1.00</td></tr>
+  <tr><td>Hallucinated values</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr><td>Cost, AGRI + PSU (USD)</td><td class="num">0.013</td><td class="num">0.021</td><td class="num">0.016</td></tr>
+  <tr><td>Latency AGRI / PSU (s)</td><td class="num">38 / 46</td><td class="num">41 / 66</td><td class="num">44 / 54</td></tr>
+</table></div>
+
+<h2 id="charts">At a glance</h2>
+<div class="bargrid">
+  <div class="barset"><h3>AGRI lab ratings correct</h3>
+    <div class="bar"><span>text</span><div class="track"><div class="fill low" style="width:0%"></div></div><span class="v">0.00</span></div>
+    <div class="bar"><span>image</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">1.00</span></div>
+    <div class="bar"><span>hybrid</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">1.00</span></div>
+  </div>
+  <div class="barset"><h3>PSU fully correct</h3>
+    <div class="bar"><span>text</span><div class="track"><div class="fill" style="width:64%"></div></div><span class="v">0.64</span></div>
+    <div class="bar"><span>image</span><div class="track"><div class="fill low" style="width:43%"></div></div><span class="v">0.43</span></div>
+    <div class="bar"><span>hybrid</span><div class="track"><div class="fill" style="width:71%"></div></div><span class="v">0.71</span></div>
+  </div>
+  <div class="barset"><h3>Cost, AGRI + PSU (USD)</h3>
+    <div class="bar"><span>text</span><div class="track"><div class="fill" style="width:62%"></div></div><span class="v">0.013</span></div>
+    <div class="bar"><span>image</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">0.021</span></div>
+    <div class="bar"><span>hybrid</span><div class="track"><div class="fill" style="width:76%"></div></div><span class="v">0.016</span></div>
+  </div>
+</div>
+
+<h2 id="hybrid3">Hybrid on all three reports</h2>
+<p>Full report: <a href="haiku55_hybrid/report.md">results/haiku55_hybrid/report.md</a>.</p>
+<div class="scorecard">
+  <div class="score"><div class="k">Eurofins values found</div><div class="v">63 / 63</div></div>
+  <div class="score"><div class="k">Value accuracy</div><div class="v">1.00</div></div>
+  <div class="score"><div class="k">Recommendations</div><div class="v">33 / 33</div></div>
+  <div class="score"><div class="k">Hallucinations</div><div class="v">0</div></div>
+  <div class="score"><div class="k">Eurofins lab ratings</div><div class="v"><span class="badge bad">0 (Opus read 29)</span></div></div>
+  <div class="score"><div class="k">Cost, 3 reports</div><div class="v">$0.06</div></div>
+</div>
+
+<h2 id="reading">Reading</h2>
+<div class="findings">
+  <div class="finding"><div class="id">TEXT</div><h3>Text only cannot read the lab's ratings</h3>All three labs print ratings only as bar graphics. Text mode returned no ratings at all. It also cannot work on photos or scans. It is the cheapest and fastest mode, but it loses a field the task asks for.</div>
+  <div class="finding"><div class="id">IMAGE</div><h3>Image only reads ratings, but lost structure on Penn State</h3>It missed the derived saturation % row and the oxide summary rows, and made one unit error. Image-only is still the mode a phone photo will get, so photos need their own slice in the test set (none of the 3 reports is a photo; see <a href="../docs/design.html#testset">DESIGN</a>).</div>
+  <div class="finding"><div class="id">HYBRID</div><h3>Hybrid keeps both, for about the same cost</h3>It keeps the ratings and the text-mode accuracy. It is the v1 default; image-only is the automatic fallback when there is no text layer.</div>
+  <div class="finding"><div class="id">AGRI CU/B</div><h3>The text-layer misalignment fooled no mode</h3>Cu/B sit one row off in the text layer, yet the model paired label and value correctly even from text alone, which a plain text-layer parser could not.</div>
+  <div class="finding"><div class="id">SHARED</div><h3>All modes share the same coding errors</h3>Penn State's oxide summary values marked <code>measured</code> instead of <code>derived</code>; Eurofins' <code>Em: CCL3</code> not mapped to CaCl2. These are prompt/vocabulary issues, not reading issues.</div>
+</div>
+
+<h2 id="notcompared">Not compared (budget), and how it would be done</h2>
+<ul>
+  <li><b>Bigger feature models</b> (Sonnet 5.5): same command with <code>--model</code>. Opus 5.5 is the golden model, so it is not scored as a feature model against its own labels. The decision rule is the release thresholds in <a href="../docs/design.html#thresholds">DESIGN.md</a>, then cost.</li>
+  <li><b>Native PDF input</b> (<code>--mode pdf</code>) and effort levels (<code>--effort low|high</code>).</li>
+  <li><b>Repeated runs</b> to measure variance: with 3 reports, one run per setting, differences of one or two values are noise.</li>
+</ul>
+
+<footer>Generated from <code>results/comparison.md</code> · AygiGen Applied AI Engineer task · 2026-12-03</footer>
+</div>
+</body>
+</html>
